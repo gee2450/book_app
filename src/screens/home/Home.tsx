@@ -1,44 +1,30 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { useQueryClient } from "@tanstack/react-query";
 
-import { GENRE } from "@/entities/book/model/types";
-
-import {
-  HomeMenu,
-  PromptText,
-  HomeStatsCard,
-  DevModeModal,
-} from "./components";
+import { HomeMenu, PromptText, HomeStatsCard } from "./components";
 
 import { AnimalPanel, DeviceFrame, FeedButton } from "../components";
 
 import { useCurrentAnimal } from "@/entities/animal/data/queries";
 import { useTodayRecordCount } from "@/entities/record/data/queries";
-import { recordKeys } from "@/entities/record/data/keys";
-import { animalKeys } from "@/entities/animal/data/keys";
 
 import { getStreakDays } from "@/shared/lib/date";
 import { useConsumeFeedEvent } from "@/features/feedAnimal/model/feedEvent.store";
-import {
-  getAppDateLabel,
-  getAppNow,
-  moveAppDateToNextDay,
-} from "@/shared/lib/appDate";
-import type { Stage } from "@/entities/animal/model/types";
-import { db } from "@/shared/infra/db/appDb";
-import { calcNextGrowthState } from "@/features/feedAnimal/model/feedAnimal.rules";
-import { calcFavoriteGenre } from "@/features/feedAnimal/model/feedAnimal.helpers";
+import { getAppNow, useAppDateKey } from "@/shared/lib/appDate";
 import { decidePromptText } from "./model/decidePromptText";
+
+/** 배포 빌드에서는 import.meta.env.DEV가 false로 치환되어 dev 코드가 번들에서 빠진다 */
+const HomeDevMode = import.meta.env.DEV
+  ? lazy(() => import("./dev/HomeDevMode"))
+  : null;
 
 const HomeScreen = () => {
   const navigate = useNavigate();
-  const qc = useQueryClient();
-
-  const [testDateLabel, setTestDateLabel] = useState(getAppDateLabel());
   const [devModeOpen, setDevModeOpen] = useState(false);
 
   const feedEvent = useConsumeFeedEvent();
+  // DEV에서 날짜를 옮기면 다시 그려서 문구·연속일이 새 날짜로 계산되게 한다.
+  useAppDateKey();
 
   const { data: currentAnimal } = useCurrentAnimal();
   const { data: todayRecordCount = 0 } = useTodayRecordCount(
@@ -59,7 +45,6 @@ const HomeScreen = () => {
   );
 
   // 문구는 날짜·상황 해시로 고르므로 리렌더해도 바뀌지 않는다.
-  // DEV 날짜 이동 후 다시 그려질 때 새 날짜가 반영되도록 매 렌더 계산한다.
   const promptText = decidePromptText({
     animal: currentAnimal,
     todayRecordCount,
@@ -67,74 +52,9 @@ const HomeScreen = () => {
     feedEvent,
   });
 
-  const goNextDay = async () => {
-    moveAppDateToNextDay();
-    setTestDateLabel(getAppDateLabel());
-
-    if (currentAnimal.id) {
-      await qc.invalidateQueries({
-        queryKey: recordKeys.todayCount(currentAnimal.id),
-      });
-    }
-  };
-
-  const handleTestGrowth = async () => {
-    if (!currentAnimal) return;
-
-    if (currentAnimal.stage === 5) {
-      navigate("/ending");
-      return;
-    }
-
-    const nextStage = (currentAnimal.stage + 1) as Stage;
-
-    navigate("/growth", {
-      state: {
-        prevAnimal: currentAnimal,
-        nextAnimal: {
-          ...currentAnimal,
-          stage: nextStage,
-        },
-      },
-    });
-
-    setDevModeOpen(false);
-  };
-
-  const handleTestAddFeedCnt = async () => {
-    if (!currentAnimal) return;
-
-    const current = await db.current_animal.get("current");
-    if (!current) return;
-
-    const newFeedCnt = currentAnimal.feedCnt + 10;
-    
-    const {
-      nextStage,
-      shouldSetFavoriteGenre,
-    } = calcNextGrowthState(current, newFeedCnt);
-
-    let nextFavoriteGenre = current.favoriteGenre;
-
-    if (shouldSetFavoriteGenre) {
-      nextFavoriteGenre =
-        (await calcFavoriteGenre(current.animalId)) ?? GENRE.Unknown;
-    }
-
-    await db.current_animal.update("current", {
-      feedCnt: newFeedCnt,
-      stage: nextStage,
-      favoriteGenre: nextFavoriteGenre ?? null,
-    });
-
-    await qc.invalidateQueries({
-      queryKey: animalKeys.current(),
-    });
-  };
-
   return (
     <DeviceFrame 
-      {...(import.meta.env.DEV
+      {...(HomeDevMode
         ? { onDevModeClick: () => setDevModeOpen(true) }
         : {})}>
       <AnimalPanel animal={currentAnimal} minHeight={140} />
@@ -156,14 +76,15 @@ const HomeScreen = () => {
         onCollectionClick={() => navigate("/collection")}
       />
 
-      <DevModeModal
-        open={devModeOpen}
-        label={testDateLabel}
-        onClose={() => setDevModeOpen(false)}
-        onNextDay={goNextDay}
-        onTestGrowth={handleTestGrowth}
-        onTestAddFeedCnt={handleTestAddFeedCnt}
-      />
+      {HomeDevMode && (
+        <Suspense fallback={null}>
+          <HomeDevMode
+            open={devModeOpen}
+            animal={currentAnimal}
+            onClose={() => setDevModeOpen(false)}
+          />
+        </Suspense>
+      )}
     </DeviceFrame>
   );
 };

@@ -1,6 +1,21 @@
+import { useSyncExternalStore } from "react";
 import { addDays, format } from "date-fns";
 
 const DEV_DATE_KEY = "book-app-dev-date";
+
+/** DEV 날짜가 바뀌면 구독 중인 컴포넌트를 다시 그리기 위한 리스너 */
+const listeners = new Set<() => void>();
+
+function notify() {
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
 
 function isValidDate(value: string | null): value is string {
   if (!value) return false;
@@ -40,6 +55,7 @@ export function moveAppDateToNextDay(): string {
 
   if (import.meta.env.DEV) {
     localStorage.setItem(DEV_DATE_KEY, next.toISOString());
+    notify();
   }
 
   return next.toISOString();
@@ -48,4 +64,10 @@ export function moveAppDateToNextDay(): string {
 /** 필요하면 나중에만 사용 */
 export function clearAppDateOverride() {
   localStorage.removeItem(DEV_DATE_KEY);
+  notify();
+}
+
+/** 앱 날짜(YYYY-MM-DD)를 구독한다. DEV에서 날짜를 옮기면 다시 렌더된다. */
+export function useAppDateKey(): string {
+  return useSyncExternalStore(subscribe, getAppDateKey);
 }
