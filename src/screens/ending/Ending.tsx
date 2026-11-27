@@ -123,7 +123,7 @@ export default function EndingScreen() {
     phase === "resultTyping" || phase === "resultHold" || phase === "showButtons";
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-black">
+    <div className="relative h-full w-full overflow-hidden bg-black">
       <BlurBackground src={endingImage} visible={showImage} />
 
       <div

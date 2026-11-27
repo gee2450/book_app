@@ -27,7 +27,8 @@
 body {
   margin: 0;
   display: flex;
-  width: 100dvw;
+  /* 100dvw는 세로 스크롤바가 생기면 가로로 넘칠 수 있어 100%를 쓴다 */
+  width: 100%;
   height: calc(var(--app-vh, 1dvh) * 100);
   justify-content: center;
   align-items: center;
@@ -45,10 +46,15 @@ body {
 }
 
 #root {
-  width: 100dvw;
+  width: 100%;
   height: calc(var(--app-vh, 1dvh) * 100);
   max-width: 450px;
   max-height: 915px;
+
+  /* 홈 화면에 추가(standalone)했을 때 노치·홈 인디케이터를 피한다. 일반 브라우저에서는 0 */
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* ------------------------------------------------------------------
