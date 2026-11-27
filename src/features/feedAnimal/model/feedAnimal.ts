@@ -1,9 +1,11 @@
-import { GENRE } from '@/entities/book/model/types';
+import { GENRE } from "@/entities/book/model/types";
 import { db, type CurrentAnimalRow } from "@/shared/infra/db/appDb";
 import type { CurrentAnimal } from "@/entities/animal/model/types";
+import { nowIso } from "@/shared/lib/appDate";
+import { isSameLocalDay } from "@/shared/lib/date";
+import { uuid } from "@/shared/lib/uuid";
 
 import {
-  uuid,
   getCurrentAnimalRow,
   getCurrentAnimalInfo,
   getBookOrThrow,
@@ -12,10 +14,25 @@ import {
   calcFavoriteGenre,
 } from "./feedAnimal.helpers";
 import type { FeedAnimalInput, FeedAnimalResult } from "./feedAnimal.types";
-import { calcNextGrowthState, calcNextStreakStartedAt, isSameDay } from "./feedAnimal.rules";
-import { nowIso } from "@/shared/lib/appDate";
+import { calcNextGrowthState, calcNextStreakStartedAt } from "./feedAnimal.rules";
 
+function toCurrentAnimal(
+  row: CurrentAnimalRow,
+  animal: { type: CurrentAnimal["type"]; name: string },
+): CurrentAnimal {
+  return {
+    ...row,
+    id: row.animalId,
+    isCompleted: calcNextGrowthState(row, row.feedCnt).isCompleted,
+    type: animal.type,
+    name: animal.name,
+  };
+}
 
+/**
+ * 먹이주기 = (필요하면 새 책 생성) + 기록 추가 + 성장 상태 갱신.
+ * 모두 하나의 트랜잭션이라 중간에 실패하면 새 책도 함께 롤백된다.
+ */
 export async function feedAnimal(
   input: FeedAnimalInput
 ): Promise<FeedAnimalResult> {
@@ -27,17 +44,24 @@ export async function feedAnimal(
     async () => {
       const current = await getCurrentAnimalRow();
       const animal = await getCurrentAnimalInfo(current.animalId);
-      const book = await getBookOrThrow(input.bookId);
-
       const recordDate = input.date ?? now;
+
+      let bookId: string;
+      if (input.newBook) {
+        bookId = uuid();
+        await db.books.add({ ...input.newBook, id: bookId, updatedAt: recordDate });
+      } else {
+        bookId = input.bookId;
+      }
+
+      const book = await getBookOrThrow(bookId);
       const genreSnapshot = book.genre;
-      const recordId = uuid();
 
       await db.records.add(
         buildRecordRow({
-          recordId,
+          recordId: uuid(),
           current,
-          bookId: input.bookId,
+          bookId,
           genreSnapshot,
           recordDate,
           emotionId: input.emotionId,
@@ -45,35 +69,26 @@ export async function feedAnimal(
         })
       );
 
-      await db.books.update(input.bookId, {
-        updatedAt: recordDate,
-      });
+      await db.books.update(bookId, { updatedAt: recordDate });
 
       await updateBookGenreRecordCount({
         animalId: current.animalId,
-        bookId: input.bookId,
+        bookId,
         genre: genreSnapshot,
       });
 
-      const alreadyFedToday = current.lastFeedAt && isSameDay(current.lastFeedAt, recordDate);
+      // 하루에 여러 번 기록해도 먹이 횟수는 하루 1회만 증가 (로컬 날짜 기준)
+      const alreadyFedToday = isSameLocalDay(current.lastFeedAt, recordDate);
+      const prevFeedCnt = current.feedCnt ?? 0;
+      const nextFeedCnt = alreadyFedToday ? prevFeedCnt : prevFeedCnt + 1;
 
-      const nextFeedCnt = alreadyFedToday
-        ? current.feedCnt ?? 0
-        : (current.feedCnt ?? 0) + 1;
-      
-      const {
-        nextStage,
-        isCompleted,
-        shouldSetFavoriteGenre,
-      } = calcNextGrowthState(current, nextFeedCnt);
+      const { nextStage, shouldSetFavoriteGenre } =
+        calcNextGrowthState(current, nextFeedCnt);
 
       let nextFavoriteGenre = current.favoriteGenre;
-
       if (shouldSetFavoriteGenre) {
-        nextFavoriteGenre = await calcFavoriteGenre(current.animalId) ?? GENRE.Unknown;
+        nextFavoriteGenre = (await calcFavoriteGenre(current.animalId)) ?? GENRE.Unknown;
       }
-
-      const nextStreakStartedAt = calcNextStreakStartedAt(current, recordDate);
 
       const nextCurrentRow: CurrentAnimalRow = {
         id: "current",
@@ -81,23 +96,17 @@ export async function feedAnimal(
         feedCnt: nextFeedCnt,
         stage: nextStage,
         startedAt: current.startedAt,
-        streakStartedAt: nextStreakStartedAt,
+        streakStartedAt: calcNextStreakStartedAt(current, recordDate),
         lastFeedAt: recordDate,
         favoriteGenre: nextFavoriteGenre ?? null,
       };
 
       await db.current_animal.put(nextCurrentRow);
 
-      const nextCurrent: CurrentAnimal = {
-        ...nextCurrentRow,
-        id: nextCurrentRow.animalId,
-        isCompleted: isCompleted,
-        type: animal.type,
-        name: animal.name,
-      };
-
       return {
-        currentAnimal: nextCurrent,
+        currentAnimal: toCurrentAnimal(nextCurrentRow, animal),
+        prevAnimal: toCurrentAnimal(current, animal),
+        bookId,
       };
     }
   );

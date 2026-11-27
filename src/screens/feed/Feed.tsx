@@ -6,10 +6,8 @@ import { useState } from "react";
 import type { EmotionId } from "@/entities/emotion/model/types";
 import { Popup } from "./popup";
 import type { BookInfo, DraftBook } from "@/entities/book/model/types";
-import { db } from "@/shared/infra/db/appDb";
 import { useFeedAnimal } from "@/features/feedAnimal/hooks/useFeedAnimal";
 import { ui } from "@/assets/images";
-import { getAppNow } from "@/shared/lib/appDate";
 
 const FeedScreen = () => {
   const navigate = useNavigate();
@@ -21,7 +19,7 @@ const FeedScreen = () => {
 
   const canFeed = !!book && emotion !== null;
 
-  function isDraftBook(b: DraftBook | BookInfo) {
+  function isDraftBook(b: DraftBook | BookInfo): b is DraftBook {
     return (b as DraftBook).isDraft === true;
   }
 
@@ -30,50 +28,42 @@ const FeedScreen = () => {
   const handleFeed = async () => {
     if (!book || emotion === null || isPending) return;
 
-    const prevCurrent = await db.current_animal.get("current");
-    if (!prevCurrent) return;
-
-    let realBookId = book.id;
-
-    if (isDraftBook(book)) {
-      realBookId = crypto.randomUUID();
-      const now = getAppNow().toISOString();
-
-      await db.books.add({
-        id: realBookId,
-        title: book.title,
-        author: book.author ?? null,
-        genre: book.genre,
-        img: book.image ?? null,
-        memo: book.memo ?? null,
-        updatedAt: now,
-      });
-    }
-
-    const res = await feed({
-      bookId: realBookId,
+    const common = {
       emotionId: emotion,
       memo: memo.trim() ? memo.trim() : null,
-    });
+    };
 
-    const nextCurrent = res.currentAnimal;
-    const stageChanged = prevCurrent.stage !== nextCurrent.stage;
+    let res;
+    try {
+      res = await feed(
+        isDraftBook(book)
+          ? {
+            ...common,
+            newBook: {
+              title: book.title,
+              author: book.author ?? null,
+              genre: book.genre,
+              img: book.image ?? null,
+              memo: book.memo ?? null,
+            },
+          }
+          : { ...common, bookId: book.id },
+      );
+    } catch (e) {
+      console.error("feed failed", e);
+      window.alert("기록을 저장하지 못했어요. 다시 시도해 주세요.");
+      return;
+    }
 
-    if (nextCurrent.feedCnt >= 100) {
+    const { prevAnimal, currentAnimal: nextAnimal } = res;
+
+    if (nextAnimal.isCompleted) {
       navigate("/ending");
       return;
     }
 
-    if (stageChanged) {
-      navigate("/growth", {
-        state: {
-          prevAnimal: {
-            ...prevCurrent,
-            type: "fox",
-          },
-          nextAnimal: nextCurrent,
-        },
-      });
+    if (prevAnimal.stage !== nextAnimal.stage) {
+      navigate("/growth", { state: { prevAnimal, nextAnimal } });
       return;
     }
 

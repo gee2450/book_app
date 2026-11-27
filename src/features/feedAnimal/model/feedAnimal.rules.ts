@@ -45,9 +45,3 @@ export function calcNextStreakStartedAt(
 
   return current.streakStartedAt;
 }
-
-export function isSameDay(a?: string | null, b?: string | null): boolean {
-  if (!a || !b) return false;
-
-  return a.slice(0, 10) === b.slice(0, 10);
-}
