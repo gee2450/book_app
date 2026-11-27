@@ -30,12 +30,12 @@ export default function ListItem({
       <NineSliceBox
         frameUrl={ui('collection_card.webp')}
         slice="120 300 120 300"
-        borderWidth="5px"
+        borderWidth="5px 5px 10px 5px"
         imageWidth="20px 50px 20px 50px"
         fill
         style={{ borderImageRepeat: "stretch" }}
         className={[
-          "w-full",
+          "w-full", "h-56.25",
           "p-3",
           "flex flex-col",
           "justify-between",
@@ -50,7 +50,7 @@ export default function ListItem({
             src={isUnknown ? unknownFoxUrl : imgUrl}
             alt={isUnknown ? "unknown fox" : name}
             className="
-              w-[78%] max-h-full
+              min-w-28 w-[78%] max-h-full
               object-contain
               pointer-events-none
               select-none
@@ -60,13 +60,13 @@ export default function ListItem({
         </div>
 
         {/* 텍스트 영역 */}
-        <div className="flex flex-col mt-2 mb-1 gap-1.5 text-center">
-          <div className="text-base font-black text-[#3B2A1A]">
+        <div className="flex flex-col mt-2 gap-3.5 text-center">
+          <div className="text-[15px] font-black text-[#3B2A1A]">
             {isUnknown ? "??? 여우" : name}
           </div>
 
           <div className="text-xs font-bold text-[#3B2A1A]/80">
-            {isUnknown ? "아직 만난 적이 없어요" : `만난 횟수: ${metCount}회`}
+            {isUnknown ? "미발견 여우" : `만난 횟수: ${metCount}회`}
           </div>
         </div>
       </NineSliceBox>
