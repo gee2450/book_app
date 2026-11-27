@@ -116,14 +116,6 @@ const HomeScreen = () => {
     await qc.invalidateQueries({
       queryKey: animalKeys.current(),
     });
-
-    await db.current_animal.update("current", {
-      feedCnt: newFeedCnt,
-    });
-
-    await qc.invalidateQueries({
-      queryKey: animalKeys.current(),
-    });
   };
 
   return (
