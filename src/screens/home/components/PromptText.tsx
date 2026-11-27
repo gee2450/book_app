@@ -1,52 +1,12 @@
-import { useMemo } from "react";
-import type { AnimalInfo } from "@/entities/animal/model/types";
 import { ui } from "@/assets/images";
 import { FrameBox } from "@/screens/components";
 
 type PromptTextProps = {
-  animal: AnimalInfo;
-  todayReadCount?: number;
-  todayFeedCount?: number;
+  text: string;
   className?: string;
 };
 
-function decidePromptText({
-  animal,
-  todayReadCount,
-}: {
-  animal: AnimalInfo;
-  todayReadCount?: number;
-  todayFeedCount?: number;
-}) {
-  const name = (animal.name ?? "").trim();
-
-  if (!name) {
-    return "여우에게 이름을 지어주세요";
-  }
-
-  if (typeof todayReadCount === "number" && todayReadCount >= 3) {
-    return "오늘은 여러 권의 책을 읽어주셨네요!";
-  }
-
-  return "여우에게 밥을 주세요";
-}
-
-export default function PromptText({
-  animal,
-  todayReadCount,
-  todayFeedCount,
-  className,
-}: PromptTextProps) {
-  const text = useMemo(
-    () =>
-      decidePromptText({
-        animal,
-        todayReadCount,
-        todayFeedCount,
-      }),
-    [animal, todayReadCount, todayFeedCount]
-  );
-
+export default function PromptText({ text, className }: PromptTextProps) {
   return (
     <div className="relative inline-block">
       {/* background mask */}

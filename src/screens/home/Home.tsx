@@ -53,6 +53,10 @@ const HomeScreen = () => {
     currentAnimal.streakStartedAt,
   );
 
+  const promptText = currentAnimal.name.trim()
+    ? "여우에게 밥을 주세요"
+    : "여우에게 이름을 지어주세요";
+
   const goNextDay = async () => {
     moveAppDateToNextDay();
     setTestDateLabel(getAppDateLabel());
@@ -124,7 +128,7 @@ const HomeScreen = () => {
         ? { onDevModeClick: () => setDevModeOpen(true) }
         : {})}>
       <AnimalPanel animal={currentAnimal} />
-      <PromptText animal={currentAnimal} />
+      <PromptText text={promptText} />
 
       <FeedButton
         text="먹이주기"
