@@ -1,3 +1,5 @@
+import { addDays, format } from "date-fns";
+
 const DEV_DATE_KEY = "book-app-dev-date";
 
 function isValidDate(value: string | null): value is string {
@@ -22,29 +24,19 @@ export function nowIso(): string {
   return getAppNow().toISOString();
 }
 
-/** YYYY-MM-DD */
+/** YYYY-MM-DD (로컬 시간대 기준) */
 export function getAppDateKey(): string {
-  const d = getAppNow();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+  return format(getAppNow(), "yyyy-MM-dd");
 }
 
 /** 화면 표시용 */
 export function getAppDateLabel(): string {
-  const d = getAppNow();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+  return getAppDateKey();
 }
 
 /** DEV에서만 하루 전진 */
 export function moveAppDateToNextDay(): string {
-  const base = getAppNow();
-  const next = new Date(base);
-  next.setDate(next.getDate() + 1);
+  const next = addDays(getAppNow(), 1);
 
   if (import.meta.env.DEV) {
     localStorage.setItem(DEV_DATE_KEY, next.toISOString());

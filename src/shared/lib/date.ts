@@ -1,47 +1,42 @@
+import { differenceInCalendarDays, format, isSameDay } from "date-fns";
 import { getAppNow } from "./appDate";
 
-const DAY_MS = 1000 * 60 * 60 * 24;
+type DateInput = string | Date;
 
 export function formatDisplayDate(
   dateStr: string,
   locale: string = navigator.language
 ): string {
-  const d = new Date(dateStr);
-
   return new Intl.DateTimeFormat(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
-  }).format(d);
+  }).format(new Date(dateStr));
 }
 
-export function formatDate(dateStr: string): string {
-  const d = new Date(dateStr);
-
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
+/** 로컬 시간대 기준 YYYY-MM-DD */
+export function formatDate(date: DateInput): string {
+  return format(new Date(date), "yyyy-MM-dd");
 }
 
-function startOfDay(date: Date): Date {
-  const next = new Date(date);
-  next.setHours(0, 0, 0, 0);
-  return next;
-}
-
-function diffCalendarDays(a: Date, b: Date): number {
-  const aa = startOfDay(a);
-  const bb = startOfDay(b);
-  return Math.floor((aa.getTime() - bb.getTime()) / DAY_MS);
+/**
+ * 두 시각이 "사용자 로컬 시간대 기준" 같은 날인지.
+ * ISO 문자열을 slice(0, 10) 하면 UTC 날짜가 나와서
+ * 한국(UTC+9)에서는 오전 9시 이전 기록이 전날로 계산되는 문제가 있었음.
+ */
+export function isSameLocalDay(
+  a: DateInput | null | undefined,
+  b: DateInput | null | undefined
+): boolean {
+  if (!a || !b) return false;
+  return isSameDay(new Date(a), new Date(b));
 }
 
 /** target이 today 기준으로 오늘(0일 차)인지 어제(1일 차)인지 */
 export function isTodayOrYesterday(targetIso: string | null | undefined): boolean {
   if (!targetIso) return false;
 
-  const diff = diffCalendarDays(getAppNow(), new Date(targetIso));
+  const diff = differenceInCalendarDays(getAppNow(), new Date(targetIso));
   return diff === 0 || diff === 1;
 }
 
@@ -52,6 +47,5 @@ export function getStreakDays(
   if (!lastFeedAt || !streakStartedAt) return 0;
   if (!isTodayOrYesterday(lastFeedAt)) return 0;
 
-  const days = diffCalendarDays(new Date(lastFeedAt), new Date(streakStartedAt));
-  return days + 1;
+  return differenceInCalendarDays(new Date(lastFeedAt), new Date(streakStartedAt)) + 1;
 }
