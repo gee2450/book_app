@@ -12,9 +12,9 @@ export function normalizeTitle(value: string) {
 
 export async function hasDuplicateTitle(title: string) {
   const normalized = normalizeTitle(title);
-  const all = await db.books.toArray();
+  const titles = (await db.books.orderBy("title").uniqueKeys()) as string[];
 
-  return all.some((book) => normalizeTitle(book.title) === normalized);
+  return titles.some((t) => normalizeTitle(t) === normalized);
 }
 
 type BuildDraftBookParams = {
