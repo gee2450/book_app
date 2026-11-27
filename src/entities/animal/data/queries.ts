@@ -3,39 +3,41 @@ import { db } from "@/shared/infra/db/appDb";
 import { animalKeys } from "./keys";
 import type { CurrentAnimal, AnimalInfo } from "../model/types";
 
+const COMPLETE_FEED_CNT = 100;
+
+async function fetchAnimal(animalId: string): Promise<AnimalInfo> {
+  const animal = await db.animals.get(animalId);
+  if (!animal) throw new Error("Animal not found");
+  return animal;
+}
+
 export function useCurrentAnimal() {
   const qc = useQueryClient();
 
   return useQuery({
     queryKey: animalKeys.current(),
-    queryFn: async () => {
+    queryFn: async (): Promise<CurrentAnimal | null> => {
       const current = await db.current_animal.get("current");
       if (!current) return null;
 
-      await qc.prefetchQuery({
-        queryKey: animalKeys.detail(current.animalId),
-        queryFn: async () => {
-          const animal = await db.animals.get(current.animalId);
-          if (!animal) throw new Error("Animal not found");
-          return animal as AnimalInfo;
-        },
-      });
+      const animal = await db.animals.get(current.animalId);
+      if (!animal) return null;
 
-      const animalInfo = await db.animals.get(current.animalId);
-      if (!animalInfo) return null;
+      // 같은 데이터를 다시 읽지 않고 상세 캐시에 바로 채워 넣기
+      qc.setQueryData(animalKeys.detail(animal.id), animal);
 
       return {
         id: current.animalId,
-        type: animalInfo.type,
-        name: animalInfo.name,
+        type: animal.type,
+        name: animal.name,
         feedCnt: current.feedCnt,
         stage: current.stage,
-        isCompleted: (current.feedCnt ?? 0) >= 100,
+        isCompleted: (current.feedCnt ?? 0) >= COMPLETE_FEED_CNT,
         startedAt: current.startedAt,
         streakStartedAt: current.streakStartedAt,
         lastFeedAt: current.lastFeedAt,
         favoriteGenre: current.favoriteGenre,
-      } as CurrentAnimal;
+      };
     },
   });
 }
@@ -43,10 +45,6 @@ export function useCurrentAnimal() {
 export function useAnimalDetail(animalId: string) {
   return useQuery({
     queryKey: animalKeys.detail(animalId),
-    queryFn: async () => {
-      const animal = await db.animals.get(animalId);
-      if (!animal) throw new Error("Animal not found");
-      return animal as AnimalInfo;
-    },
+    queryFn: () => fetchAnimal(animalId),
   });
 }
