@@ -108,6 +108,8 @@ export class AppDb extends Dexie {
   constructor() {
     super("book-habit-db");
 
+    // NOTE: version(1)에는 upgrade()가 호출되지 않는다.
+    //       스키마를 바꿀 땐 version(2).stores(...).upgrade(...)를 추가할 것.
     this.version(1)
       .stores({
         // animals: (id) pk
@@ -131,49 +133,6 @@ export class AppDb extends Dexie {
 
         // journeys indexes:
         journeys: "animalId, [favoriteGenre+endedAt], endedAt",
-      })
-      .upgrade(async (tx) => {
-        const table = tx.table<CurrentAnimalRow, "current">("current_animal");
-
-        const all = await table.toArray();
-        if (all.length === 0) return;
-
-        // 과거 버전과의 호환을 위한 확장 타입
-        type MaybeLegacyCurrentAnimalRow = CurrentAnimalRow & {
-          updatedAt?: ISODateString;
-          lastFeedAt?: ISODateString | null;
-        };
-
-        const getTime = (row: MaybeLegacyCurrentAnimalRow): ISODateString => {
-          return (
-            row.updatedAt ??
-            row.lastFeedAt ??
-            row.startedAt ??
-            "0000-00-00T00:00:00.000Z"
-          );
-        };
-
-        const sorted = [...all].sort((a, b) =>
-          getTime(a as MaybeLegacyCurrentAnimalRow) >
-          getTime(b as MaybeLegacyCurrentAnimalRow)
-            ? -1
-            : 1
-        );
-
-        const keep = sorted[0] as MaybeLegacyCurrentAnimalRow;
-
-        await table.clear();
-
-        await table.put({
-          id: "current",
-          animalId: keep.animalId,
-          feedCnt: keep.feedCnt ?? 0,
-          stage: keep.stage ?? null,
-          startedAt: keep.startedAt,
-          streakStartedAt: keep.streakStartedAt ?? null,
-          lastFeedAt: keep.lastFeedAt ?? null,
-          favoriteGenre: keep.favoriteGenre ?? null,
-        });
       });
   }
 }
