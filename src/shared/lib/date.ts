@@ -33,19 +33,23 @@ export function isSameLocalDay(
 }
 
 /** target이 today 기준으로 오늘(0일 차)인지 어제(1일 차)인지 */
-export function isTodayOrYesterday(targetIso: string | null | undefined): boolean {
+export function isTodayOrYesterday(
+  targetIso: string | null | undefined,
+  now: Date = getAppNow()
+): boolean {
   if (!targetIso) return false;
 
-  const diff = differenceInCalendarDays(getAppNow(), new Date(targetIso));
+  const diff = differenceInCalendarDays(now, new Date(targetIso));
   return diff === 0 || diff === 1;
 }
 
 export function getStreakDays(
   lastFeedAt: string | null | undefined,
-  streakStartedAt: string | null | undefined
+  streakStartedAt: string | null | undefined,
+  now: Date = getAppNow()
 ): number {
   if (!lastFeedAt || !streakStartedAt) return 0;
-  if (!isTodayOrYesterday(lastFeedAt)) return 0;
+  if (!isTodayOrYesterday(lastFeedAt, now)) return 0;
 
   return differenceInCalendarDays(new Date(lastFeedAt), new Date(streakStartedAt)) + 1;
 }

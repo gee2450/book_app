@@ -8,6 +8,8 @@ import { Popup } from "./popup";
 import type { BookInfo, DraftBook } from "@/entities/book/model/types";
 import { useFeedAnimal } from "@/features/feedAnimal/hooks/useFeedAnimal";
 import { ui } from "@/assets/images";
+import { nowIso } from "@/shared/lib/appDate";
+import { useFeedEventStore } from "@/features/feedAnimal/model/feedEvent.store";
 
 const FeedScreen = () => {
   const navigate = useNavigate();
@@ -24,6 +26,7 @@ const FeedScreen = () => {
   }
 
   const { mutateAsync: feed, isPending } = useFeedAnimal();
+  const setFeedEvent = useFeedEventStore((s) => s.setEvent);
 
   const handleFeed = async () => {
     if (!book || emotion === null || isPending) return;
@@ -62,7 +65,19 @@ const FeedScreen = () => {
       return;
     }
 
-    if (prevAnimal.stage !== nextAnimal.stage) {
+    const stageChanged = prevAnimal.stage !== nextAnimal.stage;
+
+    // 홈 말풍선의 "방금 먹은 직후" 메시지용 (navigate(-1)로는 state를 넘길 수 없어 스토어 사용)
+    setFeedEvent({
+      emotionId: emotion,
+      memoLength: memo.trim().length,
+      genre: book.genre,
+      countedAsFeed: nextAnimal.feedCnt > prevAnimal.feedCnt,
+      stageChanged,
+      at: nowIso(),
+    });
+
+    if (stageChanged) {
       navigate("/growth", { state: { prevAnimal, nextAnimal } });
       return;
     }

@@ -19,14 +19,17 @@ import { recordKeys } from "@/entities/record/data/keys";
 import { animalKeys } from "@/entities/animal/data/keys";
 
 import { getStreakDays } from "@/shared/lib/date";
+import { useConsumeFeedEvent } from "@/features/feedAnimal/model/feedEvent.store";
 import {
   getAppDateLabel,
+  getAppNow,
   moveAppDateToNextDay,
 } from "@/shared/lib/appDate";
 import type { Stage } from "@/entities/animal/model/types";
 import { db } from "@/shared/infra/db/appDb";
 import { calcNextGrowthState } from "@/features/feedAnimal/model/feedAnimal.rules";
 import { calcFavoriteGenre } from "@/features/feedAnimal/model/feedAnimal.helpers";
+import { decidePromptText } from "./model/decidePromptText";
 
 const HomeScreen = () => {
   const navigate = useNavigate();
@@ -34,6 +37,8 @@ const HomeScreen = () => {
 
   const [testDateLabel, setTestDateLabel] = useState(getAppDateLabel());
   const [devModeOpen, setDevModeOpen] = useState(false);
+
+  const feedEvent = useConsumeFeedEvent();
 
   const { data: currentAnimal } = useCurrentAnimal();
   const { data: todayRecordCount = 0 } = useTodayRecordCount(
@@ -53,9 +58,14 @@ const HomeScreen = () => {
     currentAnimal.streakStartedAt,
   );
 
-  const promptText = currentAnimal.name.trim()
-    ? "여우에게 밥을 주세요"
-    : "여우에게 이름을 지어주세요";
+  // 문구는 날짜·상황 해시로 고르므로 리렌더해도 바뀌지 않는다.
+  // DEV 날짜 이동 후 다시 그려질 때 새 날짜가 반영되도록 매 렌더 계산한다.
+  const promptText = decidePromptText({
+    animal: currentAnimal,
+    todayRecordCount,
+    now: getAppNow(),
+    feedEvent,
+  });
 
   const goNextDay = async () => {
     moveAppDateToNextDay();
