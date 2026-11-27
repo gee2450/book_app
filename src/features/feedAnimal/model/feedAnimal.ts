@@ -15,6 +15,7 @@ import {
 } from "./feedAnimal.helpers";
 import type { FeedAnimalInput, FeedAnimalResult } from "./feedAnimal.types";
 import { calcNextGrowthState, calcNextStreakStartedAt } from "./feedAnimal.rules";
+import { checkIsCompleted } from "@/entities/animal/model/growth";
 
 function toCurrentAnimal(
   row: CurrentAnimalRow,
@@ -23,7 +24,7 @@ function toCurrentAnimal(
   return {
     ...row,
     id: row.animalId,
-    isCompleted: calcNextGrowthState(row, row.feedCnt).isCompleted,
+    isCompleted: checkIsCompleted(row.feedCnt, row.stage),
     type: animal.type,
     name: animal.name,
   };

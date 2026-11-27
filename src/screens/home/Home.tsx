@@ -134,6 +134,8 @@ const HomeScreen = () => {
       <HomeStatsCard
         todayRecordCount={todayRecordCount}
         streak={streak}
+        feedCnt={currentAnimal.feedCnt}
+        stage={currentAnimal.stage}
       />
       <HomeMenu
         onRecordClick={() => navigate("/record")}

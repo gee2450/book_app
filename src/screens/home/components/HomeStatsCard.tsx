@@ -1,15 +1,24 @@
 import NineSliceBox from "@/shared/NineSliceBox";
 import { ui } from "@/assets/images";
+import type { Stage } from "@/entities/animal/model/types";
+import { getRemainingFeedCnt } from "@/entities/animal/model/growth";
 
 type Props = {
   todayRecordCount: number;
   streak: number;
+  feedCnt: number;
+  stage: Stage;
 };
 
 export default function HomeStatsCard({
   todayRecordCount,
   streak,
+  feedCnt,
+  stage,
 }: Props) {
+  const { kind, remaining } = getRemainingFeedCnt(feedCnt, stage);
+  const goalLabel = kind === "ending" ? "엔딩까지" : "다음 성장까지";
+
   return (
     <div className="flex justify-center">
       <NineSliceBox
@@ -40,6 +49,18 @@ export default function HomeStatsCard({
             </span>
             <span className="text-sm">일</span>
           </div>
+        </div>
+
+        <div className="mx-auto my-0.5 h-px w-4/5 bg-[#cdbda7]" />
+
+        <div className="flex items-center justify-center gap-1.5">
+          <span className="text-sm">{goalLabel}</span>
+          <span className="text-base font-semibold"
+            style={{ position: "relative", top: "0.3px" }}
+          >
+            {remaining}
+          </span>
+          <span className="text-sm">번</span>
         </div>
       </NineSliceBox>
     </div>

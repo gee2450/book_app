@@ -1,33 +1,24 @@
 import type { CurrentAnimalRow } from "@/shared/infra/db/appDb";
 import { isTodayOrYesterday } from "@/shared/lib/date";
-
-function calcNextStage(
-  feedCnt: number,
-  currentStage: CurrentAnimalRow["stage"]
-): CurrentAnimalRow["stage"] {
-  if (feedCnt >= 85) return 5;
-  if (feedCnt >= 55) return 4;
-  if (feedCnt >= 15) return 3;
-  if (feedCnt >= 3) return 2;
-  return currentStage;
-}
-
-function checkIsCompleted(feedCnt: number): boolean {
-  return feedCnt >= 100;
-}
+import {
+  calcStageByFeedCnt,
+  checkIsCompleted,
+  JOB_DECIDED_STAGE,
+} from "@/entities/animal/model/growth";
 
 export function calcNextGrowthState(
   current: CurrentAnimalRow,
   nextFeedCnt: number
 ) {
-  const nextStage = calcNextStage(nextFeedCnt, current.stage);
-  const isCompleted = checkIsCompleted(nextFeedCnt);
+  const nextStage = calcStageByFeedCnt(nextFeedCnt, current.stage);
+  const isCompleted = checkIsCompleted(nextFeedCnt, nextStage);
 
   return {
     nextStage,
     isCompleted,
+    // 기준 변경 전 데이터는 3→5처럼 단계를 건너뛸 수 있으므로 "4단계 이상 진입"으로 판단
     shouldSetFavoriteGenre:
-      current.stage !== 4 && nextStage === 4,
+      current.stage < JOB_DECIDED_STAGE && nextStage >= JOB_DECIDED_STAGE,
   };
 }
 
