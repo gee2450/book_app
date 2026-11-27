@@ -16,7 +16,7 @@ type Props = {
  */
 export default function HomeDevMode({ open, animal, onClose }: Props) {
   const dateLabel = useAppDateKey();
-  const { goNextDay, previewGrowth, addFeedCnt } = useDevMode(animal, onClose);
+  const { goNextDay, previewGrowth, feedUntilNextStage } = useDevMode(animal, onClose);
 
   return (
     <DevModeModal
@@ -25,7 +25,7 @@ export default function HomeDevMode({ open, animal, onClose }: Props) {
       onClose={onClose}
       onNextDay={goNextDay}
       onTestGrowth={previewGrowth}
-      onTestAddFeedCnt={addFeedCnt}
+      onTestFeedUntilNextStage={feedUntilNextStage}
     />
   );
 }

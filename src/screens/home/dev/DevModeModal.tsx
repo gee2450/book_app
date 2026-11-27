@@ -6,7 +6,7 @@ type Props = {
   onClose: () => void;
   onNextDay: () => void | Promise<void>;
   onTestGrowth?: () => void;
-  onTestAddFeedCnt?: () => void | Promise<void>;
+  onTestFeedUntilNextStage?: () => void | Promise<void>;
 };
 
 export default function DevModeModal({
@@ -15,7 +15,7 @@ export default function DevModeModal({
   onClose,
   onNextDay,
   onTestGrowth,
-  onTestAddFeedCnt,
+  onTestFeedUntilNextStage,
 }: Props) {
   return (
     <AnimatePresence>
@@ -78,11 +78,11 @@ export default function DevModeModal({
                   다음 날로 이동
                 </button>
 
-                {/* 먹이 10회 */}
-                {onTestAddFeedCnt && (
+                {/* 다음 단계까지 먹이 */}
+                {onTestFeedUntilNextStage && (
                   <button
                     type="button"
-                    onClick={onTestAddFeedCnt}
+                    onClick={onTestFeedUntilNextStage}
                     className="
                       flex w-full items-center justify-center
                       border-b border-[#D8B8AC]
@@ -93,7 +93,7 @@ export default function DevModeModal({
                       active:bg-[#E5D1C8]
                     "
                   >
-                    먹이 10번 주기
+                    다음 성장 단계까지 먹이 주기
                   </button>
                 )}
 

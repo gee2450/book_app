@@ -4,11 +4,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import type { CurrentAnimal, Stage } from "@/entities/animal/model/types";
 import { animalKeys } from "@/entities/animal/data/keys";
 import { recordKeys } from "@/entities/record/data/keys";
-import { GENRE } from "@/entities/book/model/types";
-import { db } from "@/shared/infra/db/appDb";
+import { bookKeys } from "@/entities/book/data/keys";
 import { moveAppDateToNextDay } from "@/shared/lib/appDate";
-import { calcNextGrowthState } from "@/features/feedAnimal/model/feedAnimal.rules";
-import { calcFavoriteGenre } from "@/features/feedAnimal/model/feedAnimal.helpers";
+
+import { devFeedUntilNextStage } from "./devFeedUntilNextStage";
 
 /** 홈 DEV MODE 모달의 동작 모음 */
 export function useDevMode(animal: CurrentAnimal, onClose: () => void) {
@@ -39,27 +38,28 @@ export function useDevMode(animal: CurrentAnimal, onClose: () => void) {
     });
   };
 
-  /** 기록 없이 먹이 횟수만 10 올린다 */
-  const addFeedCnt = async () => {
-    const current = await db.current_animal.get("current");
-    if (!current) return;
+  /** 실제 기록을 남기며 다음 단계(또는 엔딩)까지 먹인다 */
+  const feedUntilNextStage = async () => {
+    const res = await devFeedUntilNextStage();
 
-    const newFeedCnt = current.feedCnt + 10;
-    const { nextStage, shouldSetFavoriteGenre } = calcNextGrowthState(current, newFeedCnt);
+    await Promise.all([
+      qc.invalidateQueries({ queryKey: animalKeys.all, exact: false }),
+      qc.invalidateQueries({ queryKey: recordKeys.all, exact: false }),
+      qc.invalidateQueries({ queryKey: bookKeys.all, exact: false, type: "all" }),
+    ]);
 
-    let nextFavoriteGenre = current.favoriteGenre;
-    if (shouldSetFavoriteGenre) {
-      nextFavoriteGenre = (await calcFavoriteGenre(current.animalId)) ?? GENRE.Unknown;
+    if (!res) return;
+    onClose();
+
+    const { prevAnimal, currentAnimal: nextAnimal } = res;
+    if (nextAnimal.isCompleted) {
+      navigate("/ending");
+      return;
     }
-
-    await db.current_animal.update("current", {
-      feedCnt: newFeedCnt,
-      stage: nextStage,
-      favoriteGenre: nextFavoriteGenre ?? null,
-    });
-
-    await qc.invalidateQueries({ queryKey: animalKeys.current() });
+    if (prevAnimal.stage !== nextAnimal.stage) {
+      navigate("/growth", { state: { prevAnimal, nextAnimal } });
+    }
   };
 
-  return { goNextDay, previewGrowth, addFeedCnt };
+  return { goNextDay, previewGrowth, feedUntilNextStage };
 }
