@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import View from "./View";
 import { useList } from "./useList";
 import type { TabId } from "../main/Record";

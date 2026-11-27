@@ -1,5 +1,5 @@
 import { TopBar } from "@/shared";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import { CollectionFrame } from "../components";
 import { ANIMAL_JOB_APPEARANCE } from "@/entities/animal/model/jobAppearance";
 import { OneLine, BookList, BookListItem } from "./components";

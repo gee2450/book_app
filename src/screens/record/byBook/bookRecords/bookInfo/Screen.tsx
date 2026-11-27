@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import TopBar from "@/shared/TobBar";
 
 import type { BookInfo } from "@/entities/book/model/types";

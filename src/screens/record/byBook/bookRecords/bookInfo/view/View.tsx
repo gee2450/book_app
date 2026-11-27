@@ -2,7 +2,7 @@ import { TopBar } from "@/shared";
 import type { BookInfo } from "@/entities/book/model/types";
 import { EditButton, SaveButton } from "@/screens/record/components";
 import { Frame } from "../components";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useState } from "react";
 import EditView from "./EditView";
 import ReadView from "./ReadView";

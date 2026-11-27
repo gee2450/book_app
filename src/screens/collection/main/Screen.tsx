@@ -1,5 +1,5 @@
 import TopBar from "@/shared/TobBar";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { GridList } from "./components";
 import { CollectionFrame } from "../components";
 import type { Genre } from "@/entities/book/model";

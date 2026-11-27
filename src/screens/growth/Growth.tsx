@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import { getAnimalIdle } from "@/assets/images";
 import type { CurrentAnimal } from "@/entities/animal/model/types";
 

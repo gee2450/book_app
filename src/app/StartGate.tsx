@@ -1,5 +1,5 @@
 import { useCurrentAnimal } from "@/entities/animal/data/queries";
-import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router";
 
 function StartGate() {
   const { data, isLoading } = useCurrentAnimal();

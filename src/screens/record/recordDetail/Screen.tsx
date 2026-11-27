@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router";
 import { TopBar } from "@/shared";
 import View from "./View";
 import { useRecordDetail } from "@/entities/record/data/queries";

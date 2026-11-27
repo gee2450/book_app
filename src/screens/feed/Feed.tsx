@@ -1,6 +1,6 @@
 import { TopBar, EmotionPicker } from "@/shared";
 import { MemoPanel, FeedButton, ReadBookCover } from "../components";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { BookSelectButton, HintBox, FeedFrame } from "./components";
 import { useState } from "react";
 import type { EmotionId } from "@/entities/emotion/model/types";

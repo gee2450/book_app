@@ -1,5 +1,5 @@
 import { DeviceFrame } from "../components";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { ImagePanel } from "./components";
 import { useState } from "react";
 import { TextButton } from "../components/button";

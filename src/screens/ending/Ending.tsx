@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useCurrentAnimal } from "@/entities/animal/data/queries";
 import { useCreateJourney } from "@/features/createJourney";
-import { eunNeun } from "@/shared/lib/koreanJosa";
+import { josa } from "es-hangul";
 
 import { EndingIntro, EndingContent } from "./components";
 
@@ -48,7 +48,7 @@ export default function EndingScreen() {
     [favoriteGenre]
   );
 
-  const resultText = `${eunNeun(animalName)} [ ${endingJob} ]가 되었어요`;
+  const resultText = `${josa(animalName, "은/는")} [ ${endingJob} ]${josa.pick(endingJob, "이/가")} 되었어요`;
 
   const [phase, setPhase] = useState<EndingPhase>("intro1");
 

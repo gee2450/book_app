@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router";
 import { TopBar } from "@/shared";
 import { ui } from "@/assets/images";
 import { PaperFrame } from "../components";

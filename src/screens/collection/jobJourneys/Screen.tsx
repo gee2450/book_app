@@ -1,5 +1,5 @@
 import TopBar from "@/shared/TobBar";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { CollectionFrame } from "../components";
 import { ANIMAL_JOB_APPEARANCE } from "@/entities/animal/model/jobAppearance";
 import type { AnimalType } from "@/entities/animal/model/types";
