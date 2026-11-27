@@ -19,8 +19,7 @@ function HomeFrame({
         id="home-frame"
         frameUrl={ui("home.webp")}
         slice="70 70 110 70"
-        borderWidth="20px 20px 100px 20px"
-        imageWidth="70px 70px 100px 70px"
+        borderWidth="20px 20px 110px 20px"
         fill
         className={[
           "h-full",

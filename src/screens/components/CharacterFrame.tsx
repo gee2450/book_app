@@ -17,10 +17,6 @@ function CharacterFrame({
   backgroundUrl = ui("background.webp"),
   bottomSlot,
 }: CharacterFrameProps) {
-  const SLICE = "80";
-  const BORDER = "5px";
-  const IMAGE_WIDTH = "24px";
-
   return (
     <div
       className={[
@@ -67,9 +63,9 @@ function CharacterFrame({
           {/* frame */}
           <NineSliceBox
             frameUrl={ui("frame.webp")}
-            slice={SLICE}
-            borderWidth={BORDER}
-            imageWidth={IMAGE_WIDTH}
+            slice="80"
+            borderWidth="5px"
+            imageWidth="24px"
             fill={false}
             className="absolute inset-0 z-10"
           />

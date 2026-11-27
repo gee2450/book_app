@@ -12,9 +12,8 @@ const OneLine: FC<Props> = ({ children, onClick }) => {
   return (
     <NineSliceBox
       frameUrl={ui('small_box.webp')}
-      slice="90 60 60 110"
+      slice="100"
       borderWidth="12px 20px 12px 20px"
-      imageWidth="50px 30px 40px 60px"
       fill
       outset="0px"
       className="w-full flex gap-2 cursor-pointer select-none"
