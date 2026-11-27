@@ -30,7 +30,7 @@ export default function AppProviders({ children }: Props) {
 
   if (!ready) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-[#F8EAD8]">
+      <div className="flex h-app-100 w-screen items-center justify-center bg-[#F8EAD8]">
         <div className="flex flex-col items-center gap-4">
           <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#D4A574] border-t-[#8B6F47]"></div>
           <p className="text-sm text-[#8B6F47]">로딩 중...</p>

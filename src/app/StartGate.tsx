@@ -5,7 +5,7 @@ function StartGate() {
   const { data, isLoading } = useCurrentAnimal();
 
   if (isLoading) {
-    return <div className="min-h-dvh flex items-center justify-center">로딩중...</div>;
+    return <div className="min-h-app-100 flex items-center justify-center">로딩중...</div>;
   }
 
   if (data) {

@@ -56,7 +56,7 @@ export default function EndingContent({
           src={src}
           alt=""
           className={[
-            "block w-auto h-auto max-w-screen max-h-screen object-contain transition-opacity duration-1000",
+            "block w-auto h-auto max-w-screen max-h-app-100 object-contain transition-opacity duration-1000",
             showImage ? "opacity-100" : "opacity-0",
           ].join(" ")}
         />

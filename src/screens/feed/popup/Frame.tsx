@@ -20,7 +20,7 @@ export default function Frame({
       borderWidth="14px 20px 30px 20px"
       imageWidth="50px 32px 60px 32px"
       fill
-      className="pt-13 relative w-full box-border flex flex-col gap-3 h-[78dvh]"
+      className="pt-13 relative w-full box-border flex flex-col gap-3 h-app-78"
     >
       {/* Header */}
       <div className="w-full absolute top-0 left-0">

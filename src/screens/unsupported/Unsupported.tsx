@@ -34,7 +34,7 @@ function UnsupportedScreen({
           relative
           box-border
           w-[min(400px,calc(100vw-40px))]
-          max-h-[calc(100dvh-40px)]
+          max-h-[calc(var(--app-h)-40px)]
           overflow-hidden
           px-5
           pt-12
