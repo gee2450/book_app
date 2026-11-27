@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient, type InfiniteData } from "@tanstack/react-query";
 import { db } from "@/shared/infra/db/appDb";
 import { bookKeys } from "../keys";
+import { recordKeys } from "@/entities/record/data/keys";
 import type { BookInfo } from "@/entities/book/model/types";
 import type { BookListPage } from "../../model/paging";
 import type { RecordListItemModel } from "@/entities/record/model/types";
@@ -44,7 +45,7 @@ export function useUpdateBook() {
 
       // 2) book list들에서 해당 item patch (all pages)
       qc.setQueriesData<InfiniteData<BookListPage>>(
-        { queryKey: ["books"] }, (old) => {
+        { queryKey: bookKeys.all }, (old) => {
           if (!old?.pages) return old;
 
           return {
@@ -57,9 +58,9 @@ export function useUpdateBook() {
         }
       );
 
-      // 3) records가 book join 정보를 들고 있다면: 안전하게 invalidate
+      // 3) book을 join해서 들고 있는 모든 record 리스트 patch (책별 리스트 포함)
       qc.setQueriesData<InfiniteData<RecordListPage>>(
-        { queryKey: ["records", {"bookId": "all"}] }, (old) => {
+        { queryKey: recordKeys.all }, (old) => {
           if (!old?.pages) return old;
 
           return {
