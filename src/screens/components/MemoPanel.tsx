@@ -53,11 +53,11 @@ function MemoPanel({
     <NineSliceBox
       frameUrl={ui('memo.webp')}
       slice="200 130 130 130"
-      borderWidth="10px"
+      borderWidth="23px 20px"
       imageWidth="60px 30px 30px 30px"
       fill
       style={{ borderImageRepeat: "stretch" }}
-      className={["relative isolate w-full p-4 mb-3 overflow-visible", className]
+      className={["relative isolate w-full overflow-visible", className]
         .filter(Boolean)
         .join(" ")}
     >
@@ -68,8 +68,9 @@ function MemoPanel({
         className="pointer-events-none select-none absolute right-1 bottom-1 w-20 opacity-70 z-0"
       />
 
-      <div className="relative z-10 flex flex-col gap-5">
-        <div className="flex items-center gap-2">
+      <div className="relative z-10 flex flex-col gap-5.75">
+        <div className="flex items-center h-6.5"> 
+          {/* height = 60 - (border-top) - gap//2 */}
           <div className="font-black text-lg text-[#3B2A1A] leading-none">
             {title}
           </div>
@@ -81,7 +82,7 @@ function MemoPanel({
             aria-placeholder={emptyText}
             readOnly={readOnly}
             className={[
-              "w-full mb-5",
+              "w-full",
               "bg-transparent",
               "outline-none resize-none",
               "text-base text-[#3B2A1A] placeholder:text-[#3B2A1A]/60",
