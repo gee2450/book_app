@@ -1,16 +1,19 @@
 import { ui } from "@/assets/images";
-import React from "react";
+import React, { useRef } from "react";
+import { useHideMenuLabels } from "./useHideMenuLabels";
 
 
 type HomeMenuItemProps = {
   icon: React.ReactNode;
   label: string;
+  hideLabel?: boolean;
   onClick?: () => void;
 };
 
 function HomeMenuItem({
   icon,
   label,
+  hideLabel = false,
   onClick,
 }: HomeMenuItemProps) {
   return (
@@ -26,7 +29,13 @@ function HomeMenuItem({
       ].join(" ")}
     >
       <span>{icon}</span>
-      <span id="home-menu-label">{label}</span>
+      <span
+        id="home-menu-label"
+        data-menu-label
+        style={hideLabel ? { display: "none" } : undefined}
+      >
+        {label}
+      </span>
     </button>
   );
 }
@@ -54,21 +63,27 @@ function HomeMenu({
   onCollectionClick,
   onSettingsClick,
 }: BottomNavigationProps) {
+  const navRef = useRef<HTMLElement>(null);
+  const hideLabels = useHideMenuLabels(navRef);
+
   return (
-    <nav className="flex justify-around items-center">
+    <nav ref={navRef} className="flex justify-around items-center">
       <HomeMenuItem
         icon={Icon(ui("record_icon.webp"))}
         label="기록"
+        hideLabel={hideLabels}
         onClick={onRecordClick}
       />
       <HomeMenuItem
         icon={Icon(ui("collection_icon.webp"))}
         label="도감"
+        hideLabel={hideLabels}
         onClick={onCollectionClick}
       />
       <HomeMenuItem
         icon={Icon(ui("setting_icon.webp"))}
         label="설정"
+        hideLabel={hideLabels}
         onClick={onSettingsClick}
       />
     </nav>

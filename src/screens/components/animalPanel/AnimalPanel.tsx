@@ -7,10 +7,12 @@ import { getAnimalIdle } from "@/assets/images";
 type AnimalPanelProps = {
   animal: AnimalDetail;
   height?: number;
+  /** CharacterFrame 최소 높이 (기본 200px) */
+  minHeight?: number;
   className?: string;
 };
 
-function AnimalPanel({ animal, height, className }: AnimalPanelProps) {
+function AnimalPanel({ animal, height, minHeight, className }: AnimalPanelProps) {
   const imageUrl =
     animal.stage >= 4 && animal.favoriteGenre
       ? getAnimalIdle({
@@ -26,6 +28,7 @@ function AnimalPanel({ animal, height, className }: AnimalPanelProps) {
   return (
     <CharacterFrame
       height={height}
+      minHeight={minHeight}
       className={className}
       bottomSlot={<NamePlate name={animal.name} />}
     >
@@ -33,7 +36,8 @@ function AnimalPanel({ animal, height, className }: AnimalPanelProps) {
         <div
           className={[
             animal.stage === 1 ? "pb-3" : "",
-            "flex min-h-0 items-end justify-center",
+            // 영역이 줄어들면 이미지가 비율을 유지한 채 작아지도록 높이를 넘겨준다
+            "flex h-full min-h-0 items-end justify-center",
           ]
             .filter(Boolean)
             .join(" ")}

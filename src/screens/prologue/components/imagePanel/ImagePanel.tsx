@@ -10,7 +10,12 @@ type Props = {
 export default function ImagePanel({ page }: Props) {
 
   return (
-    <CharacterFrame height={260} backgroundUrl={ui("library.webp")}>
+    // 큰 화면에서는 260px, 높이가 부족하면 140px까지 줄어든다
+    <CharacterFrame
+      minHeight={140}
+      className="max-h-65"
+      backgroundUrl={ui("library.webp")}
+    >
       <div className="relative w-full h-full flex items-end justify-center">
         {page === 1 ?
           <BookImage

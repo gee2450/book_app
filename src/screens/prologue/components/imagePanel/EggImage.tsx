@@ -12,7 +12,7 @@ export default function EggImage({
     <img
       src={imageUrl}
       alt="animal"
-      className={`min-h-0 h-22.5  mb-5 object-contain object-center ${className ?? ""}`}
+      className={`min-h-0 h-22.5 max-h-[calc(100%-1.25rem)] mb-5 object-contain object-center ${className ?? ""}`}
       draggable={false}
     />
   );

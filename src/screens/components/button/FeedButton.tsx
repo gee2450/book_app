@@ -18,17 +18,17 @@ function FeedButton({
     <ButtonFrame
       onClick={onClick}
       disabled={disabled}
-      className={className}
-      contentClassName="gap-2 text-3xl font-bold"
+      className={["feed-button", className].filter(Boolean).join(" ")}
+      contentClassName="gap-2 font-bold"
     >
       <img
         src={ui("fox_icon.webp")}
         alt=""
         aria-hidden="true"
-        className="h-10 -translate-y-0.5 shrink-0"
+        className="feed-button-icon -translate-y-0.5 shrink-0"
         draggable={false}
       />
-      <span className="-translate-y-0.5">{text}</span>
+      <span className="feed-button-text -translate-y-0.5">{text}</span>
     </ButtonFrame>
   );
 }

@@ -13,7 +13,7 @@ export default function Image({ imageUrl, stage, className }: { imageUrl: string
     <img
       src={imageUrl}
       alt="animal"
-      className={`min-h-0 ${HEIGHT_CLASS[stage]} object-contain object-center ${className ?? ""}`}
+      className={`min-h-0 max-h-full ${HEIGHT_CLASS[stage]} object-contain object-center ${className ?? ""}`}
     />
   );
 }

@@ -5,6 +5,11 @@ import { ui } from "@/assets/images";
 type CharacterFrameProps = {
   children: ReactNode;
   height?: number;
+  /**
+   * 높이를 지정하지 않았을 때(flex-1) 줄어들 수 있는 최소 높이(px).
+   * 공간이 부족하면 이 영역이 가장 먼저 줄어든다.
+   */
+  minHeight?: number;
   className?: string;
   backgroundUrl?: string;
   bottomSlot?: ReactNode;
@@ -13,6 +18,7 @@ type CharacterFrameProps = {
 function CharacterFrame({
   children,
   height,
+  minHeight = 200,
   className,
   backgroundUrl = ui("background.webp"),
   bottomSlot,
@@ -20,14 +26,15 @@ function CharacterFrame({
   return (
     <div
       className={[
-        "min-h-50 flex flex-col items-center mt-2",
+        "flex flex-col items-center mt-2",
         bottomSlot ? "mb-5" : "mb-1",
         height ? "" : "flex-1",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
-      style={height ? { height } : undefined}
+      style={height ? { height } : { minHeight }}
+      data-shrinkable={height ? undefined : true}
     >
       <div className="relative w-full h-full flex flex-col items-center justify-center">
         <div className="relative w-full h-full">

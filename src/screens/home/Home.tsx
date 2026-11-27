@@ -137,7 +137,7 @@ const HomeScreen = () => {
       {...(import.meta.env.DEV
         ? { onDevModeClick: () => setDevModeOpen(true) }
         : {})}>
-      <AnimalPanel animal={currentAnimal} />
+      <AnimalPanel animal={currentAnimal} minHeight={140} />
       <PromptText text={promptText} />
 
       <FeedButton

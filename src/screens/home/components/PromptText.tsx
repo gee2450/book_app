@@ -48,7 +48,9 @@ export default function PromptText({ text, className }: PromptTextProps) {
         <span
           className={[
             "relative z-20 block text-balance leading-[1.2]",
-            text.length > LONG_TEXT_LENGTH ? "text-sm" : "break-keep",
+            text.length > LONG_TEXT_LENGTH
+              ? "home-prompt-text-long"
+              : "home-prompt-text break-keep",
           ].join(" ")}
         >
           {text}

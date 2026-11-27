@@ -11,7 +11,7 @@ export default function BookImage({
     <img
       src={imageUrl}
       alt="book"
-      className={`h-40 mb-5 object-contain ${className ?? ""}`}
+      className={`h-40 max-h-[calc(100%-1.25rem)] mb-5 object-contain ${className ?? ""}`}
       draggable={false}
     />
   );
