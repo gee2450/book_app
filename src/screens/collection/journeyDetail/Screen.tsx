@@ -1,5 +1,5 @@
 import { TopBar } from "@/shared";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { CollectionFrame } from "../components";
 import { ANIMAL_JOB_APPEARANCE } from "@/entities/animal/model/jobAppearance";
 import { OneLine, BookList, BookListItem } from "./components";
@@ -10,6 +10,7 @@ import { useGoBack } from "@/shared/lib/useGoBack";
 
 
 const Screen = () => {
+  const navigate = useNavigate();
   const goBack = useGoBack("/collection");
   const { animalId } = useParams<{ animalId?: string }>();
   
@@ -64,13 +65,16 @@ const Screen = () => {
           </div>
           <BookList className="mb-2">
             {journey.records.map((b) => (
-              <BookListItem key={b.id} book={b} />
+              <BookListItem
+                key={b.id}
+                book={b}
+                onClick={() => navigate(`/collection/journeys/${journey.animalInfo.id}/records/${b.id}`)}
+              />
             ))}
           </BookList>
-          {/* TODO: 어디까지 타고 들어갈수 있게 해야할지 모르겠음. 일단 비활성화 */}
-          {/* <OneLine>
-            <div className="w-full text-center">{journey.name}의 기록 모두 보기 →</div>
-          </OneLine> */}
+          <OneLine onClick={() => navigate(`/collection/journeys/${journey.animalInfo.id}/records`)}>
+            <div className="w-full text-center">{journey.animalInfo.name}의 기록 모두 보기 →</div>
+          </OneLine>
         </div>
 
       </CollectionFrame>

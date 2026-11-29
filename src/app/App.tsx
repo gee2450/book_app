@@ -18,6 +18,7 @@ const loadCollection = () => import("@/screens/collection");
 const CollectionScreen = lazy(() => loadCollection().then((m) => ({ default: m.CollectionScreen })));
 const JobJourneysScreen = lazy(() => loadCollection().then((m) => ({ default: m.JobJourneysScreen })));
 const JourneyDetailScreen = lazy(() => loadCollection().then((m) => ({ default: m.JourneyDetailScreen })));
+const JourneyRecordsScreen = lazy(() => loadCollection().then((m) => ({ default: m.JourneyRecordsScreen })));
 
 const loadRecord = () => import("@/screens/record");
 const RecordScreen = lazy(() => loadRecord().then((m) => ({ default: m.RecordScreen })));
@@ -54,6 +55,8 @@ function App() {
               <Route path="/collection" element={<CollectionScreen />} />
               <Route path="/collection/jobs/:genre" element={<JobJourneysScreen />} />
               <Route path="/collection/journeys/:animalId" element={<JourneyDetailScreen />}/>
+              <Route path="/collection/journeys/:animalId/records" element={<JourneyRecordsScreen />}/>
+              <Route path="/collection/journeys/:animalId/records/:bookId" element={<JourneyRecordsScreen />}/>
 
               <Route path="/ending" element={<EndingScreen/>}/>
             </Routes>

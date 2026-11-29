@@ -5,14 +5,16 @@ import { useObjectUrl } from "@/shared/lib/useObjectUrl";
 
 type Props = {
   book: BookDetailInfo;
+  onClick?: (book: BookDetailInfo) => void;
 };
 
-const BookListItem = ({ book }: Props) => {
+const BookListItem = ({ book, onClick }: Props) => {
   const objectUrl = useObjectUrl(book.image);
 
   return (
     <div
-      className="flex gap-2 cursor-pointer transition-all py-1"
+      className="flex gap-2 cursor-pointer transition-all py-1 active:opacity-70"
+      onClick={() => onClick?.(book)}
     >
       {/* 책 이미지 */}
       <img
