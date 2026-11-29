@@ -1,5 +1,5 @@
 import React from "react";
-import NineSliceBox from "@/shared/NineSliceBox";
+import { NineSliceBox } from "@/shared";
 import { ui } from "@/assets/images";
 
 type HomeFrameProps = {

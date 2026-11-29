@@ -1,6 +1,5 @@
-import NineSliceBox from "@/shared/NineSliceBox";
+import { NineSliceBox, PaperTexture } from "@/shared";
 import { getAnimalIdle, ui } from "@/assets/images";
-import { PaperTexture } from "@/shared";
 import { useT } from "@/shared/i18n";
 
 type Props = {

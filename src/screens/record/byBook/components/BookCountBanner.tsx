@@ -1,4 +1,4 @@
-import NineSliceBox from "@/shared/NineSliceBox";
+import { NineSliceBox } from "@/shared";
 import { ui } from "@/assets/images";
 import { useT } from "@/shared/i18n";
 

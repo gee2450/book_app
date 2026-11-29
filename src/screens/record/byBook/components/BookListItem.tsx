@@ -1,4 +1,4 @@
-import NineSliceBox from "@/shared/NineSliceBox";
+import { NineSliceBox } from "@/shared";
 import { genreLabel, type BookDetailInfo } from "@/entities/book/model";
 import { ui } from "@/assets/images";
 import { useObjectUrl } from "@/shared/lib/useObjectUrl";

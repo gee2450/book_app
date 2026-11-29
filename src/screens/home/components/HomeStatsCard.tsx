@@ -1,4 +1,4 @@
-import NineSliceBox from "@/shared/NineSliceBox";
+import { NineSliceBox } from "@/shared";
 import { ui } from "@/assets/images";
 import type { Stage } from "@/entities/animal/model/types";
 import { getRemainingFeedCnt } from "@/entities/animal/model/growth";

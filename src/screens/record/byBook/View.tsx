@@ -1,4 +1,4 @@
-import TopBar from "@/shared/TobBar";
+import { TopBar } from "@/shared";
 import { PaperFrame } from "../components";
 import { BookList, BookListItem, BookCountBanner } from "./components";
 

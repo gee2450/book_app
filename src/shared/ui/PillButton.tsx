@@ -1,5 +1,5 @@
 import React from "react";
-import { pillClassName, type PillVariant } from "./pillStyle";
+import { pillClassName, type PillVariant } from "../style/pill";
 
 type Props = {
   children: React.ReactNode;

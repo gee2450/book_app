@@ -1,4 +1,4 @@
-import TopBar from "@/shared/TobBar";
+import { TopBar } from "@/shared";
 import { useNavigate } from "react-router";
 import { GridList } from "./components";
 import { CollectionFrame } from "../components";

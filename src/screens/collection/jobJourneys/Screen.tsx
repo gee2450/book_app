@@ -1,4 +1,4 @@
-import TopBar from "@/shared/TobBar";
+import { TopBar } from "@/shared";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { CollectionFrame, DividerText } from "../components";
 import { ANIMAL_JOB_APPEARANCE } from "@/entities/animal/model/jobAppearance";

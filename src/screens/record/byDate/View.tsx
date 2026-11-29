@@ -1,4 +1,4 @@
-import TopBar from "@/shared/TobBar";
+import { TopBar } from "@/shared";
 import { RecordList, RecordCard } from "@/screens/components";
 import { PaperFrame } from "../components";
 import type { RecordListItemModel } from "@/entities/record/model/types";

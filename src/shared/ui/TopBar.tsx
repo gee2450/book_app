@@ -1,6 +1,6 @@
 import React from "react";
 import PaperTexture from "./PaperTexture";
-import { useT } from "./i18n";
+import { useT } from "../i18n";
 
 
 export type TopBarProps = {

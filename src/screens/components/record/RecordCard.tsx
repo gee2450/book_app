@@ -1,4 +1,4 @@
-import NineSliceBox from "@/shared/NineSliceBox";
+import { NineSliceBox } from "@/shared";
 import EmotionIcon from "@/entities/emotion/ui/emotionIcon";
 import { genreLabel } from "@/entities/book/model";
 import type { RecordListItemModel } from "@/entities/record/model/types";

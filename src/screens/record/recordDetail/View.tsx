@@ -1,8 +1,7 @@
 import { useCallback, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 
-import TopBar from "@/shared/TobBar";
-import { EmotionPicker } from "@/shared";
+import { TopBar, EmotionPicker } from "@/shared";
 import type { EmotionId } from "@/entities/emotion/model/types";
 import type { RecordListItemModel } from "@/entities/record/model/types";
 

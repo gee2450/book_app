@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import NineSliceBox from "@/shared/NineSliceBox";
+import { NineSliceBox } from "@/shared";
 import type { AnimalType } from "@/entities/animal/model/types";
 import { ANIMAL_JOB_APPEARANCE } from "@/entities/animal/model/jobAppearance";
 import TravelTag from "./TravelTag";

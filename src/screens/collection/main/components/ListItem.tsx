@@ -1,5 +1,4 @@
-import NineSliceBox from "@/shared/NineSliceBox";
-import FitText from "@/shared/FitText";
+import { NineSliceBox, FitText } from "@/shared";
 import unknownFoxUrl from "@/assets/images/animals/fox/unknown.png";
 import { ui } from "@/assets/images";
 import { useT } from "@/shared/i18n";

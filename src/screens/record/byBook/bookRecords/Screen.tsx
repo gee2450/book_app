@@ -1,6 +1,6 @@
 import { useLocation, useNavigate, useParams } from "react-router";
 
-import TopBar from "@/shared/TobBar";
+import { TopBar } from "@/shared";
 import { PaperFrame } from "../../components";
 
 import View from "./View";
