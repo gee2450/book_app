@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { HomeScreen } from "@/screens";
+import { useLanguage } from "@/shared/i18n";
 import { AppProviders } from "./providers";
 import StartGate from "./StartGate";
 import ScreenSizeGate from "./ScreenSizeGate";
@@ -30,6 +31,9 @@ const BookRecordsScreen = lazy(() => loadRecord().then((m) => ({ default: m.Book
 const BookInfoScreen = lazy(() => loadRecord().then((m) => ({ default: m.BookInfoScreen })));
 
 function App() {
+  // 언어가 바뀌면 앱 전체를 다시 그려서 getT()로 읽는 문구(장르·직업 이름 등)까지 새 언어로 바뀌게 한다
+  useLanguage();
+
   return (
     <ScreenSizeGate>
       <AppProviders>
