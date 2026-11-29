@@ -122,6 +122,21 @@ body {
   gap: clamp(0.25rem, calc(var(--app-vh) * 8 - 44px), 0.75rem);
 }
 
+/*
+ * 설정 화면: 세로가 짧은 폰에서는 위 여백과 묶음 사이 간격을 줄인다.
+ * 설정은 브라우저 주소창까지 있는 폰 화면에서 주로 보므로 범위를 조금 높게 잡았다:
+ * 화면 높이 600px 이하 최소값 → 750px 이상 원래값.
+ */
+.settings-frame-scroll {
+  /* 위 여백 12px → 28px */
+  padding-top: clamp(12px, calc(var(--app-vh) * 10.67 - 52px), 28px);
+}
+
+.settings-frame-list {
+  /* 묶음 사이 12px → 20px */
+  gap: clamp(12px, calc(var(--app-vh) * 5.33 - 20px), 20px);
+}
+
 /* DEV MODE 버튼: 하단 장식 안쪽 가운데 (110px일 때 높이 92px · 아래 여백 24px) */
 .home-dev-button {
   height: calc(var(--home-frame-bottom) * 92 / 110);

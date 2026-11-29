@@ -75,6 +75,7 @@ const HomeScreen = () => {
       <HomeMenu
         onRecordClick={() => navigate("/record")}
         onCollectionClick={() => navigate("/collection")}
+        onSettingsClick={() => navigate("/settings")}
       />
 
       {HomeDevMode && (

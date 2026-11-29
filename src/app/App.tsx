@@ -13,6 +13,7 @@ const PrologueScreen = lazy(() => import("@/screens/prologue"));
 const FeedScreen = lazy(() => import("@/screens/feed"));
 const GrowthScreen = lazy(() => import("@/screens/growth"));
 const EndingScreen = lazy(() => import("@/screens/ending"));
+const SettingsScreen = lazy(() => import("@/screens/settings"));
 
 const loadCollection = () => import("@/screens/collection");
 const CollectionScreen = lazy(() => loadCollection().then((m) => ({ default: m.CollectionScreen })));
@@ -59,6 +60,7 @@ function App() {
               <Route path="/collection/journeys/:animalId/records/:bookId" element={<JourneyRecordsScreen />}/>
 
               <Route path="/ending" element={<EndingScreen/>}/>
+              <Route path="/settings" element={<SettingsScreen />} />
             </Routes>
           </Suspense>
         </BrowserRouter>
