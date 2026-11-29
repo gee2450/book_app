@@ -28,7 +28,7 @@ function HomeMenuItem({
         "cursor-pointer",
       ].join(" ")}
     >
-      <span>{icon}</span>
+      {icon}
       <span
         id="home-menu-label"
         data-menu-label

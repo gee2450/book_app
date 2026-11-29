@@ -1,8 +1,5 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 
-/** 라벨 span의 top: 1px 보정 등으로 생기는 1~2px 오차는 넘침으로 보지 않는다 */
-const TOLERANCE_PX = 2;
-
 /**
  * 홈 메뉴 라벨(기록/도감/설정)을 숨길지 정한다.
  *
@@ -40,7 +37,7 @@ export function useHideMenuLabels(navRef: RefObject<HTMLElement | null>) {
 
       const required = container.scrollHeight - Math.max(slack, 0);
       const requiredWithLabels = required + (labelShown ? 0 : labelSpace);
-      const available = container.clientHeight + TOLERANCE_PX;
+      const available = container.clientHeight;
 
       setHideLabels(
         requiredWithLabels > available &&

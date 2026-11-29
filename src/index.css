@@ -168,6 +168,10 @@ body {
   image-rendering: pixelated;
 }
 
+/* 프레임 맨 아래라 1px만 삐져나가도 스크롤이 생긴다: 글자 보정을 레이아웃 안(padding)에서 하고, 줄 높이는 글꼴 기본값 */
 #home-menu-label {
   display: block;
+  position: static;
+  padding-top: var(--font-nudge-y);
+  line-height: normal;
 }
