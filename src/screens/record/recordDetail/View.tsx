@@ -1,5 +1,4 @@
 import { useCallback, useState } from "react";
-import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 
 import TopBar from "@/shared/TobBar";
@@ -12,13 +11,14 @@ import { EditButton, SaveButton } from "../components";
 import { updateRecordWithCache } from "@/entities/record/data/mutations/updateRecord";
 
 import { BottomBar, Frame, TopBanner } from "./components";
+import { useGoBack } from "@/shared/lib/useGoBack";
 
 type Props = {
   record: RecordListItemModel;
 };
 
 export default function View({ record }: Props) {
-  const navigate = useNavigate();
+  const goBack = useGoBack("/record");
   const queryClient = useQueryClient();
 
   const [isEditing, setIsEditing] = useState(false);
@@ -58,7 +58,7 @@ export default function View({ record }: Props) {
     <>
       <TopBar
         title="기록 보기"
-        onBack={() => navigate(-1)}
+        onBack={goBack}
         rightActions={
           isEditing ? (
             <SaveButton onClick={handleClickSave} />

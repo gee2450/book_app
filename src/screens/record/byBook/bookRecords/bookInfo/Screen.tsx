@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useParams } from "react-router";
 import TopBar from "@/shared/TobBar";
 
 import type { BookInfo } from "@/entities/book/model/types";
@@ -7,10 +7,11 @@ import View from "./view/View";
 
 import { useBookDetail } from "@/entities/book/data/queries";
 import { useUpdateBook } from "@/entities/book/data/mutation/updateBook";
+import { useGoBack } from "@/shared/lib/useGoBack";
 
 export default function BookInfoScreen() {
-  const navigate = useNavigate();
   const { bookId } = useParams<{ bookId: string }>();
+  const goBack = useGoBack(bookId ? `/record/by-book/${bookId}` : "/record/by-book");
 
   const updateBook = useUpdateBook();
 
@@ -48,7 +49,7 @@ export default function BookInfoScreen() {
   if (!bookId) {
     return (
       <div className="flex flex-col h-full w-full">
-        <TopBar title="책 정보" onBack={() => navigate(-1)} />
+        <TopBar title="책 정보" onBack={goBack} />
         <div className="flex-1 flex items-center justify-center text-black/50">
           책을 찾을 수 없어요
         </div>
@@ -59,7 +60,7 @@ export default function BookInfoScreen() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-full w-full">
-        <TopBar title="책 정보" onBack={() => navigate(-1)} />
+        <TopBar title="책 정보" onBack={goBack} />
         <div className="flex-1 flex items-center justify-center text-black/50">
           불러오는 중...
         </div>
@@ -70,7 +71,7 @@ export default function BookInfoScreen() {
   if (!book || bookQuery.isError) {
     return (
       <div className="flex flex-col h-full w-full">
-        <TopBar title="책 정보" onBack={() => navigate(-1)} />
+        <TopBar title="책 정보" onBack={goBack} />
         <div className="flex-1 flex items-center justify-center text-black/50">
           책을 찾을 수 없어요
         </div>

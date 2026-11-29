@@ -2,17 +2,17 @@ import { TopBar } from "@/shared";
 import type { BookInfo } from "@/entities/book/model/types";
 import { EditButton, SaveButton } from "@/screens/record/components";
 import { Frame } from "../components";
-import { useNavigate } from "react-router";
 import { useState } from "react";
 import EditView from "./EditView";
 import ReadView from "./ReadView";
+import { useGoBack } from "@/shared/lib/useGoBack";
 
 
 export default function View({book, onSave}: {
     book: BookInfo, 
     onSave: (book: BookInfo) => void,
   }) {
-  const navigate = useNavigate();
+  const goBack = useGoBack(`/record/by-book/${book.id}`);
 
   const [isEditing, setIsEditing] = useState(false);
   const [draftBook, setDraftBook] = useState<BookInfo>(book);
@@ -34,7 +34,7 @@ export default function View({book, onSave}: {
     <>
       <TopBar
         title="책 정보"
-        onBack={()=>navigate(-1)}
+        onBack={goBack}
         rightActions={
           isEditing ? (
             <SaveButton onClick={handleClickSave} />

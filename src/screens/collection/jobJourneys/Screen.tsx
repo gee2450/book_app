@@ -8,6 +8,7 @@ import type { JourneySummary } from "@/entities/journey/model/types";
 import { GENRE, type Genre } from "@/entities/book/model";
 import { useGenreJourneysList } from "@/entities/journey/data/queries";
 import { ui } from "@/assets/images";
+import { useGoBack } from "@/shared/lib/useGoBack";
 
 
 type ScreenLocationState = {
@@ -20,6 +21,7 @@ const DEFAULT_ANIMAL: AnimalType = "fox";
 
 const Screen = () => {
   const navigate = useNavigate();
+  const goBack = useGoBack("/collection");
 
   const { genre: paramGenre } = useParams<{ genre?: Genre }>();
   const location = useLocation() as { state: ScreenLocationState | null };
@@ -44,7 +46,7 @@ const Screen = () => {
 
   return (
     <div className="flex flex-col h-full w-full min-h-0">
-      <TopBar title={jobLabel} onBack={() => navigate(-1)} />
+      <TopBar title={jobLabel} onBack={goBack} />
       <CollectionFrame>
         <div className="h-full flex flex-col flex-1 gap-2">
           <div className="w-full flex flex-col items-center gap-2">

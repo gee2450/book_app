@@ -10,9 +10,11 @@ import { useFeedAnimal } from "@/features/feedAnimal/hooks/useFeedAnimal";
 import { ui } from "@/assets/images";
 import { nowIso } from "@/shared/lib/appDate";
 import { useFeedEventStore } from "@/features/feedAnimal/model/feedEvent.store";
+import { useGoBack } from "@/shared/lib/useGoBack";
 
 const FeedScreen = () => {
   const navigate = useNavigate();
+  const goBack = useGoBack("/home");
   const [book, setBook] = useState<BookInfo | DraftBook>();
   const [open, setOpen] = useState(false);
 
@@ -67,7 +69,7 @@ const FeedScreen = () => {
 
     const stageChanged = prevAnimal.stage !== nextAnimal.stage;
 
-    // 홈 말풍선의 "방금 먹은 직후" 메시지용 (navigate(-1)로는 state를 넘길 수 없어 스토어 사용)
+    // 홈 말풍선의 "방금 먹은 직후" 메시지용 (뒤로가기로는 state를 넘길 수 없어 스토어 사용)
     setFeedEvent({
       emotionId: emotion,
       memoLength: memo.trim().length,
@@ -82,13 +84,13 @@ const FeedScreen = () => {
       return;
     }
 
-    navigate(-1);
+    goBack();
   };
 
   return (
     <>
       <div className="flex h-full w-full flex-col">
-        <TopBar title="먹이주기" onBack={() => navigate(-1)} />
+        <TopBar title="먹이주기" onBack={goBack} />
         <FeedFrame className="flex-1 min-h-0">
           <div className="flex-1 min-h-0 overflow-y-auto">
             <div key={book?.id} className="flex flex-col gap-1">

@@ -8,9 +8,11 @@ import { useList } from "./useList";
 import { MoreButton } from "./components/moreButton";
 import type { BookDetailInfo } from "@/entities/book/model";
 import type { TabId } from "../../main/Record";
+import { useGoBack } from "@/shared/lib/useGoBack";
 
 export default function Screen() {
   const navigate = useNavigate();
+  const goBack = useGoBack("/record/by-book");
   const { bookId } = useParams();
 
   const location = useLocation() as { state?: { scope?: TabId, book?: BookDetailInfo } };
@@ -27,12 +29,12 @@ export default function Screen() {
     <div className="flex flex-col h-full w-full min-h-0">
       <TopBar
         title="책별 기록"
-        onBack={() => navigate(-1)}
+        onBack={goBack}
         rightActions={
           <MoreButton
             onClick={() => {
               console.log("book detail open");
-              navigate(`/book/${stateBook?.id}`, { state: { book: stateBook } });
+              navigate(`/book/${bookId}`, { state: { book: stateBook } });
             }}
           />
         }

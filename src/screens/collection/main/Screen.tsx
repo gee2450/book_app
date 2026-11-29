@@ -6,10 +6,12 @@ import type { Genre } from "@/entities/book/model";
 import { useList } from "./useList";
 import type { GenreMetInfo } from "@/entities/journey/model/types";
 import { ui } from "@/assets/images";
+import { useGoBack } from "@/shared/lib/useGoBack";
 
 
 const CollectionScreen = () => {
   const navigate = useNavigate();
+  const goBack = useGoBack("/home");
 
   // TODO: 실제 데이터로 교체
   const animal = "fox";
@@ -27,7 +29,7 @@ const CollectionScreen = () => {
 
   return (
     <div className="flex flex-col h-full w-full min-h-0">
-      <TopBar title="여우 컬랙션" onBack={() => navigate(-1)} />
+      <TopBar title="여우 컬랙션" onBack={goBack} />
       <CollectionFrame>
         <div className="w-full flex flex-col items-center gap-2">
           <img

@@ -3,9 +3,11 @@ import View from "./View";
 import { useList } from "./useList";
 import type { BookDetailInfo } from "@/entities/book/model/types";
 import type { TabId } from "../main/Record";
+import { useGoBack } from "@/shared/lib/useGoBack";
 
 export default function Screen() {
   const navigate = useNavigate();
+  const goBack = useGoBack("/record");
   const location = useLocation() as { state?: { scope?: TabId } };
   const { items, totalCount, isLoading, hasMore, loadMore } = useList(location.state?.scope);
 
@@ -20,7 +22,7 @@ export default function Screen() {
       isLoading={isLoading}
       hasMore={hasMore}
       loadMore={loadMore}
-      onBack={() => navigate(-1)}
+      onBack={goBack}
       onItemClick={onItemClick}
     />
   );
