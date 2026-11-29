@@ -2,15 +2,7 @@
   "files": [],
   "compilerOptions": {
     "forceConsistentCasingInFileNames": true,
-    "strict": true,
-    "baseUrl": "src",
-    "paths": {
-      "@/*": ["*"],
-      "@assets/*": ["assets/*"],
-      "@shared/*": ["shared/*"],
-      "@entities/*": ["entities/*"],
-      "@screens/*": ["screens/*"],
-    }
+    "strict": true
   },
   "references": [
     { "path": "./tsconfig.app.json" },
