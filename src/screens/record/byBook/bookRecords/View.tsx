@@ -1,7 +1,8 @@
 import type { BookDetailInfo } from "@/entities/book/model/types";
 import type { RecordListItemModel } from "@/entities/record/model/types";
 
-import { BookTitleWithGenre, RecordList, RecordListItem } from "./components";
+import { RecordList, BookRecordCard } from "@/screens/components";
+import { BookTitleWithGenre } from "./components";
 
 type Props = {
   book: BookDetailInfo;
@@ -42,11 +43,13 @@ export default function View({
           isLoading={isLoading}
           hasMore={hasMore}
           loadMore={loadMore}
+          className="px-5"
+          listClassName="gap-2"
           emptyText="이 책 기록이 없어요"
           scrollKey={scrollKey}
           getKey={(it) => it.id}
           onItemClick={onRecordClick}
-          renderItem={(it) => <RecordListItem item={it} />}
+          renderItem={(it) => <BookRecordCard item={it} />}
         />
       </div>
     </div>

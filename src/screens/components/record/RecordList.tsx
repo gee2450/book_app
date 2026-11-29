@@ -3,31 +3,37 @@ import { useScrollStore } from "@/shared/model/useScrollStore";
 
 type Props<T> = {
   items: T[];
-  isLoading?: boolean;
-  hasMore?: boolean;
-  loadMore?: () => void;
-
-  emptyText?: string;
+  isLoading: boolean;
+  hasMore: boolean;
+  loadMore: () => void;
 
   getKey: (item: T) => string;
   renderItem: (item: T) => React.ReactNode;
   onItemClick?: (item: T) => void;
 
-  className?: string;
+  emptyText?: string;
+  /** 다시 들어왔을 때 스크롤 위치를 복원할 키 */
   scrollKey?: string;
+
+  /** 스크롤 영역 (여백 등) */
+  className?: string;
+  /** 아이템 목록 (간격, 최대 너비 등) */
+  listClassName?: string;
 };
 
+/** 무한 스크롤 + 스크롤 위치 복원 기록 목록 */
 export default function RecordList<T>({
   items,
-  isLoading = false,
-  hasMore = true,
+  isLoading,
+  hasMore,
   loadMore,
-  emptyText = "기록이 없어요",
   getKey,
   renderItem,
   onItemClick,
-  className,
+  emptyText = "기록이 없어요",
   scrollKey,
+  className,
+  listClassName,
 }: Props<T>) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -38,36 +44,14 @@ export default function RecordList<T>({
   const markForRestore = useScrollStore((s) => s.markForRestore);
   const consumeRestoreFlag = useScrollStore((s) => s.consumeRestoreFlag);
 
-  const isEmpty = items.length === 0;
+  const isInitialLoading = isLoading && items.length === 0;
+  const isLoadingMore = isLoading && items.length > 0;
+  const showEmpty = !isLoading && items.length === 0;
 
   const saveScroll = useCallback(() => {
     if (!scrollKey || !containerRef.current) return;
     setPosition(scrollKey, containerRef.current.scrollTop);
   }, [scrollKey, setPosition]);
-
-  useEffect(() => {
-    if (!hasMore || !loadMore) return;
-
-    const target = sentinelRef.current;
-    const root = containerRef.current;
-    if (!target || !root) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          void loadMore();
-        }
-      },
-      {
-        root,
-        rootMargin: "200px",
-        threshold: 0,
-      }
-    );
-
-    io.observe(target);
-    return () => io.disconnect();
-  }, [hasMore, loadMore]);
 
   useEffect(() => {
     if (!scrollKey) return;
@@ -94,9 +78,6 @@ export default function RecordList<T>({
       return;
     }
 
-    const el = containerRef.current;
-    if (!el) return;
-
     const targetTop = getPosition(scrollKey);
     let tries = 0;
     const maxTries = 12;
@@ -122,43 +103,54 @@ export default function RecordList<T>({
     requestAnimationFrame(restore);
   }, [items.length, scrollKey, getPosition, consumeRestoreFlag]);
 
+  useEffect(() => {
+    if (!hasMore) return;
+
+    const target = sentinelRef.current;
+    const root = containerRef.current;
+    if (!target || !root) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        if (isLoadingMore) return;
+        loadMore();
+      },
+      { root, rootMargin: "300px 0px", threshold: 0 }
+    );
+
+    io.observe(target);
+    return () => io.disconnect();
+  }, [hasMore, loadMore, isLoadingMore]);
+
   return (
     <div
       ref={containerRef}
-      className={["h-full min-h-0 overflow-y-auto px-5", className]
-        .filter(Boolean)
-        .join(" ")}
+      className={["h-full min-h-0 w-full overflow-y-auto", className].filter(Boolean).join(" ")}
     >
-      {isEmpty ? (
-        <div className="py-10 text-center text-black/50">{emptyText}</div>
-      ) : (
-        <div className="flex flex-col gap-2 pb-6">
-          {items.map((it) => (
-            <div
-              key={getKey(it)}
-              onClick={() => {
-                saveScroll();
+      <div className={["flex flex-col pb-6", listClassName].filter(Boolean).join(" ")}>
+        {isInitialLoading && <div className="py-10 text-center text-black/50">불러오는 중…</div>}
+        {showEmpty && <div className="py-10 text-center text-black/50">{emptyText}</div>}
 
-                if (scrollKey) {
-                  markForRestore(scrollKey);
-                }
+        {items.map((it) => (
+          <div
+            key={getKey(it)}
+            onClick={() => {
+              saveScroll();
+              if (scrollKey) markForRestore(scrollKey);
+              onItemClick?.(it);
+            }}
+          >
+            {renderItem(it)}
+          </div>
+        ))}
 
-                onItemClick?.(it);
-              }}
-            >
-              {renderItem(it)}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {hasMore && <div ref={sentinelRef} className="h-10" />}
-
-      {isLoading && (
-        <div className="py-3 text-center text-sm text-black/40">
-          불러오는 중…
-        </div>
-      )}
+        {hasMore && (
+          <div ref={sentinelRef} className="py-6 text-center text-black/40">
+            {isLoadingMore ? "더 불러오는 중…" : " "}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

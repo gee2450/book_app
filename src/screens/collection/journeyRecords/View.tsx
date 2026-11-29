@@ -2,8 +2,7 @@ import { TopBar } from "@/shared";
 import type { JourneyDetail } from "@/entities/journey/model/types";
 import type { BookDetailInfo } from "@/entities/book/model";
 import type { RecordListItemModel } from "@/entities/record/model/types";
-import { RecordList as DateRecordList, RecordListItem as DateRecordListItem } from "@/screens/record/byDate/components";
-import { RecordList as BookRecordList, RecordListItem as BookRecordListItem } from "@/screens/record/byBook/bookRecords/components";
+import { RecordList, RecordCard, BookRecordCard } from "@/screens/components";
 import { CollectionFrame } from "../components";
 import { JourneyHeader } from "./components";
 
@@ -45,34 +44,20 @@ export default function View({
           book={book}
         />
 
-        <div className="-mx-5 flex-1 min-h-0 mb-5">
-          {book ? (
-            <div className="h-full pt-4">
-              <BookRecordList<RecordListItemModel>
-                items={items}
-                isLoading={isLoading}
-                hasMore={hasMore}
-                loadMore={loadMore}
-                emptyText="이 책 기록이 없어요"
-                scrollKey={scrollKey}
-                onItemClick={onRecordClick}
-                getKey={(it) => it.id}
-                renderItem={(it) => <BookRecordListItem item={it} />}
-              />
-            </div>
-          ) : (
-            <DateRecordList<RecordListItemModel>
-              items={items}
-              isLoading={isLoading}
-              hasMore={hasMore}
-              loadMore={loadMore}
-              emptyText="이 여우가 먹은 기록이 없어요"
-              scrollKey={scrollKey}
-              onItemClick={onRecordClick}
-              getKey={(it) => it.id}
-              renderItem={(it) => <DateRecordListItem item={it} />}
-            />
-          )}
+        <div className="flex-1 min-h-0 mb-5">
+          <RecordList<RecordListItemModel>
+            items={items}
+            isLoading={isLoading}
+            hasMore={hasMore}
+            loadMore={loadMore}
+            className="pt-4"
+            listClassName={book ? "gap-2" : "gap-3"}
+            emptyText={book ? "이 책 기록이 없어요" : "이 여우가 먹은 기록이 없어요"}
+            scrollKey={scrollKey}
+            onItemClick={onRecordClick}
+            getKey={(it) => it.id}
+            renderItem={(it) => (book ? <BookRecordCard item={it} /> : <RecordCard item={it} />)}
+          />
         </div>
       </CollectionFrame>
     </div>

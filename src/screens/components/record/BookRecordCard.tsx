@@ -1,23 +1,17 @@
+import NineSliceBox from "@/shared/NineSliceBox";
 import EmotionIcon from "@/entities/emotion/ui/emotionIcon";
 import type { RecordListItemModel } from "@/entities/record/model/types";
-import { NineSliceBox } from "@/shared";
 import { ui } from "@/assets/images";
 import { formatDisplayDate } from "@/shared/lib/date";
 
-
-export default function RecordListItem({
-  item,
-  onClick,
-}: {
+type Props = {
   item: RecordListItemModel;
-  onClick?: (item: RecordListItemModel) => void;
-}) {
+};
+
+/** 책이 정해진 화면용 기록 카드: 날짜 + 메모 */
+export default function BookRecordCard({ item }: Props) {
   return (
-    <button
-      type="button"
-      onClick={() => onClick?.(item)}
-      className="w-full text-left active:scale-[0.99]"
-    >
+    <button type="button" className="w-full text-left active:scale-[0.99]">
       <NineSliceBox
         frameUrl={ui("record_card.webp")}
         slice="110 100 150 100"

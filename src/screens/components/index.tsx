@@ -5,3 +5,4 @@ export { default as FrameBox } from "./FrameBox";
 
 export * from "./book";
 export * from "./button";
+export * from "./record";

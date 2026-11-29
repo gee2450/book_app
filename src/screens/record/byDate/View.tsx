@@ -1,5 +1,5 @@
 import TopBar from "@/shared/TobBar";
-import { RecordListItem, RecordList } from "./components";
+import { RecordList, RecordCard } from "@/screens/components";
 import { PaperFrame } from "../components";
 import type { RecordListItemModel } from "@/entities/record/model/types";
 import type { TabId } from "../main/Record";
@@ -36,11 +36,13 @@ export default function View({
           isLoading={isLoading}
           hasMore={hasMore}
           loadMore={loadMore}
+          className="p-5"
+          listClassName="w-full max-w-105 mx-auto gap-3"
           emptyText="날짜별 기록이 없어요"
           scrollKey={scrollKey}
           onItemClick={onItemClick}
           getKey={(it) => it.id}
-          renderItem={(it) => <RecordListItem item={it} />}
+          renderItem={(it) => <RecordCard item={it} />}
         />
       </PaperFrame>
     </div>
