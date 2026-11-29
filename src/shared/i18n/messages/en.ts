@@ -316,13 +316,17 @@ export const en: Messages = {
       title: "Data",
       export: "Export backup",
       exportButton: "Export",
+      exporting: "Saving…",
       exportDescription: "Save your reading records, fox, and settings in one file",
+      exportFailed: "Couldn't create the backup file. Please try again",
       lastBackup: (days: number | null) =>
         days === null
           ? "You haven't backed up yet"
           : days === 0
             ? "Last backup: today"
             : `Last backup: ${days} ${days === 1 ? "day" : "days"} ago`,
+      backupReminder: "It's been a while. Back up in case you switch devices or the app gets deleted",
+
       import: "Import",
       importButton: "Choose file",
       importDescription: "Restore your data from a backup file",

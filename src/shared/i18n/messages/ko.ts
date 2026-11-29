@@ -335,13 +335,17 @@ export const ko = {
       title: "데이터",
       export: "백업 내보내기",
       exportButton: "내보내기",
+      exporting: "저장 중…",
       exportDescription: "독서 기록, 여우, 설정을 파일 하나로 저장해요",
+      exportFailed: "백업 파일을 만들지 못했어요. 다시 시도해주세요",
       lastBackup: (days: number | null) =>
         days === null
           ? "아직 백업하지 않았어요"
           : days === 0
             ? "마지막 백업: 오늘"
             : `마지막 백업: ${days}일 전`,
+      backupReminder: "백업한 지 꽤 지났어요. 기기를 바꾸거나 앱이 지워질 때를 대비해 백업해두세요",
+
       import: "불러오기",
       importButton: "파일 선택",
       importDescription: "백업 파일로 데이터를 되살려요",
