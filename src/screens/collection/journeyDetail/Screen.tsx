@@ -46,7 +46,7 @@ const Screen = () => {
             "
             style={{ imageRendering: "pixelated" }}
           />
-          <OneLine>먹인 횟수: {journey.totalRecordCnt}</OneLine>
+          <OneLine>기록 횟수: {journey.totalRecordCnt}회</OneLine>
           <DividerText>이 여우가 먹은 이야기</DividerText>
           <BookList className="mb-2">
             {journey.records.map((b) => (

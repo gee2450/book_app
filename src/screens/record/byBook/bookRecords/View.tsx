@@ -33,7 +33,7 @@ export default function View({
           <span className="text-[20px] font-extrabold">
             {book.recordCount ?? items.length}
           </span>
-          <span>번 여우에게 먹이 줬어요</span>
+          <span>번 기록했어요</span>
         </div>
       </div>
 

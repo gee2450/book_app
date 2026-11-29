@@ -20,12 +20,12 @@ export default function JourneyHeader({ totalRecordCnt, book, ...titleProps }: P
             <span className="ml-2 text-sm font-normal text-black/60">{genreLabel[book.genre]}</span>
           </span>
           <span className="text-black/70">
-            이 책을 <span className="font-extrabold">{book.recordCount}</span>번 먹었어요
+            이 책을 <span className="font-extrabold">{book.recordCount}</span>번 기록했어요
           </span>
         </div>
       ) : (
         <span className="mt-1 text-black/70">
-          총 <span className="font-extrabold">{totalRecordCnt}</span>번 먹었어요
+          총 <span className="font-extrabold">{totalRecordCnt}</span>번 기록했어요
         </span>
       )}
     </JourneyTitle>
