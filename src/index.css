@@ -32,6 +32,17 @@
   --app-h: calc(var(--app-vh) * 100);
 }
 
+/* ------------------------------------------------------------------
+ * 글꼴 (@font-face는 index.html)
+ * --app-font     : 앱 전체 글꼴
+ * --font-nudge-y : 글자가 위로 떠 보이는 만큼 span 글자를 내리는 보정값 (필요 없으면 0px)
+ * 다국어: <html lang>을 바꾸고 :root:lang(ja) { --app-font: ...; --font-nudge-y: ...; } 로 덮어쓴다.
+ * ------------------------------------------------------------------ */
+:root {
+  --app-font: "Cafe24SurroundAir", sans-serif;
+  --font-nudge-y: 1px;
+}
+
 @utility h-app-* {
   height: calc(var(--app-vh) * --value(integer));
 }
@@ -66,11 +77,11 @@ body {
   background-image: url("/src/assets/images/paper.webp");
   background-repeat: repeat;
 
-  /* font cafe24 surround air setting(+span) */
-  font-family: "Cafe24SurroundAir", sans-serif;
+  /* 글꼴 · 글자 위치 보정 (위 "글꼴" 섹션) */
+  font-family: var(--app-font);
   span {
     position: relative;
-    top: 1px;
+    top: var(--font-nudge-y);
   }
 }
 
