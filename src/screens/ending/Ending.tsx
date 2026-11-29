@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useCurrentAnimal } from "@/entities/animal/data/queries";
 import { useCreateJourney } from "@/features/createJourney";
-import { josa } from "es-hangul";
 
 import { EndingIntro, EndingContent } from "./components";
 
@@ -10,8 +9,6 @@ import {
   INTRO_1_HOLD_MS,
   INTRO_2_HOLD_MS,
   INTRO_PAUSE_MS,
-  INTRO_TEXT_1,
-  INTRO_TEXT_2,
   RESULT_TEXT_HOLD_MS,
 } from "./model/ending.config";
 import {
@@ -20,6 +17,7 @@ import {
 } from "./model/ending.mapper";
 import BlurBackground from "./components/BlurBackground";
 import { GENRE } from "@/entities/book/model/types";
+import { useT } from "@/shared/i18n";
 
 type EndingPhase =
   | "intro1"
@@ -32,23 +30,20 @@ type EndingPhase =
 
 
 export default function EndingScreen() {
+  const t = useT();
   const { data: currentAnimal } = useCurrentAnimal();
   const { mutate: createJourney } = useCreateJourney();
 
   const favoriteGenre = currentAnimal?.favoriteGenre ?? GENRE.Unknown;
-  const animalName = currentAnimal?.name ?? "이 여우";
+  const animalName = currentAnimal?.name ?? t.ending.defaultName;
 
   const endingImage = useMemo(
     () => getEndingImageByGenre(favoriteGenre),
     [favoriteGenre]
   );
 
-  const endingJob = useMemo(
-    () => getEndingTitleByGenre(favoriteGenre),
-    [favoriteGenre]
-  );
-
-  const resultText = `${josa(animalName, "은/는")} [ ${endingJob} ]${josa.pick(endingJob, "이/가")} 되었어요`;
+  const endingJob = getEndingTitleByGenre(favoriteGenre);
+  const resultText = t.ending.result(animalName, endingJob);
 
   const [phase, setPhase] = useState<EndingPhase>("intro1");
 
@@ -142,7 +137,7 @@ export default function EndingScreen() {
         <EndingIntro
           key="intro1"
           visible
-          text={INTRO_TEXT_1}
+          text={t.ending.intro1}
           onDone={handleIntro1Done}
         />
       )}
@@ -151,7 +146,7 @@ export default function EndingScreen() {
         <EndingIntro
           key="intro2"
           visible
-          text={INTRO_TEXT_2}
+          text={t.ending.intro2}
           onDone={handleIntro2Done}
         />
       )}

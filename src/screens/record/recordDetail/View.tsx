@@ -12,12 +12,14 @@ import { updateRecordWithCache } from "@/entities/record/data/mutations/updateRe
 
 import { BottomBar, Frame, TopBanner } from "./components";
 import { useGoBack } from "@/shared/lib/useGoBack";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   record: RecordListItemModel;
 };
 
 export default function View({ record }: Props) {
+  const t = useT();
   const goBack = useGoBack("/record");
   const queryClient = useQueryClient();
 
@@ -42,14 +44,14 @@ export default function View({ record }: Props) {
 
   const handleClickSave = useCallback(async () => {
     if (draft.emotionId == null) {
-      alert("감정을 선택해주세요");
+      alert(t.record.selectEmotion);
       return;
     }
 
     await updateRecordWithCache(queryClient, record.id, draft.memo, draft.emotionId);
 
     setIsEditing(false);
-  }, [draft.memo, draft.emotionId, queryClient, record.id]);
+  }, [draft.memo, draft.emotionId, queryClient, record.id, t]);
 
   const memoValue = isEditing ? draft.memo : record.memo ?? "";
   const emotionId = isEditing ? draft.emotionId : record.emotionId;
@@ -57,7 +59,7 @@ export default function View({ record }: Props) {
   return (
     <>
       <TopBar
-        title="기록 보기"
+        title={t.record.title}
         onBack={goBack}
         rightActions={
           isEditing ? (
@@ -94,11 +96,11 @@ export default function View({ record }: Props) {
           )}
 
           <MemoPanel
-            title="메모"
+            title={t.common.memo}
             value={memoValue}
             onChange={isEditing ? (v) => setDraft((prev) => ({ ...prev, memo: v })) : undefined}
             readOnly={!isEditing}
-            emptyText="메모가 없어요"
+            emptyText={t.common.noMemo}
             showCounterWhenReadOnly={false}
           />
 

@@ -1,3 +1,4 @@
+import { useT } from "@/shared/i18n";
 type Props = {
   onClick: () => void;
   canSubmit: boolean;
@@ -13,7 +14,8 @@ export default function SubmitBookButton({
   isSaving,
   isEdit,
 }: Props) {
-  const label = isSaving ? "추가 중..." : isEdit ? "수정 완료" : "추가";
+  const t = useT();
+  const label = isSaving ? t.feed.popup.adding : isEdit ? t.feed.popup.editDone : t.feed.popup.add;
 
   const className = [
     "flex-1 rounded-xl border border-black/25 py-3 font-extrabold",

@@ -8,8 +8,10 @@ import View from "./view/View";
 import { useBookDetail } from "@/entities/book/data/queries";
 import { useUpdateBook } from "@/entities/book/data/mutation/updateBook";
 import { useGoBack } from "@/shared/lib/useGoBack";
+import { useT } from "@/shared/i18n";
 
 export default function BookInfoScreen() {
+  const t = useT();
   const { bookId } = useParams<{ bookId: string }>();
   const goBack = useGoBack(bookId ? `/record/by-book/${bookId}` : "/record/by-book");
 
@@ -49,9 +51,9 @@ export default function BookInfoScreen() {
   if (!bookId) {
     return (
       <div className="flex flex-col h-full w-full">
-        <TopBar title="책 정보" onBack={goBack} />
+        <TopBar title={t.bookInfo.title} onBack={goBack} />
         <div className="flex-1 flex items-center justify-center text-black/50">
-          책을 찾을 수 없어요
+          {t.bookInfo.notFound}
         </div>
       </div>
     );
@@ -60,9 +62,9 @@ export default function BookInfoScreen() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-full w-full">
-        <TopBar title="책 정보" onBack={goBack} />
+        <TopBar title={t.bookInfo.title} onBack={goBack} />
         <div className="flex-1 flex items-center justify-center text-black/50">
-          불러오는 중...
+          {t.common.loading}
         </div>
       </div>
     );
@@ -71,9 +73,9 @@ export default function BookInfoScreen() {
   if (!book || bookQuery.isError) {
     return (
       <div className="flex flex-col h-full w-full">
-        <TopBar title="책 정보" onBack={goBack} />
+        <TopBar title={t.bookInfo.title} onBack={goBack} />
         <div className="flex-1 flex items-center justify-center text-black/50">
-          책을 찾을 수 없어요
+          {t.bookInfo.notFound}
         </div>
       </div>
     );

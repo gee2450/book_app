@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { initDb } from "@/shared/infra/db/initDb";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   children: React.ReactNode;
@@ -8,6 +9,7 @@ type Props = {
 
 
 export default function AppProviders({ children }: Props) {
+  const t = useT();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export default function AppProviders({ children }: Props) {
       <div className="flex h-app-100 w-screen items-center justify-center bg-[#F8EAD8]">
         <div className="flex flex-col items-center gap-4">
           <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#D4A574] border-t-[#8B6F47]"></div>
-          <p className="text-sm text-[#8B6F47]">로딩 중...</p>
+          <p className="text-sm text-[#8B6F47]">{t.common.loading}</p>
         </div>
       </div>
     );

@@ -1,6 +1,6 @@
-import { useMemo } from "react";
 import { ui } from "@/assets/images";
 import type { TabId } from "../Record";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   tab: TabId;
@@ -8,7 +8,8 @@ type Props = {
 };
 
 function TopBanner({ tab, onChangeTab }: Props) {
-  const subtitle = useMemo(() => "여우가 읽은\n기억들을 모아두어요", []);
+  const t = useT();
+  const subtitle = t.record.subtitle;
 
   return (
     <div className="relative w-full">
@@ -34,11 +35,17 @@ function TopBanner({ tab, onChangeTab }: Props) {
   );
 }
 
-const TABS: { id: TabId; label: string; icon: string; iconClass: string; activeIconClass?: string }[] = [
-  { id: "currentAnimal", label: "이번 여우", icon: ui("fox_icon.webp"), iconClass: "h-5" },
+const TABS: {
+  id: TabId;
+  labelKey: "tabCurrent" | "tabAll";
+  icon: string;
+  iconClass: string;
+  activeIconClass?: string;
+}[] = [
+  { id: "currentAnimal", labelKey: "tabCurrent", icon: ui("fox_icon.webp"), iconClass: "h-5" },
   {
     id: "allJourney",
-    label: "전체 여행",
+    labelKey: "tabAll",
     icon: ui("footprint.webp"),
     iconClass: "h-4",
     // 원본이 연한 베이지라 꿀색 버튼 위에서는 묻혀서 갈색으로 진하게
@@ -57,6 +64,7 @@ function RecordTabs({
   value: TabId;
   onChange: (v: TabId) => void;
 }) {
+  const messages = useT();
   const activeIndex = Math.max(0, TABS.findIndex((t) => t.id === value));
 
   return (
@@ -112,7 +120,7 @@ function RecordTabs({
               ].join(" ")}
               draggable={false}
             />
-            {t.label}
+            {messages.record[t.labelKey]}
           </button>
         );
       })}

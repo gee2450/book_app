@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import TextareaAutosize from "react-textarea-autosize";
+import { useT } from "@/shared/i18n";
 
 type TitleMessage = {
   type: "error" | "warning" | "info";
@@ -9,7 +10,7 @@ type TitleMessage = {
 export default function TitleInput({
   value,
   maxLength = 50,
-  placeholder = "책 제목을 입력해 주세요",
+  placeholder: placeholderProp,
   message,
   onChange,
   onValidChange,
@@ -21,6 +22,8 @@ export default function TitleInput({
   onChange: (value: string) => void;
   onValidChange?: (isValid: boolean) => void;
 }) {
+  const t = useT();
+  const placeholder = placeholderProp ?? t.bookForm.titlePlaceholder;
   const composingRef = useRef(false);
   const length = value.length;
 
@@ -51,12 +54,12 @@ export default function TitleInput({
     (isEmpty
       ? {
         type: "error",
-        text: "책 제목을 입력해 주세요.",
+        text: t.bookForm.titleEmpty,
       }
       : !hasValidChar
         ? {
           type: "error",
-          text: "제목에는 한글, 영문 또는 숫자가 최소 1자 포함되어야 합니다.",
+          text: t.bookForm.titleInvalidChar,
         }
         : null);
 

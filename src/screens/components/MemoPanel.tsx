@@ -2,6 +2,7 @@ import { useRef } from "react";
 import TextareaAutosize from "react-textarea-autosize";
 import NineSliceBox from "@/shared/NineSliceBox";
 import { ui } from "@/assets/images";
+import { useT } from "@/shared/i18n";
 
 
 type MemoPanelProps = {
@@ -23,16 +24,20 @@ type MemoPanelProps = {
 };
 
 function MemoPanel({
-  title = "기록 남기기",
-  placeholder = "무슨 이야기든 좋아요.\n오늘의 생각을 남겨보세요.",
+  title: titleProp,
+  placeholder: placeholderProp,
   value = "",
   onChange,
   className,
   maxChars = 300,
   readOnly = false,
-  emptyText = "메모가 없어요",
+  emptyText: emptyTextProp,
   showCounterWhenReadOnly = false,
 }: MemoPanelProps) {
+  const t = useT();
+  const title = titleProp ?? t.memoPanel.title;
+  const placeholder = placeholderProp ?? t.memoPanel.placeholder;
+  const emptyText = emptyTextProp ?? t.common.noMemo;
   const composingRef = useRef(false);
 
   const clamp = (s: string) => (s.length > maxChars ? s.slice(0, maxChars) : s);

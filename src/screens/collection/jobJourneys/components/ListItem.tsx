@@ -7,6 +7,7 @@ import type { Genre } from "@/entities/book/model";
 import type { JourneySummary } from "@/entities/journey/model/types";
 import { ui } from "@/assets/images";
 import { formatDate } from "@/shared/lib/date";
+import { useT } from "@/shared/i18n";
 
 
 type Props = {
@@ -18,6 +19,7 @@ type Props = {
 };
 
 const ListItem: FC<Props> = ({ journey, animalType, genre, index, onClick }) => {
+  const t = useT();
   const imgUrl = ANIMAL_JOB_APPEARANCE[animalType][genre].imgUrl;
 
   return (
@@ -61,7 +63,7 @@ const ListItem: FC<Props> = ({ journey, animalType, genre, index, onClick }) => 
 
         <div className="h-0 border-b border-[#B7978D]"></div>
 
-        <div className="ml-auto text-sm">기록 횟수: {journey.totalRecordCnt}회</div>
+        <div className="ml-auto text-sm">{t.collection.recordCount(journey.totalRecordCnt)}</div>
       </div>
     </NineSliceBox>
   );

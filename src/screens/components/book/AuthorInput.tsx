@@ -1,3 +1,4 @@
+import { useT } from "@/shared/i18n";
 type Props = {
   value: string;
   placeholder?: string;
@@ -7,16 +8,17 @@ type Props = {
 
 export default function AuthorInput({
   value,
-  placeholder = "책 저자를 입력해 주세요",
+  placeholder,
   onChange,
   className = "",
 }: Props) {
+  const t = useT();
   return (
     <input
       name="author"
       type="text"
       value={value}
-      placeholder={placeholder}
+      placeholder={placeholder ?? t.bookForm.authorPlaceholder}
       onChange={(e) => onChange(e.target.value)}
       className={[
         "w-full",

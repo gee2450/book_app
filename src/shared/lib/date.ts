@@ -1,11 +1,12 @@
 import { differenceInCalendarDays, format, isSameDay } from "date-fns";
+import { getLocale } from "@/shared/i18n";
 import { getAppNow } from "./appDate";
 
 type DateInput = string | Date;
 
 export function formatDisplayDate(
   dateStr: string,
-  locale: string = navigator.language
+  locale: string = getLocale()
 ): string {
   return new Intl.DateTimeFormat(locale, {
     year: "numeric",

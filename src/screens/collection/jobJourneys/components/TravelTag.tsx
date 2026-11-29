@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import NineSliceBox from "@/shared/NineSliceBox";
 import { ui } from "@/assets/images";
+import { useT } from "@/shared/i18n";
 
 
 type Props = {
@@ -8,6 +9,7 @@ type Props = {
 };
 
 const TravelTag: FC<Props> = ({ index }) => {
+  const t = useT();
   return (
     <NineSliceBox
       frameUrl={ui('travel_tag.webp')}
@@ -19,7 +21,7 @@ const TravelTag: FC<Props> = ({ index }) => {
       style={{ imageRendering: "pixelated" }}
     >
       <div className="text-xs whitespace-nowrap">
-        여행 {index + 1}
+        {t.collection.trip(index + 1)}
       </div>
     </NineSliceBox>
   );

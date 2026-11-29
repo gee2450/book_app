@@ -1,10 +1,14 @@
 import NineSliceBox from "@/shared/NineSliceBox";
+import FitText from "@/shared/FitText";
 import unknownFoxUrl from "@/assets/images/animals/fox/unknown.png";
 import { ui } from "@/assets/images";
+import { useT } from "@/shared/i18n";
 
 
 type Props = {
   name: string;
+  /** 칸이 좁아 name이 넘칠 때 ("Fox"/"여우" 뺀 이름) */
+  shortName: string;
   imgUrl: string;
   metCount: number;
   onClick?: () => void;
@@ -13,11 +17,13 @@ type Props = {
 
 export default function ListItem({
   name,
+  shortName,
   imgUrl,
   metCount,
   onClick,
   className,
 }: Props) {
+  const t = useT();
   const isUnknown = metCount === 0;
 
   return (
@@ -62,11 +68,21 @@ export default function ListItem({
         {/* 텍스트 영역 */}
         <div className="flex flex-col mt-2 gap-3.5 text-center">
           <div className="text-[15px] font-black text-[#3B2A1A]">
-            {isUnknown ? "??? 여우" : name}
+            <FitText
+              full={isUnknown ? t.collection.unknownName : name}
+              short={isUnknown ? t.collection.unknownNameShort : shortName}
+            />
           </div>
 
           <div className="text-xs font-bold text-[#3B2A1A]/80">
-            {isUnknown ? "미발견 여우" : `만난 횟수: ${metCount}회`}
+            {isUnknown ? (
+              t.collection.undiscovered
+            ) : (
+              <FitText
+                full={t.collection.metCount(metCount)}
+                short={t.collection.metCountShort(metCount)}
+              />
+            )}
           </div>
         </div>
       </NineSliceBox>

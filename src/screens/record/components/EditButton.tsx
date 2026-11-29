@@ -1,12 +1,14 @@
 import { ui } from "@/assets/images";
+import { useT } from "@/shared/i18n";
 
 
 export default function EditButton({ onClick }: { onClick: () => void }) {
+  const t = useT();
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label="더보기"
+      aria-label={t.common.more}
       className="w-12 h-12 flex items-center justify-center active:scale-95"
     >
       <img

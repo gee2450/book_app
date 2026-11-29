@@ -2,6 +2,7 @@ import NineSliceBox from "@/shared/NineSliceBox";
 import { ui } from "@/assets/images";
 import type { Stage } from "@/entities/animal/model/types";
 import { getRemainingFeedCnt } from "@/entities/animal/model/growth";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   todayRecordCount: number;
@@ -16,8 +17,11 @@ export default function HomeStatsCard({
   feedCnt,
   stage,
 }: Props) {
+  const t = useT();
   const { kind, remaining } = getRemainingFeedCnt(feedCnt, stage);
-  const goalLabel = kind === "ending" ? "엔딩까지" : "다음 성장까지";
+  const s = t.home.stats;
+  const goalLabel = kind === "ending" ? s.untilEnding : s.untilGrowth;
+  const unit = (forms: { one: string; other: string }, n: number) => (n === 1 ? forms.one : forms.other);
 
   return (
     <div className="flex justify-center">
@@ -30,7 +34,7 @@ export default function HomeStatsCard({
       >
         <div className="flex items-center justify-center text-center">
           <div className="flex flex-1 items-center justify-center gap-1.5 self-center">
-            <span className="home-stats-label">오늘</span>
+            <span className="home-stats-label">{s.today}</span>
             <span className="home-stats-value font-semibold"
               style={{ position: "relative", top: "0.3px" }}
             >
@@ -41,13 +45,13 @@ export default function HomeStatsCard({
           <div className="mx-3 h-6 w-px bg-[#cdbda7]" />
 
           <div className="flex flex-1 items-center justify-center gap-1.5 self-center">
-            <span className="home-stats-label">연속</span>
+            <span className="home-stats-label">{s.streak}</span>
             <span className="home-stats-value font-semibold"
               style={{ position: "relative", top: "0.3px" }}
             >
               {streak}
             </span>
-            <span className="home-stats-label">일</span>
+            <span className="home-stats-label">{unit(s.dayUnit, streak)}</span>
           </div>
         </div>
 
@@ -60,7 +64,9 @@ export default function HomeStatsCard({
           >
             {remaining}
           </span>
-          <span className="home-stats-label">번</span>
+          {unit(s.timeUnit, remaining) && (
+            <span className="home-stats-label">{unit(s.timeUnit, remaining)}</span>
+          )}
         </div>
       </NineSliceBox>
     </div>

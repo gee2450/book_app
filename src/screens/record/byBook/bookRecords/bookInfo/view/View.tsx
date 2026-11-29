@@ -6,12 +6,14 @@ import { useState } from "react";
 import EditView from "./EditView";
 import ReadView from "./ReadView";
 import { useGoBack } from "@/shared/lib/useGoBack";
+import { useT } from "@/shared/i18n";
 
 
 export default function View({book, onSave}: {
     book: BookInfo, 
     onSave: (book: BookInfo) => void,
   }) {
+  const t = useT();
   const goBack = useGoBack(`/record/by-book/${book.id}`);
 
   const [isEditing, setIsEditing] = useState(false);
@@ -33,7 +35,7 @@ export default function View({book, onSave}: {
   return (
     <>
       <TopBar
-        title="책 정보"
+        title={t.bookInfo.title}
         onBack={goBack}
         rightActions={
           isEditing ? (

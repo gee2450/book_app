@@ -81,7 +81,7 @@ export default function BookItem({
 
         {(item.genre || item.author) && (
           <div className="mt-1 text-sm text-[#3B2A1A]/80 truncate">
-            {item.genre && <span>{genreLabel[item.genre]}</span>}
+            {item.genre && <span>{genreLabel(item.genre)}</span>}
             {item.genre && item.author && (
               <span className="mx-2 text-[#3B2A1A]/30">·</span>
             )}

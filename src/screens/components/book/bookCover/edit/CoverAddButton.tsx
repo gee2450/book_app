@@ -1,15 +1,19 @@
+import { useT } from "@/shared/i18n";
 
 export default function CoverAddButton({
   onClick,
   className,
-  label = "책 표지 추가하기",
-  optionalText = "(선택)",
+  label: labelProp,
+  optionalText: optionalTextProp,
 }: {
   onClick?: () => void;
   className?: string;
   label?: string;
   optionalText?: string;
 }) {
+  const t = useT();
+  const label = labelProp ?? t.bookForm.coverAdd;
+  const optionalText = optionalTextProp ?? t.bookForm.coverOptional;
   return (
     <button
       type="button"

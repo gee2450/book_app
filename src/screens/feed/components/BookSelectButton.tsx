@@ -1,5 +1,6 @@
 import NineSliceBox from "@/shared/NineSliceBox";
 import { ui } from "@/assets/images";
+import { useT } from "@/shared/i18n";
 
 
 type BookSelectButtonProps = {
@@ -13,6 +14,7 @@ function BookSelectButton({
   disabled = false,
   className,
 }: BookSelectButtonProps) {
+  const t = useT();
   return (
     <button
       type="button"
@@ -48,7 +50,7 @@ function BookSelectButton({
         {/* 왼쪽: 책 아이콘 + 텍스트 */}
         <div className="flex items-center gap-2 -translate-y-0.5">
           <span className="translate-y-px">📖</span>
-          <span className="translate-y-px">책 선택</span>
+          <span className="translate-y-px">{t.feed.selectBook}</span>
         </div>
 
         {/* 오른쪽: 화살표 */}

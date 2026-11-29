@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { useScrollStore } from "@/shared/model/useScrollStore";
+import { useT } from "@/shared/i18n";
 
 type Props<T> = {
   items: T[];
@@ -30,11 +31,13 @@ export default function RecordList<T>({
   getKey,
   renderItem,
   onItemClick,
-  emptyText = "기록이 없어요",
+  emptyText: emptyTextProp,
   scrollKey,
   className,
   listClassName,
 }: Props<T>) {
+  const t = useT();
+  const emptyText = emptyTextProp ?? t.record.listEmpty;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const restoredRef = useRef(false);
@@ -129,7 +132,7 @@ export default function RecordList<T>({
       className={["h-full min-h-0 w-full overflow-y-auto", className].filter(Boolean).join(" ")}
     >
       <div className={["flex flex-col pb-6", listClassName].filter(Boolean).join(" ")}>
-        {isInitialLoading && <div className="py-10 text-center text-black/50">불러오는 중…</div>}
+        {isInitialLoading && <div className="py-10 text-center text-black/50">{t.common.loadingShort}</div>}
         {showEmpty && <div className="py-10 text-center text-black/50">{emptyText}</div>}
 
         {items.map((it) => (
@@ -147,7 +150,7 @@ export default function RecordList<T>({
 
         {hasMore && (
           <div ref={sentinelRef} className="py-6 text-center text-black/40">
-            {isLoadingMore ? "더 불러오는 중…" : " "}
+            {isLoadingMore ? t.common.loadingMore : " "}
           </div>
         )}
       </div>

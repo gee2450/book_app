@@ -9,6 +9,7 @@ import { GENRE, type Genre } from "@/entities/book/model";
 import { useGenreJourneysList } from "@/entities/journey/data/queries";
 import { ui } from "@/assets/images";
 import { useGoBack } from "@/shared/lib/useGoBack";
+import { useT } from "@/shared/i18n";
 
 
 type ScreenLocationState = {
@@ -20,6 +21,7 @@ const DEFAULT_GENRE: Genre = GENRE.Literature;
 const DEFAULT_ANIMAL: AnimalType = "fox";
 
 const Screen = () => {
+  const t = useT();
   const navigate = useNavigate();
   const goBack = useGoBack("/collection");
 
@@ -58,7 +60,7 @@ const Screen = () => {
             />
             <div className="flex flex-col w-full items-center">
               <span className="text-lg font-bold">{jobLabel}</span>
-              <DividerText>총 만남 : {metCount}회</DividerText>
+              <DividerText>{t.collection.totalMet(metCount)}</DividerText>
             </div>
           </div>
 

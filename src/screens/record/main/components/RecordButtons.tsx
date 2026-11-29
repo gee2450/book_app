@@ -1,6 +1,7 @@
 import React from "react";
 import { NineSliceBox } from "@/shared";
 import { ui } from "@/assets/images";
+import { useT } from "@/shared/i18n";
 
 
 function RecordButtons({
@@ -10,20 +11,21 @@ function RecordButtons({
   onByDate?: () => void;
   onByBook?: () => void;
 }) {
+  const t = useT();
   return (
     <div className="w-full px-6">
       <div className="w-full max-w-105 mx-auto mt-4 flex flex-col gap-1.5">
         <RecordBigButton
           frameUrl={ui("record_button.webp")}
           leftIcon={<span className="text-lg">🗓️</span>}
-          label="날짜별로 보기"
+          label={t.record.byDate}
           onClick={onByDate}
         />
 
         <RecordBigButton
           frameUrl={ui("record_button.webp")}
           leftIcon={<span className="text-lg">🦊</span>}
-          label="책별로 보기"
+          label={t.record.byBook}
           onClick={onByBook}
         />
       </div>

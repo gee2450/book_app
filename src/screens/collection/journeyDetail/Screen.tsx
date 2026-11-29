@@ -5,9 +5,11 @@ import { ANIMAL_JOB_APPEARANCE } from "@/entities/animal/model/jobAppearance";
 import { OneLine, BookList, BookListItem } from "./components";
 import { useJourney } from "@/entities/journey/data/queries";
 import { useGoBack } from "@/shared/lib/useGoBack";
+import { useT } from "@/shared/i18n";
 
 
 const Screen = () => {
+  const t = useT();
   const navigate = useNavigate();
   const goBack = useGoBack("/collection");
   const { animalId } = useParams<{ animalId?: string }>();
@@ -46,8 +48,8 @@ const Screen = () => {
             "
             style={{ imageRendering: "pixelated" }}
           />
-          <OneLine>기록 횟수: {journey.totalRecordCnt}회</OneLine>
-          <DividerText>이 여우가 먹은 이야기</DividerText>
+          <OneLine>{t.collection.recordCount(journey.totalRecordCnt)}</OneLine>
+          <DividerText>{t.collection.eatenStories}</DividerText>
           <BookList className="mb-2">
             {journey.records.map((b) => (
               <BookListItem
@@ -58,7 +60,7 @@ const Screen = () => {
             ))}
           </BookList>
           <OneLine onClick={() => navigate(`/collection/journeys/${journey.animalInfo.id}/records`)}>
-            <div className="w-full text-center">{journey.animalInfo.name}의 기록 모두 보기 →</div>
+            <div className="w-full text-center">{t.collection.seeAllRecords(journey.animalInfo.name)}</div>
           </OneLine>
         </div>
 

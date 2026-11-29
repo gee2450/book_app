@@ -1,6 +1,5 @@
-import { GENRES, genreLabel, type Genre } from "@/entities/book/model";
-
-const GENRE_OPTIONS = GENRES.map((value) => ({ value, label: genreLabel[value] }));
+import { GENRES, type Genre } from "@/entities/book/model";
+import { useT } from "@/shared/i18n";
 
 export default function GenreSelect({
   value,
@@ -9,6 +8,7 @@ export default function GenreSelect({
   value?: Genre;
   onChange: (value: Genre) => void;
 }) {
+  const t = useT();
   return (
     <select
       title="genre-select"
@@ -23,9 +23,9 @@ export default function GenreSelect({
       value={value ?? ""}
       onChange={(e) => onChange(e.target.value as Genre)}
     >
-      {GENRE_OPTIONS.map((opt) => (
-        <option key={opt.value} value={opt.value}>
-          {opt.label}
+      {GENRES.map((genre) => (
+        <option key={genre} value={genre}>
+          {t.genre[genre]}
         </option>
       ))}
     </select>

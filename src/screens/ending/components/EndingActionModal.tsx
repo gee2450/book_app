@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   onRestart: () => void;
@@ -7,6 +8,7 @@ type Props = {
 };
 
 export default function EndingActionModal({ onRestart, onClose, style }: Props) {
+  const t = useT();
   return (
     <>
       {/* 오버레이 - 페이드인 */}
@@ -46,7 +48,7 @@ export default function EndingActionModal({ onRestart, onClose, style }: Props) 
               onClick={onRestart}
               className="flex w-full items-center justify-center py-4 text-lg font-semibold text-[#6B4423]"
             >
-              새로운 여정 시작하기
+              {t.ending.newJourney}
             </button>
 
             {/* 계속 보기 버튼 */}
@@ -55,7 +57,7 @@ export default function EndingActionModal({ onRestart, onClose, style }: Props) 
               onClick={onClose}
               className="flex w-full items-center justify-center border-b border-[#D8B8AC] py-4 text-lg font-semibold text-[#4C342E]"
             >
-              엔딩 계속 보기
+              {t.ending.keepWatching}
             </button>
           </div>
         </div>

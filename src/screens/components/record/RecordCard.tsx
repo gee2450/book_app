@@ -4,6 +4,7 @@ import { genreLabel } from "@/entities/book/model";
 import type { RecordListItemModel } from "@/entities/record/model/types";
 import { ui } from "@/assets/images";
 import { formatDisplayDate } from "@/shared/lib/date";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   item: RecordListItemModel;
@@ -11,6 +12,7 @@ type Props = {
 
 /** 기록 카드: 책 제목 + 장르 + 날짜 + 메모 */
 export default function RecordCard({ item }: Props) {
+  const t = useT();
   return (
     <button type="button" className="w-full text-left active:scale-[0.99]">
       <NineSliceBox
@@ -31,14 +33,14 @@ export default function RecordCard({ item }: Props) {
             </div>
 
             <div className="mt-1 flex items-center justify-between text-sm text-black/60">
-              <span className="truncate">{genreLabel[item.bookInfo.genre]}</span>
+              <span className="truncate">{genreLabel(item.bookInfo.genre)}</span>
               <span className="shrink-0">{formatDisplayDate(item.date)}</span>
             </div>
 
             {item.memo ? (
               <div className="mt-3 text-[15px] text-black/70 line-clamp-2">{item.memo}</div>
             ) : (
-              <div className="mt-3 text-[15px] text-black/30">메모가 없어요</div>
+              <div className="mt-3 text-[15px] text-black/30">{t.common.noMemo}</div>
             )}
           </div>
         </div>

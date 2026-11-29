@@ -1,6 +1,7 @@
 import NineSliceBox from "@/shared/NineSliceBox";
 import { getAnimalIdle, ui } from "@/assets/images";
 import { PaperTexture } from "@/shared";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   widthTooSmall: boolean;
@@ -11,7 +12,13 @@ function UnsupportedScreen({
   widthTooSmall,
   heightTooSmall,
 }: Props) {
+  const t = useT();
   const isBothTooSmall = widthTooSmall && heightTooSmall;
+  const [problem, fix] = isBothTooSmall
+    ? t.unsupported.both
+    : widthTooSmall
+      ? t.unsupported.width
+      : t.unsupported.height;
 
   return (
     <main className="fixed inset-0 flex items-center justify-center overflow-hidden bg-[#F5DCD9]">
@@ -38,7 +45,7 @@ function UnsupportedScreen({
         <div className="absolute left-0 top-0 w-full">
           <div className="flex h-8 items-center justify-center">
             <div className="text-[18px] font-extrabold text-[#584036]">
-              화면 크기 안내
+              {t.unsupported.title}
             </div>
           </div>
         </div>
@@ -52,41 +59,19 @@ function UnsupportedScreen({
           />
 
           <h2 className="mt-2 mb-0 text-[17px] font-extrabold text-[#584036]">
-            앗, 잠깐만요!
+            {t.unsupported.heading}
           </h2>
 
           <div className="mt-3 text-[14px] font-bold leading-6 text-[#584036]">
-            {isBothTooSmall ? (
-              <>
-                화면 크기가 조금 부족해요.
-                <br />
-                <span className="text-[#957361]">
-                  창을 더 크게 늘려주세요.
-                </span>
-              </>
-            ) : widthTooSmall ? (
-              <>
-                화면의 가로가 조금 부족해요.
-                <br />
-                <span className="text-[#957361]">
-                  창을 조금 더 넓혀주세요.
-                </span>
-              </>
-            ) : (
-              <>
-                화면의 세로가 조금 부족해요.
-                <br />
-                <span className="text-[#957361]">
-                  창을 조금 더 길게 늘려주세요.
-                </span>
-              </>
-            )}
+            {problem}
+            <br />
+            <span className="text-[#957361]">{fix}</span>
           </div>
 
           <p className="mt-5 mb-0 text-[11px] font-semibold leading-5 text-[#957361]">
-            화면 크기를 조정한 뒤
+            {t.unsupported.footer[0]}
             <br />
-            다시 방문해주세요!
+            {t.unsupported.footer[1]}
           </p>
         </div>
       </NineSliceBox>

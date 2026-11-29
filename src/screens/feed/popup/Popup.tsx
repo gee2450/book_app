@@ -3,6 +3,7 @@ import PopupOverlay from "./Overlay";
 import PopupFrame from "./Frame";
 import { SelectBookView, AddBookView } from "./views";
 import type { BookInfo, DraftBook } from "@/entities/book/model/types";
+import { useT } from "@/shared/i18n";
 
 type BookPopupView = "select" | "add";
 
@@ -19,6 +20,7 @@ export default function BookPopup({
   onClose,
   onSelectBook,
 }: BookPopupProps) {
+  const t = useT();
   const [view, setView] = useState<BookPopupView>("select");
   const [draftBooks, setDraftBooks] = useState<DraftBook[]>([]);
   const [initialDraft, setInitialDraft] = useState<DraftBook | undefined>();
@@ -45,7 +47,7 @@ export default function BookPopup({
   return (
     <PopupOverlay open={open} onClose={handleClose}>
       <PopupFrame
-        title={view === "select" ? "책 선택" : "새 책 추가"}
+        title={view === "select" ? t.feed.popup.selectTitle : t.feed.popup.addTitle}
         onClose={handleClose}
       >
         {view === "select" ? (

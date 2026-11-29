@@ -1,5 +1,6 @@
 import NineSliceBox from "@/shared/NineSliceBox";
 import { ui } from "@/assets/images";
+import { useT } from "@/shared/i18n";
 
 
 type Props = {
@@ -7,6 +8,7 @@ type Props = {
 };
 
 export default function BookCountBanner({ count }: Props) {
+  const t = useT();
   return (
     <NineSliceBox
       frameUrl={ui("book_cnt_box.webp")}
@@ -17,7 +19,7 @@ export default function BookCountBanner({ count }: Props) {
       style={{ imageRendering: "pixelated" }}
     >
       <span className="text-[20px] text-[#F3E4CF] tracking-wide">
-        책 {count}권
+        {t.record.bookCount(count)}
       </span>
     </NineSliceBox>
   );

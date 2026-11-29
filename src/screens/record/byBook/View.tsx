@@ -4,6 +4,7 @@ import { BookList, BookListItem, BookCountBanner } from "./components";
 
 import type { BookDetailInfo } from "@/entities/book/model/types";
 import { ui } from "@/assets/images";
+import { useT } from "@/shared/i18n";
 
 
 type Props = {
@@ -25,9 +26,10 @@ export default function View({
   onBack,
   onItemClick,
 }: Props) {
+  const t = useT();
   return (
     <div className="flex flex-col h-full w-full min-h-0">
-      <TopBar title="책별 기록" onBack={onBack} />
+      <TopBar title={t.record.byBookTitle} onBack={onBack} />
 
       <PaperFrame>
         <div className="flex h-full min-h-0 flex-col">
@@ -41,7 +43,7 @@ export default function View({
               isLoading={isLoading}
               hasMore={hasMore}
               loadMore={loadMore}
-              emptyText="책 기록이 없어요"
+              emptyText={t.record.byBookEmpty}
               getKey={(it) => it.id}
               renderItem={(it) => (
                 <BookListItem

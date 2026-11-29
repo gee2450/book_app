@@ -1,6 +1,7 @@
 import { genreLabel, type BookDetailInfo } from "@/entities/book/model";
 import { ui } from "@/assets/images";
 import { useObjectUrl } from "@/shared/lib/useObjectUrl";
+import { useT } from "@/shared/i18n";
 
 
 type Props = {
@@ -9,6 +10,7 @@ type Props = {
 };
 
 const BookListItem = ({ book, onClick }: Props) => {
+  const t = useT();
   const objectUrl = useObjectUrl(book.image);
 
   return (
@@ -33,7 +35,7 @@ const BookListItem = ({ book, onClick }: Props) => {
         {/* 장르 */}
         <span
           className="rounded-full flex-1 text-sm whitespace-nowrap">
-          {genreLabel[book.genre]}
+          {genreLabel(book.genre)}
         </span>
       </div>
 
@@ -41,7 +43,7 @@ const BookListItem = ({ book, onClick }: Props) => {
       {book.recordCount !== undefined && (
         // text가 이미지에 비해 위쪽에 붙어서 mt 설정
         <span className="text-gray-500 mt-1">
-          기록 {book.recordCount}회
+          {t.collection.bookRecordCount(book.recordCount)}
         </span>
       )}
     </div>

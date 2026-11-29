@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useT } from "@/shared/i18n";
 
 type Props<T> = {
   items: T[];
@@ -19,11 +20,13 @@ export default function BookList<T>({
   isLoading = false,
   hasMore = true,
   loadMore,
-  emptyText = "비어있어요",
+  emptyText: emptyTextProp,
   getKey,
   renderItem,
   className,
 }: Props<T>) {
+  const t = useT();
+  const emptyText = emptyTextProp ?? t.common.empty;
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const isEmpty = items.length === 0;
@@ -60,7 +63,7 @@ export default function BookList<T>({
       {hasMore && <div ref={sentinelRef} className="h-10" />}
 
       {isLoading && (
-        <div className="py-3 text-center text-black/40 text-sm">불러오는 중…</div>
+        <div className="py-3 text-center text-black/40 text-sm">{t.common.loadingShort}</div>
       )}
     </div>
   );

@@ -7,9 +7,11 @@ import { useList } from "./useList";
 import type { GenreMetInfo } from "@/entities/journey/model/types";
 import { ui } from "@/assets/images";
 import { useGoBack } from "@/shared/lib/useGoBack";
+import { useT } from "@/shared/i18n";
 
 
 const CollectionScreen = () => {
+  const t = useT();
   const navigate = useNavigate();
   const goBack = useGoBack("/home");
 
@@ -29,7 +31,7 @@ const CollectionScreen = () => {
 
   return (
     <div className="flex flex-col h-full w-full min-h-0">
-      <TopBar title="여우 컬랙션" onBack={goBack} />
+      <TopBar title={t.collection.title} onBack={goBack} />
       <CollectionFrame>
         <div className="w-full flex flex-col items-center gap-2">
           <img
@@ -39,8 +41,9 @@ const CollectionScreen = () => {
             style={{ imageRendering: "pixelated" }}
           />
           <div className="flex flex-col items-center justify-center">
-            <span>여우는 가장 많이 먹은</span>
-            <span>이야기의 색으로 자라요</span>
+            {t.collection.description.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
           </div>
         </div>
         <GridList animal={animal} metCounts={metCounts} onCardClick={handleCardClick} />

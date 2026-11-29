@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import TextareaAutosize from "react-textarea-autosize";
+import { useT } from "@/shared/i18n";
 
 
 export default function BookMemoPanel({
@@ -11,6 +12,7 @@ export default function BookMemoPanel({
   onChange: (value: string) => void;
   maxChars?: number;
 }) {
+  const t = useT();
   const composingRef = useRef(false);
   const len = value?.length || 0;
   const handleChange = (value: string) => {
@@ -20,7 +22,7 @@ export default function BookMemoPanel({
   return (
     <div className="border border-black/40 rounded-md py-1 px-2 text-right">
       <TextareaAutosize
-        aria-placeholder={"책 소개를 입력해 주세요"}
+        aria-placeholder={t.bookForm.memoPlaceholder}
         className={[
           "w-full",
           "bg-transparent",
@@ -32,7 +34,7 @@ export default function BookMemoPanel({
         minRows={3}
         maxRows={7}
         value={value}
-        placeholder={"책 소개를 입력해 주세요"}
+        placeholder={t.bookForm.memoPlaceholder}
         onChange={(e) => handleChange(e.target.value)}
         onCompositionStart={() => (composingRef.current = true)}
         onCompositionEnd={(e) => {

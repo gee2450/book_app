@@ -7,6 +7,7 @@ import {
   BookAuthorInput,
   CoverField,
 } from "@/screens/components";
+import { useT } from "@/shared/i18n";
 
 export default function EditView({
   book,
@@ -17,6 +18,7 @@ export default function EditView({
   maxChars?: number;
   onChange: (book: BookInfo) => void;
 }) {
+  const t = useT();
   const [title, setTitle] = useState(book.title);
   const [genre, setGenre] = useState<Genre>(book.genre);
   const [author, setAuthor] = useState(book.author ?? "");
@@ -75,22 +77,22 @@ export default function EditView({
       />
 
       <div className="flex flex-col gap-1">
-        책 제목
+        {t.bookInfo.bookTitle}
         <BookTitleInput value={title} onChange={handleTitle} />
       </div>
 
       <div className="flex flex-col gap-1">
-        장르
+        {t.bookInfo.genre}
         <BookGenreSelect value={genre} onChange={handleGenre} />
       </div>
 
       <div className="flex flex-col gap-1">
-        저자
+        {t.bookInfo.author}
         <BookAuthorInput value={author} onChange={handleAuthor} />
       </div>
 
       <div className="flex flex-col gap-1">
-        책 소개
+        {t.bookInfo.intro}
         <BookMemoPanel
           value={memo}
           onChange={handleMemo}

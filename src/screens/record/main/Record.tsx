@@ -4,9 +4,11 @@ import { ui } from "@/assets/images";
 import { PaperFrame } from "../components";
 import { TopBanner, RecordButtons } from "./components";
 import { useGoBack } from "@/shared/lib/useGoBack";
+import { useT } from "@/shared/i18n";
 export type TabId = "currentAnimal" | "allJourney";
 
 export default function RecordScreen() {
+  const t = useT();
   const navigate = useNavigate();
   const goBack = useGoBack("/home");
   const [searchParams, setSearchParams] = useSearchParams();
@@ -20,7 +22,7 @@ export default function RecordScreen() {
 
   return (
     <div className="flex flex-col h-full w-full">
-      <TopBar title="기록 보기" onBack={goBack} />
+      <TopBar title={t.record.title} onBack={goBack} />
 
       <PaperFrame>
         <div className="relative flex-1 min-h-0 w-full overflow-y-auto">

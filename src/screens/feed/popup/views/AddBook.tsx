@@ -9,6 +9,7 @@ import {
 } from "@/screens/components";
 import { buildDraftBook, hasDuplicateTitle } from "./bookForm.utils";
 import SubmitBookButton from "./SubmitBookButton";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   onBack: () => void;
@@ -21,6 +22,7 @@ export default function AddBookView({
   onDone,
   initialDraft,
 }: Props) {
+  const t = useT();
   const [title, setTitle] = useState(initialDraft?.title ?? "");
   const [author, setAuthor] = useState(initialDraft?.author ?? "");
   const [genre, setGenre] = useState<Genre>(initialDraft?.genre ?? GENRE.Unknown);
@@ -58,7 +60,7 @@ export default function AddBookView({
     if (!forceAdd) {
       const dup = await hasDuplicateTitle(title);
       if (dup) {
-        setDupMessage("같은 책이 이미 책장에 있어요. 그래도 이 책을 추가할까요?");
+        setDupMessage(t.feed.popup.duplicate);
         setForceAdd(true);
         return;
       }
@@ -93,7 +95,7 @@ export default function AddBookView({
         />
 
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-bold opacity-80">책 제목</label>
+          <label className="text-sm font-bold opacity-80">{t.feed.popup.titleLabel}</label>
           <BookTitleInput
             value={title}
             onChange={setTitle}
@@ -102,17 +104,17 @@ export default function AddBookView({
         </div>
 
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-bold opacity-80">책 저자(선택)</label>
+          <label className="text-sm font-bold opacity-80">{t.feed.popup.authorLabel}</label>
           <BookAuthorInput value={author} onChange={setAuthor} />
         </div>
 
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-bold opacity-80">책 장르</label>
+          <label className="text-sm font-bold opacity-80">{t.feed.popup.genreLabel}</label>
           <BookGenreSelect value={genre} onChange={setGenre} />
         </div>
 
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-bold opacity-80">책 소개(선택)</label>
+          <label className="text-sm font-bold opacity-80">{t.feed.popup.memoLabel}</label>
           <BookMemoPanel value={memo} onChange={setMemo} />
         </div>
       </div>
@@ -128,7 +130,7 @@ export default function AddBookView({
             onClick={onBack}
             className="flex-1 rounded-xl border border-black/25 bg-white/35 py-3 font-extrabold hover:bg-white/45"
           >
-            뒤로
+            {t.feed.popup.back}
           </button>
 
           <SubmitBookButton

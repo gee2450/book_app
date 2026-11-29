@@ -1,5 +1,6 @@
 import React from "react";
 import PaperTexture from "./PaperTexture";
+import { useT } from "./i18n";
 
 
 export type TopBarProps = {
@@ -18,6 +19,7 @@ function TopBar({
   showBottomStrip = true,
   className,
 }: TopBarProps) {
+  const t = useT();
   return (
     <header
       className={[
@@ -43,7 +45,7 @@ function TopBar({
         <button
           type="button"
           onClick={onBack}
-          aria-label="뒤로가기"
+          aria-label={t.common.back}
           className="w-12 h-12 flex items-center justify-center active:scale-95"
         >
           <span className="text-3xl leading-none text-[#3B2A1A]">←</span>

@@ -1,17 +1,15 @@
+import { LANGUAGE_OPTIONS, useT } from "@/shared/i18n";
 import SettingsItem from "../SettingsItem";
 import SettingsSelect from "../SettingsSelect";
 
-const OPTIONS = [
-  { value: "ko", label: "한국어" },
-  { value: "en", label: "English" },
-];
-
 export default function LanguageSetting() {
+  const t = useT();
+
   return (
     <SettingsItem
-      label="언어"
+      label={t.settings.language}
       htmlFor="language"
-      control={<SettingsSelect id="language" value="ko" options={OPTIONS} onChange={() => {}} />}
+      control={<SettingsSelect id="language" value="ko" options={LANGUAGE_OPTIONS} onChange={() => {}} />}
     />
   );
 }

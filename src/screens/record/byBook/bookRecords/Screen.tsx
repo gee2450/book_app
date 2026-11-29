@@ -9,8 +9,10 @@ import { MoreButton } from "./components/moreButton";
 import type { BookDetailInfo } from "@/entities/book/model";
 import type { TabId } from "../../main/Record";
 import { useGoBack } from "@/shared/lib/useGoBack";
+import { useT } from "@/shared/i18n";
 
 export default function Screen() {
+  const t = useT();
   const navigate = useNavigate();
   const goBack = useGoBack("/record/by-book");
   const { bookId } = useParams();
@@ -28,7 +30,7 @@ export default function Screen() {
   return (
     <div className="flex flex-col h-full w-full min-h-0">
       <TopBar
-        title="책별 기록"
+        title={t.record.byBookTitle}
         onBack={goBack}
         rightActions={
           <MoreButton

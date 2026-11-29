@@ -22,6 +22,7 @@ export default function GridList({ animal, metCounts, onCardClick }: Props) {
             <ListItem
               key={idx}
               name={fox.name}
+              shortName={fox.shortName}
               imgUrl={fox.imgUrl}
               metCount={metCount.count}
               onClick={() => onCardClick(fox.genre, metCount)}

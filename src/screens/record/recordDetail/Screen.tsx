@@ -3,8 +3,10 @@ import { TopBar } from "@/shared";
 import View from "./View";
 import { useRecordDetail } from "@/entities/record/data/queries";
 import { useGoBack } from "@/shared/lib/useGoBack";
+import { useT } from "@/shared/i18n";
 
 export default function Screen() {
+  const t = useT();
   const goBack = useGoBack("/record");
   const { recordId } = useParams<{ recordId: string }>();
 
@@ -14,11 +16,11 @@ export default function Screen() {
     return (
       <div className="flex flex-col h-full w-full">
         <TopBar
-          title="기록 보기"
+          title={t.record.title}
           onBack={goBack}
         />
         <div className="flex-1 flex items-center justify-center text-black/50">
-          불러오는 중...
+          {t.common.loading}
         </div>
       </div>
     );

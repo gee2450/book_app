@@ -12,8 +12,10 @@ import { ui } from "@/assets/images";
 import { nowIso } from "@/shared/lib/appDate";
 import { useFeedEventStore } from "@/features/feedAnimal/model/feedEvent.store";
 import { useGoBack } from "@/shared/lib/useGoBack";
+import { useT } from "@/shared/i18n";
 
 const FeedScreen = () => {
+  const t = useT();
   const navigate = useNavigate();
   const goBack = useGoBack("/home");
   const [book, setBook] = useState<BookInfo | DraftBook>();
@@ -57,7 +59,7 @@ const FeedScreen = () => {
       );
     } catch (e) {
       console.error("feed failed", e);
-      window.alert("기록을 저장하지 못했어요. 다시 시도해 주세요.");
+      window.alert(t.feed.saveFailed);
       return;
     }
 
@@ -91,7 +93,7 @@ const FeedScreen = () => {
   return (
     <>
       <div className="flex h-full w-full flex-col">
-        <TopBar title="먹이주기" onBack={goBack} />
+        <TopBar title={t.feed.title} onBack={goBack} />
         <FeedFrame className="flex-1 min-h-0">
           <div className="flex-1 min-h-0 overflow-y-auto">
             <div key={book?.id} className="flex flex-col gap-1">
@@ -103,7 +105,7 @@ const FeedScreen = () => {
                   <div className="mt-2 flex flex-1 flex-col">
                     <span>{book.title}</span>
                     {book.author && <span>{book.author}</span>}
-                    <span>{genreLabel[book.genre]}</span>
+                    <span>{genreLabel(book.genre)}</span>
                   </div>
                 </div>
               ) : (
@@ -112,11 +114,11 @@ const FeedScreen = () => {
 
               <img src={ui("divider_simple.webp")} alt="divider" className="w-full" />
 
-              <div className="text-center">이야기를 먹고 든 생각은?</div>
+              <div className="text-center">{t.feed.question}</div>
               <EmotionPicker value={emotion} onChange={setEmotion} />
 
               <MemoPanel
-                title="메모하기"
+                title={t.feed.memoTitle}
                 value={memo}
                 onChange={setMemo}
               />
@@ -124,7 +126,7 @@ const FeedScreen = () => {
           </div>
 
           <FeedButton
-            text="먹이주기"
+            text={t.home.feed}
             disabled={!canFeed}
             onClick={handleFeed}
           />

@@ -3,6 +3,7 @@ import type { RecordListItemModel } from "@/entities/record/model/types";
 
 import { RecordList, BookRecordCard } from "@/screens/components";
 import { BookTitleWithGenre } from "./components";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   book: BookDetailInfo;
@@ -21,19 +22,19 @@ export default function View({
   loadMore,
   onRecordClick,
 }: Props) {
+  const t = useT();
+  const recorded = t.collection.totalRecorded(book.recordCount ?? items.length);
   const scrollKey = `book-records:${book.id}`;
 
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="shrink-0 px-5 pt-4">
-        <BookTitleWithGenre title={book.title} genre={genreLabel[book.genre]} />
+        <BookTitleWithGenre title={book.title} genre={genreLabel(book.genre)} />
 
         <div className="mt-3 flex items-center justify-center gap-2 text-[16px] font-bold text-black/70">
-          <span>총</span>
-          <span className="text-[20px] font-extrabold">
-            {book.recordCount ?? items.length}
-          </span>
-          <span>번 기록했어요</span>
+          <span>{recorded.before.trim()}</span>
+          <span className="text-[20px] font-extrabold">{recorded.count}</span>
+          <span>{recorded.after.trim()}</span>
         </div>
       </div>
 
@@ -45,7 +46,7 @@ export default function View({
           loadMore={loadMore}
           className="px-5"
           listClassName="gap-2"
-          emptyText="이 책 기록이 없어요"
+          emptyText={t.record.bookRecordsEmpty}
           scrollKey={scrollKey}
           getKey={(it) => it.id}
           onItemClick={onRecordClick}

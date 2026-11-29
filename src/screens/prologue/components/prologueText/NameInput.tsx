@@ -1,6 +1,7 @@
 import { FrameBox } from "@/screens/components";
 import { useEffect } from "react";
 import TextareaAutosize from "react-textarea-autosize";
+import { useT } from "@/shared/i18n";
 
 type NameMessage = {
   type: "error" | "warning" | "info";
@@ -19,11 +20,13 @@ type Props = {
 export default function NameInput({
   value,
   maxLength = 10,
-  placeholder = "이름 입력하기",
+  placeholder: placeholderProp,
   message,
   onChange,
   onValidChange,
 }: Props) {
+  const t = useT();
+  const placeholder = placeholderProp ?? t.prologue.namePlaceholder;
   const sanitize = (text: string) => {
     return text.replace(/[^A-Za-z가-힣]/g, "").slice(0, maxLength);
   };
@@ -45,21 +48,21 @@ export default function NameInput({
     (isEmpty
       ? {
         type: "error",
-        text: "이름을 입력해 주세요.",
+        text: t.prologue.nameEmpty,
       }
       : !hasOnlyValidChar
         ? {
           type: "error",
-          text: "이름은 한글 또는 영문만 사용할 수 있어요.",
+          text: t.prologue.nameInvalidChar,
         }
         : !isWithinMaxLength
           ? {
             type: "error",
-            text: `이름은 ${maxLength}자 이하로 입력해 주세요.`,
+            text: t.prologue.nameTooLong(maxLength),
           }
           : {
             type: "info",
-            text: "이름은 나중에 수정할 수 없어요.",
+            text: t.prologue.nameCannotChange,
           });
 
   const messageColor = (() => {

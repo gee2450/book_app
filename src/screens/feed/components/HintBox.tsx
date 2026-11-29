@@ -1,5 +1,6 @@
 import NineSliceBox from "@/shared/NineSliceBox";
 import { ui } from "@/assets/images";
+import { useT } from "@/shared/i18n";
 
 
 type HintBoxProps = {
@@ -7,6 +8,7 @@ type HintBoxProps = {
 };
 
 function HintBox({ className }: HintBoxProps) {
+  const t = useT();
   return (
     <div className="w-full px-3">
       <NineSliceBox
@@ -25,7 +27,7 @@ function HintBox({ className }: HintBoxProps) {
           .filter(Boolean)
           .join(" ")}
       >
-        어떤 이야기를 먹일까요?
+        {t.feed.hint}
       </NineSliceBox>
     </div>
   );

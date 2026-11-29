@@ -12,6 +12,7 @@ import { getStreakDays } from "@/shared/lib/date";
 import { useConsumeFeedEvent } from "@/features/feedAnimal/model/feedEvent.store";
 import { getAppNow, useAppDateKey } from "@/shared/lib/appDate";
 import { decidePromptText } from "./model/decidePromptText";
+import { useT } from "@/shared/i18n";
 import { IS_DEV_TOOLS } from "@/shared/config/env";
 
 /** 배포 빌드에서는 IS_DEV_TOOLS가 false가 되어 dev 코드가 번들에서 빠진다 */
@@ -20,6 +21,7 @@ const HomeDevMode = IS_DEV_TOOLS
   : null;
 
 const HomeScreen = () => {
+  const t = useT();
   const navigate = useNavigate();
   const [devModeOpen, setDevModeOpen] = useState(false);
 
@@ -62,7 +64,7 @@ const HomeScreen = () => {
       <PromptText text={promptText} />
 
       <FeedButton
-        text="먹이주기"
+        text={t.home.feed}
         onClick={() => navigate("/feed")}
       />
 

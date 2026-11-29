@@ -1,13 +1,10 @@
+import { getT } from "@/shared/i18n";
 import type { Genre } from "./types";
 
-export const genreLabel: Record<Genre, string> = {
-  Literature: "문학",
-  HumanitiesSocial: "인문·사회",
-  ScienceTechnology: "과학·기술",
-  ArtEssay: "예술·에세이",
-  PracticalSelfHelp: "실용·자기관리",
-  Unknown: "잘 모르겠어요",
-};
+/** 장르 이름 (현재 언어) */
+export function genreLabel(genre: Genre): string {
+  return getT().genre[genre];
+}
 
 export const GENRES = [
   'Literature',

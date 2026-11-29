@@ -5,8 +5,10 @@ import { useState } from "react";
 import { TextButton } from "../components/button";
 import PrologueContent from "./components/prologueText/PrologueContent";
 import { useCreateAnimal } from "@/features/createAnimal/hooks/useCreateAnimal";
+import { useT } from "@/shared/i18n";
 
 const PrologueScreen = () => {
+  const t = useT();
   const navigate = useNavigate();
   const [page, setPage] = useState<1 | 2 | 3>(1);
   const [name, setName] = useState("");
@@ -52,11 +54,11 @@ const PrologueScreen = () => {
   const getButtonText = () => {
     switch (page) {
     case 1:
-      return "다음";
+      return t.common.next;
     case 2:
-      return "좋아";
+      return t.prologue.ok;
     case 3:
-      return isPending ? "시작하는 중..." : "여행 시작하기";
+      return isPending ? t.prologue.starting : t.prologue.start;
     default:
       return "";
     }

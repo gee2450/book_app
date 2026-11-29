@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   open: boolean;
@@ -15,6 +16,7 @@ export default function BookCoverSourceModal({
   onSelectFile,
   onRemoveImage,
 }: Props) {
+  const t = useT();
   if (!open) return null;
 
   const openPicker = (useCamera: boolean) => {
@@ -70,7 +72,7 @@ export default function BookCoverSourceModal({
               onClick={() => openPicker(true)}
               className="flex w-full items-center justify-center border-b border-[#D8B8AC] py-4 text-lg font-semibold text-[#4C342E]"
             >
-              사진 찍기
+              {t.bookForm.takePhoto}
             </button>
 
             <button
@@ -78,7 +80,7 @@ export default function BookCoverSourceModal({
               onClick={() => openPicker(false)}
               className="flex w-full items-center justify-center border-b border-[#D8B8AC] py-4 text-lg font-semibold text-[#4C342E]"
             >
-              갤러리에서 선택
+              {t.bookForm.pickFromGallery}
             </button>
 
             {hasImage && (
@@ -87,7 +89,7 @@ export default function BookCoverSourceModal({
                 onClick={onRemoveImage}
                 className="flex w-full items-center justify-center border-b border-[#D8B8AC] py-4 text-lg font-semibold text-red-500"
               >
-                사진 제거
+                {t.bookForm.removePhoto}
               </button>
             )}
 
@@ -96,7 +98,7 @@ export default function BookCoverSourceModal({
               onClick={onClose}
               className="flex w-full items-center justify-center py-4 text-lg font-semibold text-[#7A5A50]"
             >
-              취소
+              {t.common.cancel}
             </button>
           </div>
         </div>

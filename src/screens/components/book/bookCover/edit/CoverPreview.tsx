@@ -1,4 +1,5 @@
 import { useObjectUrl } from "@/shared/lib/useObjectUrl";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   image: Blob;
@@ -6,6 +7,7 @@ type Props = {
 };
 
 export default function CoverPreview({ image, onClick }: Props) {
+  const t = useT();
   const src = useObjectUrl(image);
 
   if (!src) return null;
@@ -24,7 +26,7 @@ export default function CoverPreview({ image, onClick }: Props) {
         />
 
         <div className="absolute bottom-0 left-0 w-full bg-white/60 text-center text-sm">
-          책 변경하기
+          {t.bookForm.coverChange}
         </div>
       </div>
     </button>

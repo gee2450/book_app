@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import BookItem from "./BookItem";
 import { useBookList } from "@/entities/book/data/queries";
 import type { BookInfo, DraftBook } from "@/entities/book/model";
+import { useT } from "@/shared/i18n";
 
 export default function SelectBookView({
   draftBooks,
@@ -14,6 +15,7 @@ export default function SelectBookView({
   onSelect: (selected: DraftBook | BookInfo) => void;
   onClose: () => void;
 }) {
+  const t = useT();
   const [selectedId, setSelectedId] = useState<string>();
   const [isDraft, setIsDraft] = useState<boolean>(false);
 
@@ -73,17 +75,17 @@ export default function SelectBookView({
               key={book.id}
               item={book}
               selected={selectedId === book.id}
-              badge="임시"
+              badge={t.feed.popup.draftBadge}
               onClick={() => handleDraftSelectId(book.id)}
             />))
         )}
 
         {/* ✅ 2. 실제 DB 책들 */}
         {isLoading ? (
-          <div className="py-6 text-center opacity-60">불러오는 중…</div>
+          <div className="py-6 text-center opacity-60">{t.common.loadingShort}</div>
         ) : realBooks.length === 0 ? (
           <div className="py-6 text-center opacity-60">
-            책이 없습니다.
+            {t.feed.popup.noBooks}
           </div>
         ) : (
           realBooks.map((book) => (
@@ -102,7 +104,7 @@ export default function SelectBookView({
         className="w-full rounded-xl border border-dashed border-black/25 bg-white/25 px-3 py-3 hover:bg-white/35"
         onClick={onAddClick}
       >
-        ＋ 새 책 추가
+        {t.feed.popup.addNew}
       </button>
 
       {/* 하단 버튼 */}
@@ -111,7 +113,7 @@ export default function SelectBookView({
           className="flex-1 rounded-xl border border-black/25 bg-white/35 py-3 font-extrabold hover:bg-white/45"
           onClick={onClose}
         >
-          취소
+          {t.common.cancel}
         </button>
 
         <button
@@ -124,7 +126,7 @@ export default function SelectBookView({
           disabled={!selectedId}
           onClick={handleSelect}
         >
-          {isDraft ? "책 편집 후 선택" : "선택"}
+          {isDraft ? t.feed.popup.selectAfterEdit : t.feed.popup.select}
         </button>
       </div>
     </div>

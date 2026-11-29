@@ -1,5 +1,6 @@
 import NineSliceBox from "@/shared/NineSliceBox";
 import { ui } from "@/assets/images";
+import { useT } from "@/shared/i18n";
 
 
 type BookSelectPopupProps = {
@@ -10,9 +11,10 @@ type BookSelectPopupProps = {
 
 export default function Frame({
   onClose,
-  title = "책 선택",
+  title,
   children
 }: BookSelectPopupProps) {
+  const t = useT();
   return (
     <NineSliceBox
       frameUrl={ui("popup.webp")}
@@ -25,10 +27,10 @@ export default function Frame({
       {/* Header */}
       <div className="w-full absolute top-0 left-0">
         <div className="relative flex items-center justify-between">
-          <div className="font-extrabold text-[18px] w-full text-center">{title}</div>
+          <div className="font-extrabold text-[18px] w-full text-center">{title ?? t.feed.popup.selectTitle}</div>
           <button
             onClick={onClose}
-            aria-label="닫기"
+            aria-label={t.common.close}
             className="absolute right-0 text-[20px] leading-none px-2 py-1 rounded-md hover:bg-black/5 active:scale-95"
           >
             ✕

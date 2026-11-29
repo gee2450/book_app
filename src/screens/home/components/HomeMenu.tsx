@@ -1,6 +1,7 @@
 import { ui } from "@/assets/images";
 import React, { useRef } from "react";
 import { useHideMenuLabels } from "./useHideMenuLabels";
+import { useT } from "@/shared/i18n";
 
 
 type HomeMenuItemProps = {
@@ -63,6 +64,7 @@ function HomeMenu({
   onCollectionClick,
   onSettingsClick,
 }: BottomNavigationProps) {
+  const t = useT();
   const navRef = useRef<HTMLElement>(null);
   const hideLabels = useHideMenuLabels(navRef);
 
@@ -70,19 +72,19 @@ function HomeMenu({
     <nav ref={navRef} className="flex justify-around items-center">
       <HomeMenuItem
         icon={Icon(ui("record_icon.webp"))}
-        label="기록"
+        label={t.home.menu.record}
         hideLabel={hideLabels}
         onClick={onRecordClick}
       />
       <HomeMenuItem
         icon={Icon(ui("collection_icon.webp"))}
-        label="도감"
+        label={t.home.menu.collection}
         hideLabel={hideLabels}
         onClick={onCollectionClick}
       />
       <HomeMenuItem
         icon={Icon(ui("setting_icon.webp"))}
-        label="설정"
+        label={t.home.menu.settings}
         hideLabel={hideLabels}
         onClick={onSettingsClick}
       />

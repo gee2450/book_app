@@ -1,4 +1,5 @@
 import { GENRE, type Genre } from "@/entities/book/model/types";
+import { getT } from "@/shared/i18n";
 
 import ending1 from "@/assets/images/animals/fox/endings/ending1.webp";
 import ending2 from "@/assets/images/animals/fox/endings/ending2.webp";
@@ -26,19 +27,5 @@ export function getEndingImageByGenre(genre?: Genre | null) {
 }
 
 export function getEndingTitleByGenre(genre?: Genre | null) {
-  switch (genre) {
-  case GENRE.Literature:
-    return "이야기 작가";
-  case GENRE.HumanitiesSocial:
-    return "사서";
-  case GENRE.ScienceTechnology:
-    return "별 관측가";
-  case GENRE.ArtEssay:
-    return "예술가";
-  case GENRE.PracticalSelfHelp:
-    return "시간 설계자";
-  case GENRE.Unknown:
-  default:
-    return "여행자";
-  }
+  return getT().ending.title[genre ?? GENRE.Unknown];
 }

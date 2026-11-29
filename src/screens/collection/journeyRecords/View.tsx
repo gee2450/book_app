@@ -5,6 +5,7 @@ import type { RecordListItemModel } from "@/entities/record/model/types";
 import { RecordList, RecordCard, BookRecordCard } from "@/screens/components";
 import { CollectionFrame } from "../components";
 import { JourneyHeader } from "./components";
+import { useT } from "@/shared/i18n";
 
 type Props = {
   journey: JourneyDetail;
@@ -29,11 +30,12 @@ export default function View({
   loadMore,
   onRecordClick,
 }: Props) {
+  const t = useT();
   const scrollKey = `journey-records:${journey.animalInfo.id}:${book?.id ?? "all"}`;
 
   return (
     <div className="flex flex-col h-full w-full min-h-0">
-      <TopBar title={`${journey.animalInfo.name ?? "여우"}의 기록`} onBack={onBack} />
+      <TopBar title={t.collection.recordsTitle(journey.animalInfo.name ?? t.common.defaultFoxName)} onBack={onBack} />
       <CollectionFrame>
         <JourneyHeader
           jobLabel={jobLabel}
@@ -52,7 +54,7 @@ export default function View({
             loadMore={loadMore}
             className="pt-4"
             listClassName={book ? "gap-2" : "gap-3"}
-            emptyText={book ? "이 책 기록이 없어요" : "이 여우가 먹은 기록이 없어요"}
+            emptyText={book ? t.collection.bookRecordsEmpty : t.collection.foxRecordsEmpty}
             scrollKey={scrollKey}
             onItemClick={onRecordClick}
             getKey={(it) => it.id}

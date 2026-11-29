@@ -2,6 +2,7 @@ import NineSliceBox from "@/shared/NineSliceBox";
 import { genreLabel, type BookDetailInfo } from "@/entities/book/model";
 import { ui } from "@/assets/images";
 import { useObjectUrl } from "@/shared/lib/useObjectUrl";
+import { useT } from "@/shared/i18n";
 
 
 type Props = {
@@ -15,6 +16,7 @@ export default function BookListItem({
   fallbackCoverUrl,
   onClick,
 }: Props) {
+  const t = useT();
   const objectUrl = useObjectUrl(item.image ?? null);
   const coverSrc = objectUrl ?? fallbackCoverUrl;
 
@@ -52,7 +54,7 @@ export default function BookListItem({
 
               {/* 📊 기록 개수 */}
               <div className="shrink-0 flex items-center gap-1">
-                <span className="text-black/50 text-sm">기록</span>
+                <span className="text-black/50 text-sm">{t.record.recordLabel}</span>
                 <span className="text-[20px] font-extrabold">
                   {item.recordCount}
                 </span>
@@ -61,7 +63,7 @@ export default function BookListItem({
             
             {/* 장르 · 작가 */}
             <div className="mt-1 text-[14px] text-black/60 flex gap-2">
-              <span className="shrink-0">{genreLabel[item.genre]}</span>
+              <span className="shrink-0">{genreLabel(item.genre)}</span>
               {item.author ? (
                 <>
                   <span className="text-black/30">·</span>

@@ -3,6 +3,7 @@ import { genreLabel } from "@/entities/book/model";
 import type { EmotionId } from "@/entities/emotion/model/types";
 import EmotionIcon from "@/entities/emotion/ui/emotionIcon";
 import { formatDisplayDate } from "@/shared/lib/date";
+import { useT } from "@/shared/i18n";
 
 type TopBannerProps = {
   book: BookInfo;
@@ -19,6 +20,7 @@ export default function TopBanner({
   emotionId,
   readOnly,
 }: TopBannerProps) {
+  const t = useT();
   return (
     <>
       {/* 책 정보 */}
@@ -29,7 +31,7 @@ export default function TopBanner({
 
         <div className="text-sm text-black/60 text-center">
           {book.author ? `${book.author} · ` : ""}
-          {genreLabel[book.genre]}
+          {genreLabel(book.genre)}
         </div>
       </div>
 
@@ -44,7 +46,7 @@ export default function TopBanner({
 
       {book.genre !== genreSnapshot && (
         <div className="text-xs text-red-500 text-center mt-1">
-          장르가 변경되었습니다
+          {t.record.genreChanged}
         </div>
       )}
     </>

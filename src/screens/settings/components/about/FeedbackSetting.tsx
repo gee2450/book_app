@@ -1,12 +1,15 @@
 import { PillButton } from "@/shared";
+import { useT } from "@/shared/i18n";
 import SettingsItem from "../SettingsItem";
 
 export default function FeedbackSetting() {
+  const t = useT();
+
   return (
     <SettingsItem
-      label="피드백 보내기"
-      control={<PillButton>메일 보내기</PillButton>}
-      description="불편한 점이나 바라는 점을 알려주세요"
+      label={t.settings.about.feedback}
+      control={<PillButton>{t.settings.about.feedbackMail}</PillButton>}
+      description={t.settings.about.feedbackDescription}
     />
   );
 }
