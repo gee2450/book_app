@@ -21,32 +21,32 @@ export default function RecordScreen() {
       <TopBar title="기록 보기" onBack={() => navigate(-1)} />
 
       <PaperFrame>
-        <div className="relative flex-1 w-full overflow-hidden">
-          {/* 하단 배경은 전체 화면 기준 absolute */}
-          <img
-            src={ui("record_bottom.webp")}
-            alt="record bottom"
-            className="absolute bottom-0 left-0 w-full pointer-events-none select-none"
-            style={{ imageRendering: "pixelated" }}
-          />
-
-          {/* ✅ 그냥 세로로 쌓기 */}
-          <div className="relative z-10 flex flex-col">
-            <TopBanner tab={tab} onChangeTab={changeTab} />
-            <RecordButtons
-              onByDate={() => {
-                setSearchParams({ tab }, { replace: true });
-                navigate("/record/by-date", {
-                  state: { scope: tab } // "currentAnimal" | "allJourney"
-                });
-              }}
-              onByBook={() => {
-                setSearchParams({ tab }, { replace: true });
-                navigate("/record/by-book", {
-                  state: { scope: tab } // "currentAnimal" | "allJourney"
-                });
-              }}
+        <div className="relative flex-1 min-h-0 w-full overflow-y-auto">
+          <div className="relative min-h-full">
+            <img
+              src={ui("record_bottom.webp")}
+              alt="record bottom"
+              className="absolute bottom-0 left-0 w-full pointer-events-none select-none"
+              style={{ imageRendering: "pixelated" }}
             />
+
+            <div className="relative z-10 flex flex-col">
+              <TopBanner tab={tab} onChangeTab={changeTab} />
+              <RecordButtons
+                onByDate={() => {
+                  setSearchParams({ tab }, { replace: true });
+                  navigate("/record/by-date", {
+                    state: { scope: tab } // "currentAnimal" | "allJourney"
+                  });
+                }}
+                onByBook={() => {
+                  setSearchParams({ tab }, { replace: true });
+                  navigate("/record/by-book", {
+                    state: { scope: tab } // "currentAnimal" | "allJourney"
+                  });
+                }}
+              />
+            </div>
           </div>
         </div>
       </PaperFrame>
