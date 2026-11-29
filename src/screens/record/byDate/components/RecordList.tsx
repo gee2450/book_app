@@ -165,8 +165,6 @@ export default function RecordList<T>({
             <div ref={sentinelRef} className="py-6 text-center text-black/40">
               {loadingMore ? "더 불러오는 중…" : " "}
             </div>
-          ) : items.length > 0 ? (
-            <div className="py-6 text-center text-black/30">끝!</div>
           ) : null}
         </div>
       </div>
