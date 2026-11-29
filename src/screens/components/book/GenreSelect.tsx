@@ -1,18 +1,6 @@
-import { GENRE, type Genre } from "@/entities/book/model";
+import { GENRES, genreLabel, type Genre } from "@/entities/book/model";
 
-type GenreOption = {
-  value: Genre;
-  label: string;
-};
-
-const GENRE_OPTIONS: GenreOption[] = [
-  { value: GENRE.Literature, label: "문학" },
-  { value: GENRE.HumanitiesSocial, label: "인문·사회" },
-  { value: GENRE.ScienceTechnology, label: "과학·기술" },
-  { value: GENRE.ArtEssay, label: "예술·에세이" },
-  { value: GENRE.PracticalSelfHelp, label: "실용·자기관리" },
-  { value: GENRE.Unknown, label: "잘 모르겠어요" },
-];
+const GENRE_OPTIONS = GENRES.map((value) => ({ value, label: genreLabel[value] }));
 
 export default function GenreSelect({
   value,

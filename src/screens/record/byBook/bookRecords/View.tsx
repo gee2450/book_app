@@ -1,4 +1,4 @@
-import type { BookDetailInfo } from "@/entities/book/model/types";
+import { genreLabel, type BookDetailInfo } from "@/entities/book/model";
 import type { RecordListItemModel } from "@/entities/record/model/types";
 
 import { RecordList, BookRecordCard } from "@/screens/components";
@@ -26,7 +26,7 @@ export default function View({
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="shrink-0 px-5 pt-4">
-        <BookTitleWithGenre title={book.title} genre={book.genre} />
+        <BookTitleWithGenre title={book.title} genre={genreLabel[book.genre]} />
 
         <div className="mt-3 flex items-center justify-center gap-2 text-[16px] font-bold text-black/70">
           <span>총</span>

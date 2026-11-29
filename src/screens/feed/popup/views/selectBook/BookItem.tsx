@@ -1,5 +1,6 @@
 import NineSliceBox from "@/shared/NineSliceBox";
 import type { BookInfo, DraftBook } from "@/entities/book/model/types";
+import { genreLabel } from "@/entities/book/model";
 import { ui } from "@/assets/images";
 import { useObjectUrl } from "@/shared/lib/useObjectUrl";
 
@@ -80,7 +81,7 @@ export default function BookItem({
 
         {(item.genre || item.author) && (
           <div className="mt-1 text-sm text-[#3B2A1A]/80 truncate">
-            {item.genre && <span className="mr-3">{item.genre}</span>}
+            {item.genre && <span className="mr-3">{genreLabel[item.genre]}</span>}
             {item.author && (
               <span className="text-[#3B2A1A]/75">저자, {item.author}</span>
             )}

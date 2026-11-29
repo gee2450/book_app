@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { EmotionId } from "@/entities/emotion/model/types";
 import { Popup } from "./popup";
 import type { BookInfo, DraftBook } from "@/entities/book/model/types";
+import { genreLabel } from "@/entities/book/model";
 import { useFeedAnimal } from "@/features/feedAnimal/hooks/useFeedAnimal";
 import { ui } from "@/assets/images";
 import { nowIso } from "@/shared/lib/appDate";
@@ -102,7 +103,7 @@ const FeedScreen = () => {
                   <div className="mt-2 flex flex-1 flex-col">
                     <span>{book.title}</span>
                     {book.author && <span>{book.author}</span>}
-                    <span>{book.genre}</span>
+                    <span>{genreLabel[book.genre]}</span>
                   </div>
                 </div>
               ) : (

@@ -1,5 +1,5 @@
 import NineSliceBox from "@/shared/NineSliceBox";
-import type { BookDetailInfo } from "@/entities/book/model/types";
+import { genreLabel, type BookDetailInfo } from "@/entities/book/model";
 import { ui } from "@/assets/images";
 import { useObjectUrl } from "@/shared/lib/useObjectUrl";
 
@@ -61,7 +61,7 @@ export default function BookListItem({
             
             {/* 장르 · 작가 */}
             <div className="mt-1 text-[14px] text-black/60 flex gap-2">
-              <span className="shrink-0">{item.genre}</span>
+              <span className="shrink-0">{genreLabel[item.genre]}</span>
               {item.author ? (
                 <>
                   <span className="text-black/30">·</span>

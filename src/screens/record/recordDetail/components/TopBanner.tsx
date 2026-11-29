@@ -1,4 +1,5 @@
 import type { BookInfo, Genre } from "@/entities/book/model/types";
+import { genreLabel } from "@/entities/book/model";
 import type { EmotionId } from "@/entities/emotion/model/types";
 import EmotionIcon from "@/entities/emotion/ui/emotionIcon";
 import { formatDisplayDate } from "@/shared/lib/date";
@@ -28,7 +29,7 @@ export default function TopBanner({
 
         <div className="text-sm text-black/60 text-center">
           {book.author ? `${book.author} · ` : ""}
-          {book.genre}
+          {genreLabel[book.genre]}
         </div>
       </div>
 
