@@ -28,6 +28,21 @@ function updateViewportHeight() {
 updateViewportHeight();
 window.addEventListener("resize", updateViewportHeight);
 
+/**
+ * 홈 화면 앱으로 켜지면 항상 "/"(StartGate)부터 시작한다.
+ * (iOS는 바로가기에 start_url 대신 그때 보던 URL을 저장하기도 함)
+ */
+function isStandalone() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
+}
+
+if (isStandalone() && window.location.pathname !== "/") {
+  window.history.replaceState(null, "", "/");
+}
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
