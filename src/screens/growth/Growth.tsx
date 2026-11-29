@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { motion } from "motion/react";
+import { hasAppHistory } from "@/shared/lib/useGoBack";
 
 import {
   BurstEffect,
@@ -28,10 +29,15 @@ export default function GrowthScreen() {
   const nextAnimal = state?.nextAnimal;
   const hasAnimals = !!prevAnimal && !!nextAnimal;
 
-  const goHome = useCallback(
-    () => navigate("/home", { replace: true }),
-    [navigate]
-  );
+  // 먹이주기 화면을 replace해서 들어오므로 뒤로 가면 원래 홈이다.
+  // 타이머와 탭이 둘 다 부를 수 있어서 한 번만 실행한다 (-1이 두 번이면 앱 밖으로 나감).
+  const exitedRef = useRef(false);
+  const goHome = useCallback(() => {
+    if (exitedRef.current) return;
+    exitedRef.current = true;
+    if (hasAppHistory()) navigate(-1);
+    else navigate("/home", { replace: true });
+  }, [navigate]);
 
   const { phase, isCharging, hasBurst, isRevealed } = useGrowthPhase(
     hasAnimals,

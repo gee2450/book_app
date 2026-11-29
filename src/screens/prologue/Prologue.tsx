@@ -22,7 +22,7 @@ const PrologueScreen = () => {
       },
       {
         onSuccess: () => {
-          navigate("/");
+          navigate("/", { replace: true });
         },
       }
     );

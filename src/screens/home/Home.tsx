@@ -33,7 +33,7 @@ const HomeScreen = () => {
 
   useEffect(() => {
     if (currentAnimal?.isCompleted) {
-      navigate("/ending");
+      navigate("/ending", { replace: true });
     }
   }, [currentAnimal?.isCompleted, navigate]);
 

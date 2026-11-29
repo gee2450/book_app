@@ -26,7 +26,7 @@ export function useDevMode(animal: CurrentAnimal, onClose: () => void) {
     onClose();
 
     if (animal.stage === 5) {
-      navigate("/ending");
+      navigate("/ending", { replace: true });
       return;
     }
 
@@ -53,7 +53,7 @@ export function useDevMode(animal: CurrentAnimal, onClose: () => void) {
 
     const { prevAnimal, currentAnimal: nextAnimal } = res;
     if (nextAnimal.isCompleted) {
-      navigate("/ending");
+      navigate("/ending", { replace: true });
       return;
     }
     if (prevAnimal.stage !== nextAnimal.stage) {

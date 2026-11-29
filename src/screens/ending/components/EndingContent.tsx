@@ -37,7 +37,7 @@ export default function EndingContent({
   }, [showImage]);
   
   const handleRestart = () => {
-    navigate("/prologue");
+    navigate("/prologue", { replace: true });
   };
 
   const handleShowActionModal = () => {

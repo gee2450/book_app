@@ -63,7 +63,7 @@ const FeedScreen = () => {
     const { prevAnimal, currentAnimal: nextAnimal } = res;
 
     if (nextAnimal.isCompleted) {
-      navigate("/ending");
+      navigate("/ending", { replace: true });
       return;
     }
 
@@ -80,7 +80,7 @@ const FeedScreen = () => {
     });
 
     if (stageChanged) {
-      navigate("/growth", { state: { prevAnimal, nextAnimal } });
+      navigate("/growth", { replace: true, state: { prevAnimal, nextAnimal } });
       return;
     }
 
