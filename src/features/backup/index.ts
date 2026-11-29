@@ -1,5 +1,6 @@
 export { exportBackup } from "./actions/exportBackup";
 export { importBackup, readBackupFile } from "./actions/importBackup";
+export { undoImport } from "./actions/undoImport";
 export {
   useBackupImport,
   type BackupImportDialog,
@@ -9,6 +10,9 @@ export {
 export {
   BACKUP_REMIND_DAYS,
   BackupError,
+  discardExpiredUndoSnapshot,
+  getUndoSnapshot,
+  UNDO_WINDOW_MS,
   useDaysSinceLastBackup,
   type BackupErrorReason,
   type ParsedBackup,

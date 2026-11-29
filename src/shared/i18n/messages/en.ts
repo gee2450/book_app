@@ -338,6 +338,7 @@ export const en: Messages = {
       importRecordCount: "Reading records",
       recordCount: (count: number) => String(count),
       importOverwrite: "This will overwrite your current data.",
+      importOverwriteNote: "You can undo once right after importing.",
       importConfirm: "Import",
       importErrorTitle: "Can't import",
       importError: {
@@ -348,6 +349,12 @@ export const en: Messages = {
       },
       importFailed: "Something went wrong while importing. Your current data is unchanged",
       importDone: "Backup imported",
+      undo: "Undo",
+      undoHint: "You can go back to your data from before the import, once",
+      undoDone: "Restored your data from before the import",
+      undoExpired: "The time to undo has passed",
+      undoFailed: "Couldn't undo. Please try again",
+
       reset: "Reset all data",
     },
 

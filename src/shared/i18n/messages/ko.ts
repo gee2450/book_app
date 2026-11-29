@@ -357,6 +357,7 @@ export const ko = {
       importRecordCount: "독서 기록",
       recordCount: (count: number) => `${count}개`,
       importOverwrite: "현재 데이터를 덮어씁니다.",
+      importOverwriteNote: "불러온 직후에는 한 번 되돌릴 수 있어요.",
       importConfirm: "불러오기",
       importErrorTitle: "불러올 수 없어요",
       importError: {
@@ -367,6 +368,12 @@ export const ko = {
       },
       importFailed: "불러오는 중에 문제가 생겼어요. 현재 데이터는 그대로예요",
       importDone: "백업을 불러왔어요",
+      undo: "되돌리기",
+      undoHint: "불러오기 전 데이터로 한 번 되돌릴 수 있어요",
+      undoDone: "불러오기 전으로 되돌렸어요",
+      undoExpired: "되돌릴 수 있는 시간이 지났어요",
+      undoFailed: "되돌리지 못했어요. 다시 시도해주세요",
+
       reset: "전체 초기화",
     },
 

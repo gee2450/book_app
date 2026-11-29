@@ -61,6 +61,17 @@ export async function readAppData(): Promise<AppData> {
   };
 }
 
+export async function isAppDataEmpty(): Promise<boolean> {
+  const counts = await Promise.all([
+    db.animals.count(),
+    db.current_animal.count(),
+    db.books.count(),
+    db.records.count(),
+    db.journeys.count(),
+  ]);
+  return counts.every((count) => count === 0);
+}
+
 /** 하나의 트랜잭션이라 중간에 실패하면 원래 데이터가 그대로 남는다 */
 export async function writeAppData(data: AppData) {
   await db.open();

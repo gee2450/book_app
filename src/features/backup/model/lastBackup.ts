@@ -32,6 +32,11 @@ export function setLastBackupAt(iso: string) {
   notify();
 }
 
+export function clearLastBackupAt() {
+  localStorage.removeItem(LAST_BACKUP_KEY);
+  notify();
+}
+
 function getDaysSinceLastBackup(): number | null {
   const last = getLastBackupAt();
   if (!last) return null;

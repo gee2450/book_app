@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { discardExpiredUndoSnapshot } from "@/features/backup";
 import { initDb } from "@/shared/infra/db/initDb";
 import { useT } from "@/shared/i18n";
 
@@ -14,6 +15,9 @@ export default function AppProviders({ children }: Props) {
 
   useEffect(() => {
     let cancelled = false;
+
+    // 앱 준비를 기다리게 하지 않는다
+    discardExpiredUndoSnapshot().catch((e) => console.error("discardExpiredUndoSnapshot failed", e));
 
     (async () => {
       try {

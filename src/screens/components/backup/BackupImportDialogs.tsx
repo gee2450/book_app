@@ -58,6 +58,7 @@ export default function BackupImportDialogs({ state }: Props) {
               </dd>
             </dl>
             <p className="mt-3 font-bold text-[#B43C32]">{t.settings.data.importOverwrite}</p>
+            <p className="mt-1 text-sm text-[#7A5A50]">{t.settings.data.importOverwriteNote}</p>
           </Dialog>
         )}
 
