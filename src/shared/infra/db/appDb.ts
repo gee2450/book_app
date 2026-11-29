@@ -5,6 +5,8 @@ import type { Genre } from "@/entities/book/model/types";
 import type { EmotionId } from "@/entities/emotion/model/types";
 import { DEFAULT_DAY_START_HOUR, getReadingDate } from "@/shared/lib/readingDate";
 
+const APP_DB_NAME = "book-habit-db";
+
 export type ISODateTimeString = string;
 
 export type ReadingDateString = string;
@@ -120,7 +122,7 @@ export class AppDb extends Dexie {
   journeys!: Table<JourneyRow, string>; 
 
   constructor() {
-    super("book-habit-db");
+    super(APP_DB_NAME);
 
     // NOTE: version(1)에는 upgrade()가 호출되지 않는다.
     //       스키마를 바꿀 땐 다음 버전에 .stores(...).upgrade(...)를 추가할 것.
@@ -207,3 +209,13 @@ export class AppDb extends Dexie {
 }
 
 export const db = new AppDb();
+
+/** 읽기만 해도 빈 DB가 생기므로, DB가 없을 수 있는 곳(초기화 직후)에서 먼저 확인한다 */
+export async function appDbExists(): Promise<boolean> {
+  return db.isOpen() || Dexie.exists(APP_DB_NAME);
+}
+
+/** 다음에 쓸 때 다시 만들어지게 자동 열기는 켜 둔다 */
+export async function deleteAppDb() {
+  await db.delete({ disableAutoOpen: false });
+}

@@ -1,4 +1,5 @@
 import {
+  appDbExists,
   db,
   type AnimalRow,
   type BookGenreRecordCntRow,
@@ -62,6 +63,8 @@ export async function readAppData(): Promise<AppData> {
 }
 
 export async function isAppDataEmpty(): Promise<boolean> {
+  if (!(await appDbExists())) return true;
+
   const counts = await Promise.all([
     db.animals.count(),
     db.current_animal.count(),

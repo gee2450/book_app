@@ -93,7 +93,7 @@ async function isFreshDb() {
   return recordCount === 0 && journeyCount === 0 && animalCount === 0 && bookCount === 0;
 }
 
-/** 백업을 불러온 뒤에는 DB가 비어 있어도 더미 데이터를 넣지 않는다 */
+/** 전체 초기화·백업 불러오기를 한 뒤에는 DB가 비어 있어도 더미 데이터를 넣지 않는다 */
 const SEED_DISABLED_KEY = "book-app-seed-disabled";
 
 export function disableDummySeed() {

@@ -375,6 +375,14 @@ export const ko = {
       undoFailed: "되돌리지 못했어요. 다시 시도해주세요",
 
       reset: "전체 초기화",
+      resetConfirmTitle: "정말 초기화할까요?",
+      resetWarning: "독서 기록, 여우, 도감, 설정이 모두 지워지고 되돌릴 수 없어요.",
+      resetKeyword: "초기화",
+      resetTypeHint: (keyword: string) => `계속하려면 아래에 "${keyword}"라고 입력해주세요`,
+      resetBackupFirst: "백업 먼저 하기",
+      resetBackupDone: "백업 파일을 저장했어요",
+      resetButton: "초기화",
+      resetFailed: "초기화하지 못했어요. 다시 시도해주세요",
     },
 
     about: {

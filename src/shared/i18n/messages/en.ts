@@ -356,6 +356,14 @@ export const en: Messages = {
       undoFailed: "Couldn't undo. Please try again",
 
       reset: "Reset all data",
+      resetConfirmTitle: "Reset everything?",
+      resetWarning: "All reading records, foxes, collection, and settings will be deleted. This can't be undone.",
+      resetKeyword: "RESET",
+      resetTypeHint: (keyword: string) => `To continue, type "${keyword}" below`,
+      resetBackupFirst: "Back up first",
+      resetBackupDone: "Backup file saved",
+      resetButton: "Reset",
+      resetFailed: "Couldn't reset. Please try again",
     },
 
     about: {

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { db } from "@/shared/infra/db/appDb";
+import { appDbExists, db } from "@/shared/infra/db/appDb";
 import { animalKeys } from "./keys";
 import type { CurrentAnimal, AnimalInfo } from "../model/types";
 import { checkIsCompleted } from "../model/growth";
@@ -16,6 +16,8 @@ export function useCurrentAnimal() {
   return useQuery({
     queryKey: animalKeys.current(),
     queryFn: async (): Promise<CurrentAnimal | null> => {
+      if (!(await appDbExists())) return null;
+
       const current = await db.current_animal.get("current");
       if (!current) return null;
 

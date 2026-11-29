@@ -10,6 +10,8 @@ export {
 export {
   BACKUP_REMIND_DAYS,
   BackupError,
+  clearLastBackupAt,
+  deleteUndoSnapshot,
   discardExpiredUndoSnapshot,
   getUndoSnapshot,
   UNDO_WINDOW_MS,
