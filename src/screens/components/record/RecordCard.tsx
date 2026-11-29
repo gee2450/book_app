@@ -1,5 +1,6 @@
 import NineSliceBox from "@/shared/NineSliceBox";
 import EmotionIcon from "@/entities/emotion/ui/emotionIcon";
+import { genreLabel } from "@/entities/book/model";
 import type { RecordListItemModel } from "@/entities/record/model/types";
 import { ui } from "@/assets/images";
 import { formatDisplayDate } from "@/shared/lib/date";
@@ -30,7 +31,7 @@ export default function RecordCard({ item }: Props) {
             </div>
 
             <div className="mt-1 flex items-center justify-between text-sm text-black/60">
-              <span className="truncate">{item.bookInfo.genre}</span>
+              <span className="truncate">{genreLabel[item.bookInfo.genre]}</span>
               <span className="shrink-0">{formatDisplayDate(item.date)}</span>
             </div>
 
