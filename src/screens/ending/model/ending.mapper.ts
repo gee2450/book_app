@@ -1,11 +1,11 @@
 import { GENRE, type Genre } from "@/entities/book/model/types";
 
-import ending1 from "@/assets/images/animals/fox/endings/ending1.png";
-import ending2 from "@/assets/images/animals/fox/endings/ending2.png";
-import ending3 from "@/assets/images/animals/fox/endings/ending3.png";
-import ending4 from "@/assets/images/animals/fox/endings/ending4.png";
-import ending5 from "@/assets/images/animals/fox/endings/ending5.png";
-import ending6 from "@/assets/images/animals/fox/endings/ending6.png";
+import ending1 from "@/assets/images/animals/fox/endings/ending1.webp";
+import ending2 from "@/assets/images/animals/fox/endings/ending2.webp";
+import ending3 from "@/assets/images/animals/fox/endings/ending3.webp";
+import ending4 from "@/assets/images/animals/fox/endings/ending4.webp";
+import ending5 from "@/assets/images/animals/fox/endings/ending5.webp";
+import ending6 from "@/assets/images/animals/fox/endings/ending6.webp";
 
 export function getEndingImageByGenre(genre?: Genre | null) {
   switch (genre) {

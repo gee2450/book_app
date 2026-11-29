@@ -1,9 +1,9 @@
 const animalImages = {
-  ...import.meta.glob("/src/assets/images/animals/*/stage*/idle.gif", {
+  ...import.meta.glob("/src/assets/images/animals/*/stage*/idle.webp", {
     eager: true,
     import: "default",
   }),
-  ...import.meta.glob("/src/assets/images/animals/*/stage*/*/idle.gif", {
+  ...import.meta.glob("/src/assets/images/animals/*/stage*/*/idle.webp", {
     eager: true,
     import: "default",
   }),
@@ -21,11 +21,11 @@ export function getAnimalIdle({
 }) {
   if (genre) {
     return animalImages[
-      `/src/assets/images/animals/${type}/stage${stage}/${genre}/idle.gif`
+      `/src/assets/images/animals/${type}/stage${stage}/${genre}/idle.webp`
     ];
   }
 
   return animalImages[
-    `/src/assets/images/animals/${type}/stage${stage}/idle.gif`
+    `/src/assets/images/animals/${type}/stage${stage}/idle.webp`
   ];
 }

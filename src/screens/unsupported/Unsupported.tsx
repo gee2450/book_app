@@ -1,5 +1,5 @@
 import NineSliceBox from "@/shared/NineSliceBox";
-import { ui } from "@/assets/images";
+import { getAnimalIdle, ui } from "@/assets/images";
 
 type Props = {
   widthTooSmall: boolean;
@@ -53,10 +53,9 @@ function UnsupportedScreen({
         {/* Content */}
         <div className="flex flex-col items-center text-center">
           <img
-            src={ui("animals/fox/stage3/idle.gif")}
+            src={getAnimalIdle({ type: "fox", stage: 3 })}
             alt=""
             className="h-24 w-24 object-contain"
-            style={{ imageRendering: "pixelated" }}
           />
 
           <h2 className="mt-2 mb-0 text-[17px] font-extrabold text-[#584036]">
