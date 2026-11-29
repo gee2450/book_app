@@ -1,5 +1,5 @@
 import React from "react";
-import { ui } from "@/assets/images";
+import { PaperTexture } from "@/shared";
 
 
 type Props = {
@@ -20,15 +20,7 @@ function PaperFrame({ children, className }: Props) {
         .filter(Boolean)
         .join(" ")}
     >
-      {/* 📄 종이 질감 레이어 */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: `url(${ui("paper.webp")})`,
-          backgroundRepeat: "repeat",
-          opacity: 0.5,
-        }}
-      />
+      <PaperTexture opacity={0.5} />
 
       <div className="relative z-20 flex flex-col min-h-0 h-full gap-1 mb-5 w-full">
         {children}

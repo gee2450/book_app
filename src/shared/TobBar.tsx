@@ -1,5 +1,5 @@
 import React from "react";
-import { ui } from "@/assets/images";
+import PaperTexture from "./PaperTexture";
 
 
 export type TopBarProps = {
@@ -27,15 +27,7 @@ function TopBar({
         className,
       ].join(" ")}
     >
-      {/* 종이 질감 */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: `url(${ui("paper.webp")})`,
-          backgroundRepeat: "repeat",
-          opacity: 0.35,
-        }}
-      />
+      <PaperTexture />
 
       {/* 하단 장식 */}
       {showBottomStrip && (

@@ -1,5 +1,6 @@
 import NineSliceBox from "@/shared/NineSliceBox";
 import { getAnimalIdle, ui } from "@/assets/images";
+import { PaperTexture } from "@/shared";
 
 type Props = {
   widthTooSmall: boolean;
@@ -14,15 +15,7 @@ function UnsupportedScreen({
 
   return (
     <main className="fixed inset-0 flex items-center justify-center overflow-hidden bg-[#F5DCD9]">
-      {/* 종이 질감 */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: `url(${ui("paper.webp")})`,
-          backgroundRepeat: "repeat",
-          opacity: 0.35,
-        }}
-      />
+      <PaperTexture />
 
       <NineSliceBox
         frameUrl={ui("popup.webp")}
