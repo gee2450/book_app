@@ -373,6 +373,16 @@ export const en: Messages = {
       feedback: "Send feedback",
       feedbackDescription: "Tell us what bothers you or what you'd like to see",
       feedbackMail: "Email us",
+      mailSubject: (version: string) => `[Yeoubi] Feedback (v${version})`,
+      mailBody: (info: string) =>
+        `Write your message here.\n\n\n\n---\nThe info below helps us look into problems. Feel free to delete it.\n${info}`,
+      infoVersion: "App version",
+      infoLanguage: "Language",
+      infoBrowser: "Browser",
+      infoScreen: "Screen",
+      infoInstalled: "Home screen app",
+      yes: "Yes",
+      no: "No",
     },
   },
 };

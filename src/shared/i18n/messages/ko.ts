@@ -392,6 +392,17 @@ export const ko = {
       feedback: "피드백 보내기",
       feedbackDescription: "불편한 점이나 바라는 점을 알려주세요",
       feedbackMail: "메일 보내기",
+      mailSubject: (version: string) => `[여우비] 피드백 (v${version})`,
+      /** 메일 본문은 합니다체 (앱 화면 문구는 해요체) */
+      mailBody: (info: string) =>
+        `여기에 내용을 적어 주십시오.\n\n\n\n---\n아래 정보는 문제 확인에 사용됩니다. 지우셔도 괜찮습니다.\n${info}`,
+      infoVersion: "앱 버전",
+      infoLanguage: "언어",
+      infoBrowser: "브라우저",
+      infoScreen: "화면",
+      infoInstalled: "홈 화면 앱",
+      yes: "예",
+      no: "아니요",
     },
   },
 };
