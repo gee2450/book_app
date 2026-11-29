@@ -59,7 +59,7 @@ export function buildRecordRow(params: {
     favoriteGenre: current.favoriteGenre,
     bookId,
     genreSnapshot,
-    date: recordDate,
+    recordedAt: recordDate,
     emotionId: emotionId ?? null,
     memo: memo ?? null,
   };

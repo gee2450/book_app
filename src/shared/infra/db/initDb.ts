@@ -12,7 +12,8 @@ type DummyData = {
   animals?: AnimalRow[];
   current_animal?: CurrentAnimalRow | null;
   books?: BookRow[];
-  records?: RecordRow[];
+  /** 더미 JSON은 v1 모양(date)이라 시딩할 때 recordedAt으로 바꾼다 */
+  records?: (Omit<RecordRow, "recordedAt"> & { date: string })[];
   book_genre_record_cnt?: BookGenreRecordCntRow[];
   journeys?: JourneyRow[];
 };
@@ -47,7 +48,7 @@ function normalizeDummy(dummyData: DummyData) {
     id: r.id,
     animalId: r.animalId,
     bookId: r.bookId,
-    date: r.date,
+    recordedAt: r.date,
     stage: r.stage,
     favoriteGenre: r.favoriteGenre ?? null,
     genreSnapshot: r.genreSnapshot,

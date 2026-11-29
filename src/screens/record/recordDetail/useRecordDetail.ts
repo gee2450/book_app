@@ -50,7 +50,7 @@ export function useRecordDetail({
         stageSnapshot: r.stage ?? 1,
         genreSnapshot: r.genreSnapshot ?? undefined,
 
-        date: new Date(r.date).toLocaleDateString(),
+        recordedAt: r.recordedAt,
         memo: r.memo ?? undefined,
         emotionId: r.emotionId ?? 1,
       };

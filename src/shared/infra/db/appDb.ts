@@ -4,7 +4,7 @@ import type { AnimalType } from "@/entities/animal/model/types";
 import type { Genre } from "@/entities/book/model/types";
 import type { EmotionId } from "@/entities/emotion/model/types";
 
-export type ISODateString = string;
+export type ISODateTimeString = string;
 
 /** ----------------------------
  *  tables (v1)
@@ -29,13 +29,17 @@ export type CurrentAnimalRow = {
   /** feedCnt에 따라 변함 */
   stage: 1 | 2 | 3 | 4 | 5;
 
-  startedAt: ISODateString;
+  startedAt: ISODateTimeString;
   
-  streakStartedAt?: ISODateString | null;
-  lastFeedAt?: ISODateString | null;
+  streakStartedAt?: ISODateTimeString | null;
+  lastFeedAt?: ISODateTimeString | null;
 
   /** stage=4 되는 순간 결정 (nullable) */
   favoriteGenre?: Genre | null;
+};
+
+type V1RecordRow = RecordRow & {
+  date?: ISODateTimeString;
 };
 
 export type BookRow = {
@@ -52,7 +56,7 @@ export type BookRow = {
   memo?: string | null;
 
   /** 가장 최근 기록 추가 시각 */
-  updatedAt: ISODateString;
+  updatedAt: ISODateTimeString;
 };
 
 export type RecordRow = {
@@ -62,7 +66,7 @@ export type RecordRow = {
   bookId: string;
 
   /** 기록 날짜 */
-  date: ISODateString;
+  recordedAt: ISODateTimeString;
 
   /** 먹일 당시 스냅샷 */
   stage: 1 | 2 | 3 | 4 | 5;
@@ -89,8 +93,8 @@ export type JourneyRow = {
   feedCnt: number;
   totalRecordCnt: number;
 
-  startedAt: ISODateString;
-  endedAt: ISODateString;
+  startedAt: ISODateTimeString;
+  endedAt: ISODateTimeString;
 };
 
 /** ----------------------------
@@ -133,6 +137,24 @@ export class AppDb extends Dexie {
 
         // journeys indexes:
         journeys: "animalId, [favoriteGenre+endedAt], endedAt",
+      });
+
+    // v2: 기록 시각 칸 이름 date → recordedAt (date라는 이름이 날짜처럼 읽혀서)
+    this.version(2)
+      .stores({
+        records:
+          "id, animalId, bookId, recordedAt, [animalId+bookId+recordedAt], [animalId+recordedAt], [bookId+recordedAt]",
+      })
+      .upgrade(async (tx) => {
+        await tx
+          .table<V1RecordRow, string>("records")
+          .toCollection()
+          .modify((r) => {
+            if (r.date !== undefined) {
+              r.recordedAt = r.date;
+              delete r.date;
+            }
+          });
       });
   }
 }

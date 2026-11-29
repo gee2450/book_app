@@ -75,7 +75,7 @@ export default function View({ record }: Props) {
           <TopBanner
             book={record.bookInfo}
             genreSnapshot={record.genreSnapshot}
-            date={record.date}
+            date={record.recordedAt}
             emotionId={emotionId}
             readOnly={!isEditing}
           />

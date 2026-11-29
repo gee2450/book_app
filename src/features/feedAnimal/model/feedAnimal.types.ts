@@ -9,7 +9,7 @@ export type FeedAnimalInput = (
   | { bookId: string; newBook?: never }
   | { bookId?: never; newBook: NewBookInput }
 ) & {
-  date?: string;
+  recordedAt?: string;
   emotionId: EmotionId;
   memo?: string | null;
 };

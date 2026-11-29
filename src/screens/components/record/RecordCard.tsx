@@ -34,7 +34,7 @@ export default function RecordCard({ item }: Props) {
 
             <div className="mt-1 flex items-center justify-between text-sm text-black/60">
               <span className="truncate">{genreLabel(item.bookInfo.genre)}</span>
-              <span className="shrink-0">{formatDisplayDate(item.date)}</span>
+              <span className="shrink-0">{formatDisplayDate(item.recordedAt)}</span>
             </div>
 
             {item.memo ? (

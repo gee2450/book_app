@@ -45,7 +45,7 @@ export async function feedAnimal(
     async () => {
       const current = await getCurrentAnimalRow();
       const animal = await getCurrentAnimalInfo(current.animalId);
-      const recordDate = input.date ?? now;
+      const recordDate = input.recordedAt ?? now;
 
       let bookId: string;
       if (input.newBook) {

@@ -24,7 +24,7 @@ export async function fetchTodayRecordCount(animalId: string): Promise<number> {
   const { startIso, endIso } = getTodayRange();
 
   return db.records
-    .where("[animalId+date]")
+    .where("[animalId+recordedAt]")
     .between(
       [animalId, startIso],
       [animalId, endIso],
@@ -45,7 +45,7 @@ export async function fetchRecordListPage(params: {
   let recordRows: RecordRow[] = [];
 
   if (animalId && bookId) {
-    const idx = db.records.where("[animalId+bookId+date]");
+    const idx = db.records.where("[animalId+bookId+recordedAt]");
 
     if (cursor) {
       recordRows = await idx
@@ -71,7 +71,7 @@ export async function fetchRecordListPage(params: {
         .toArray();
     }
   } else if (animalId) {
-    const idx = db.records.where("[animalId+date]");
+    const idx = db.records.where("[animalId+recordedAt]");
 
     if (cursor) {
       recordRows = await idx
@@ -87,7 +87,7 @@ export async function fetchRecordListPage(params: {
         .toArray();
     }
   } else if (bookId) {
-    const idx = db.records.where("[bookId+date]");
+    const idx = db.records.where("[bookId+recordedAt]");
 
     if (cursor) {
       recordRows = await idx
@@ -105,21 +105,21 @@ export async function fetchRecordListPage(params: {
   } else {
     if (cursor) {
       recordRows = await db.records
-        .where("date")
+        .where("recordedAt")
         .below(cursor)
         .reverse()
         .limit(limit)
         .toArray();
     } else {
       recordRows = await db.records
-        .orderBy("date")
+        .orderBy("recordedAt")
         .reverse()
         .limit(limit)
         .toArray();
     }
   }
 
-  const nextCursor = recordRows.length ? recordRows[recordRows.length - 1].date : null;
+  const nextCursor = recordRows.length ? recordRows[recordRows.length - 1].recordedAt : null;
 
   /* ----- books join ----- */
   const bookIds = Array.from(new Set(recordRows.map((r) => r.bookId)));
@@ -151,7 +151,7 @@ export async function fetchRecordListPage(params: {
         genreSnapshot: r.genreSnapshot ?? GENRE.Unknown,
         stageSnapshot: r.stage ?? 1,
 
-        date: r.date,
+        recordedAt: r.recordedAt,
         memo: (r.memo ?? "").slice(0, 30),
         emotionId: (r.emotionId ?? 1) as EmotionId,
       };

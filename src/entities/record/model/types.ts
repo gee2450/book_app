@@ -5,7 +5,7 @@ import type { EmotionId } from "@/entities/emotion/model/types";
 
 /**
  * #### 기록 리스트에서의 기록 정보 (RecordListItemModel)
- * id, bookInfo, animalInfo, stageSnapshot, genreSnapshot, date, emotionId, memo
+ * id, bookInfo, animalInfo, stageSnapshot, genreSnapshot, recordedAt, emotionId, memo
  */
 export interface RecordListItemModel{
   id: string;
@@ -17,7 +17,7 @@ export interface RecordListItemModel{
   stageSnapshot: Stage;
   genreSnapshot: Genre;
 
-  date: string;
+  recordedAt: string;
   emotionId: EmotionId;
   memo?: string;
 };

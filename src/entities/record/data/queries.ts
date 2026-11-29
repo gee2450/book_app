@@ -49,7 +49,7 @@ export function useRecordDetail(recordId?: string) {
         animalInfo: a as unknown as AnimalInfo,
         genreSnapshot: r.genreSnapshot ?? GENRE.Unknown,
         stageSnapshot: r.stage ?? 1,
-        date: r.date,
+        recordedAt: r.recordedAt,
         memo: r.memo ?? undefined,
         emotionId: (r.emotionId ?? 1) as EmotionId,
       };
