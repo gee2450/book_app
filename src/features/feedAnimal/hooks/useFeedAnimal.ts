@@ -18,7 +18,7 @@ export function useFeedAnimal() {
 
       // 오늘의 기록 수 캐시 즉시 반영 (UI 바로 업데이트)
       qc.setQueryData<number>(
-        recordKeys.todayCount(res.currentAnimal.id),
+        recordKeys.todayCount(res.currentAnimal.id, res.readingDate),
         (prev) => (prev ?? 0) + 1
       );
 

@@ -51,6 +51,7 @@ export function useRecordDetail({
         genreSnapshot: r.genreSnapshot ?? undefined,
 
         recordedAt: r.recordedAt,
+        readingDate: r.readingDate,
         memo: r.memo ?? undefined,
         emotionId: r.emotionId ?? 1,
       };

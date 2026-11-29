@@ -77,7 +77,7 @@ const FeedScreen = () => {
       emotionId: emotion,
       memoLength: memo.trim().length,
       genre: book.genre,
-      countedAsFeed: nextAnimal.feedCnt > prevAnimal.feedCnt,
+      countedAsFeed: res.countedAsFeed,
       stageChanged,
       at: nowIso(),
     });

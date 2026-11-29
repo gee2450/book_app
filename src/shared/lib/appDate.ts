@@ -11,7 +11,7 @@ function notify() {
   listeners.forEach((listener) => listener());
 }
 
-function subscribe(listener: () => void) {
+export function subscribeAppDate(listener: () => void) {
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
@@ -70,5 +70,5 @@ export function clearAppDateOverride() {
 
 /** 앱 날짜(YYYY-MM-DD)를 구독한다. DEV에서 날짜를 옮기면 다시 렌더된다. */
 export function useAppDateKey(): string {
-  return useSyncExternalStore(subscribe, getAppDateKey);
+  return useSyncExternalStore(subscribeAppDate, getAppDateKey);
 }

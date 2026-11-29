@@ -28,6 +28,6 @@ export interface CurrentAnimal extends AnimalDetail {
   feedCnt: number;
   isCompleted: boolean;
   startedAt: string;
-  lastFeedAt?: string | null;
-  streakStartedAt?: string | null;
+  lastFeedDate?: string | null;
+  streakStartDate?: string | null;
 }

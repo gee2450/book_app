@@ -1,5 +1,5 @@
 import type { CurrentAnimalRow } from "@/shared/infra/db/appDb";
-import { isTodayOrYesterday } from "@/shared/lib/date";
+import { diffReadingDays, type ReadingDate } from "@/shared/lib/readingDate";
 import {
   calcStageByFeedCnt,
   checkIsCompleted,
@@ -22,17 +22,29 @@ export function calcNextGrowthState(
   };
 }
 
-export function calcNextStreakStartedAt(
-  current: CurrentAnimalRow,
-  recordDate: string
-): string {
-  if (!isTodayOrYesterday(current.lastFeedAt)) {
-    return recordDate;
+/**
+ * 새 기록을 남긴 뒤의 연속 기록 상태 (모두 독서 날짜 기준).
+ * - 마지막 먹이 날짜와 같은 날이거나 그 이전 날짜(하루 시작 시간을 늦춘 경우 등)면 그대로
+ * - 바로 다음 날이면 연속 유지
+ * - 하루 이상 건너뛰었으면 오늘부터 다시 시작
+ */
+export function calcNextStreak(
+  current: Pick<CurrentAnimalRow, "lastFeedDate" | "streakStartDate">,
+  readingDate: ReadingDate,
+): Pick<CurrentAnimalRow, "lastFeedDate" | "streakStartDate"> {
+  const { lastFeedDate, streakStartDate } = current;
+
+  if (lastFeedDate && streakStartDate) {
+    const diff = diffReadingDays(readingDate, lastFeedDate);
+
+    if (diff <= 0) {
+      return { lastFeedDate, streakStartDate };
+    }
+
+    if (diff === 1) {
+      return { lastFeedDate: readingDate, streakStartDate };
+    }
   }
 
-  if (!current.streakStartedAt) {
-    return recordDate;
-  }
-
-  return current.streakStartedAt;
+  return { lastFeedDate: readingDate, streakStartDate: readingDate };
 }

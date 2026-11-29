@@ -10,7 +10,8 @@ import { useTodayRecordCount } from "@/entities/record/data/queries";
 
 import { getStreakDays } from "@/shared/lib/date";
 import { useConsumeFeedEvent } from "@/features/feedAnimal/model/feedEvent.store";
-import { getAppNow, useAppDateKey } from "@/shared/lib/appDate";
+import { getAppNow } from "@/shared/lib/appDate";
+import { useTodayReadingDate } from "@/shared/lib/readingDate";
 import { decidePromptText } from "./model/decidePromptText";
 import { useT } from "@/shared/i18n";
 import { IS_DEV_TOOLS } from "@/shared/config/env";
@@ -26,12 +27,12 @@ const HomeScreen = () => {
   const [devModeOpen, setDevModeOpen] = useState(false);
 
   const feedEvent = useConsumeFeedEvent();
-  // DEV에서 날짜를 옮기면 다시 그려서 문구·연속일이 새 날짜로 계산되게 한다.
-  useAppDateKey();
+  const today = useTodayReadingDate();
 
   const { data: currentAnimal } = useCurrentAnimal();
   const { data: todayRecordCount = 0 } = useTodayRecordCount(
     currentAnimal?.id,
+    today,
   );
 
   useEffect(() => {
@@ -43,8 +44,9 @@ const HomeScreen = () => {
   if (!currentAnimal) return null;
 
   const streak = getStreakDays(
-    currentAnimal.lastFeedAt,
-    currentAnimal.streakStartedAt,
+    currentAnimal.lastFeedDate,
+    currentAnimal.streakStartDate,
+    today,
   );
 
   // 문구는 날짜·상황 해시로 고르므로 리렌더해도 바뀌지 않는다.
@@ -52,6 +54,7 @@ const HomeScreen = () => {
     animal: currentAnimal,
     todayRecordCount,
     now: getAppNow(),
+    today,
     feedEvent,
   });
 

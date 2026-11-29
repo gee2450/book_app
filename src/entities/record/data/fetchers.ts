@@ -4,33 +4,15 @@ import type { RecordListItemModel } from "@/entities/record/model/types";
 import type { AnimalInfo } from "@/entities/animal/model/types";
 import { GENRE, type BookInfo } from "@/entities/book/model";
 import type { RecordListPage } from "../model/paging";
-import { getAppNow } from "@/shared/lib/appDate";
+import { getTodayReadingDate } from "@/shared/lib/readingDate";
 
-
-function getTodayRange() {
-  const start = getAppNow();
-  start.setHours(0, 0, 0, 0);
-
-  const end = new Date(start);
-  end.setDate(end.getDate() + 1);
-
-  return {
-    startIso: start.toISOString(),
-    endIso: end.toISOString(),
-  };
-}
-
-export async function fetchTodayRecordCount(animalId: string): Promise<number> {
-  const { startIso, endIso } = getTodayRange();
-
+export async function fetchTodayRecordCount(
+  animalId: string,
+  readingDate: string = getTodayReadingDate(),
+): Promise<number> {
   return db.records
-    .where("[animalId+recordedAt]")
-    .between(
-      [animalId, startIso],
-      [animalId, endIso],
-      true,
-      false
-    )
+    .where("[animalId+readingDate]")
+    .equals([animalId, readingDate])
     .count();
 }
 
@@ -152,6 +134,7 @@ export async function fetchRecordListPage(params: {
         stageSnapshot: r.stage ?? 1,
 
         recordedAt: r.recordedAt,
+        readingDate: r.readingDate,
         memo: (r.memo ?? "").slice(0, 30),
         emotionId: (r.emotionId ?? 1) as EmotionId,
       };

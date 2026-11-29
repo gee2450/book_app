@@ -33,8 +33,8 @@ export function useCurrentAnimal() {
         stage: current.stage,
         isCompleted: checkIsCompleted(current.feedCnt ?? 0, current.stage),
         startedAt: current.startedAt,
-        streakStartedAt: current.streakStartedAt,
-        lastFeedAt: current.lastFeedAt,
+        streakStartDate: current.streakStartDate ?? null,
+        lastFeedDate: current.lastFeedDate ?? null,
         favoriteGenre: current.favoriteGenre,
       };
     },

@@ -11,13 +11,15 @@ import type { EmotionId } from "@/entities/emotion/model/types";
 const PAGE_SIZE = 8;
 
 
-export function useTodayRecordCount(animalId?: string) {
+export function useTodayRecordCount(animalId: string | undefined, readingDate: string) {
   return useQuery({
-    queryKey: animalId ? recordKeys.todayCount(animalId) : [...recordKeys.all, "todayCount", "empty"],
+    queryKey: animalId
+      ? recordKeys.todayCount(animalId, readingDate)
+      : [...recordKeys.all, "todayCount", "empty"],
     queryFn: () => {
       if (!animalId) throw new Error("No animalId");
 
-      return fetchTodayRecordCount(animalId!)
+      return fetchTodayRecordCount(animalId, readingDate);
     },
     enabled: !!animalId,
     staleTime: 1000 * 60,
@@ -50,6 +52,7 @@ export function useRecordDetail(recordId?: string) {
         genreSnapshot: r.genreSnapshot ?? GENRE.Unknown,
         stageSnapshot: r.stage ?? 1,
         recordedAt: r.recordedAt,
+        readingDate: r.readingDate,
         memo: r.memo ?? undefined,
         emotionId: (r.emotionId ?? 1) as EmotionId,
       };

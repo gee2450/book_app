@@ -1,18 +1,19 @@
-import { differenceInCalendarDays, format, isSameDay } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { getLocale } from "@/shared/i18n";
-import { getAppNow } from "./appDate";
+import { diffReadingDays, getTodayReadingDate, type ReadingDate } from "./readingDate";
 
 type DateInput = string | Date;
 
+/** "YYYY-MM-DD"를 new Date()로 읽으면 UTC 자정이라 서쪽 시간대에서 하루 밀리므로 parseISO로 읽는다 */
 export function formatDisplayDate(
-  dateStr: string,
+  date: DateInput,
   locale: string = getLocale()
 ): string {
   return new Intl.DateTimeFormat(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
-  }).format(new Date(dateStr));
+  }).format(typeof date === "string" ? parseISO(date) : date);
 }
 
 /** 로컬 시간대 기준 YYYY-MM-DD */
@@ -20,37 +21,23 @@ export function formatDate(date: DateInput): string {
   return format(new Date(date), "yyyy-MM-dd");
 }
 
-/**
- * 두 시각이 "사용자 로컬 시간대 기준" 같은 날인지.
- * ISO 문자열을 slice(0, 10) 하면 UTC 날짜가 나와서
- * 한국(UTC+9)에서는 오전 9시 이전 기록이 전날로 계산되는 문제가 있었음.
- */
-export function isSameLocalDay(
-  a: DateInput | null | undefined,
-  b: DateInput | null | undefined
-): boolean {
-  if (!a || !b) return false;
-  return isSameDay(new Date(a), new Date(b));
-}
-
-/** target이 today 기준으로 오늘(0일 차)인지 어제(1일 차)인지 */
 export function isTodayOrYesterday(
-  targetIso: string | null | undefined,
-  now: Date = getAppNow()
+  target: ReadingDate | null | undefined,
+  today: ReadingDate = getTodayReadingDate()
 ): boolean {
-  if (!targetIso) return false;
+  if (!target) return false;
 
-  const diff = differenceInCalendarDays(now, new Date(targetIso));
+  const diff = diffReadingDays(today, target);
   return diff === 0 || diff === 1;
 }
 
 export function getStreakDays(
-  lastFeedAt: string | null | undefined,
-  streakStartedAt: string | null | undefined,
-  now: Date = getAppNow()
+  lastFeedDate: ReadingDate | null | undefined,
+  streakStartDate: ReadingDate | null | undefined,
+  today: ReadingDate = getTodayReadingDate()
 ): number {
-  if (!lastFeedAt || !streakStartedAt) return 0;
-  if (!isTodayOrYesterday(lastFeedAt, now)) return 0;
+  if (!lastFeedDate || !streakStartDate) return 0;
+  if (!isTodayOrYesterday(lastFeedDate, today)) return 0;
 
-  return differenceInCalendarDays(new Date(lastFeedAt), new Date(streakStartedAt)) + 1;
+  return diffReadingDays(lastFeedDate, streakStartDate) + 1;
 }

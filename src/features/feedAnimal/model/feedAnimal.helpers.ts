@@ -39,6 +39,7 @@ export function buildRecordRow(params: {
   bookId: string;
   genreSnapshot: Genre;
   recordDate: string;
+  readingDate: string;
   emotionId: EmotionId;
   memo?: string | null;
 }): RecordRow {
@@ -48,6 +49,7 @@ export function buildRecordRow(params: {
     bookId,
     genreSnapshot,
     recordDate,
+    readingDate,
     emotionId,
     memo,
   } = params;
@@ -60,6 +62,7 @@ export function buildRecordRow(params: {
     bookId,
     genreSnapshot,
     recordedAt: recordDate,
+    readingDate,
     emotionId: emotionId ?? null,
     memo: memo ?? null,
   };

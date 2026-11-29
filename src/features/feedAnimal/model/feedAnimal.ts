@@ -2,7 +2,7 @@ import { GENRE } from "@/entities/book/model/types";
 import { db, type CurrentAnimalRow } from "@/shared/infra/db/appDb";
 import type { CurrentAnimal } from "@/entities/animal/model/types";
 import { nowIso } from "@/shared/lib/appDate";
-import { isSameLocalDay } from "@/shared/lib/date";
+import { getReadingDate } from "@/shared/lib/readingDate";
 import { uuid } from "@/shared/lib/uuid";
 
 import {
@@ -14,7 +14,7 @@ import {
   calcFavoriteGenre,
 } from "./feedAnimal.helpers";
 import type { FeedAnimalInput, FeedAnimalResult } from "./feedAnimal.types";
-import { calcNextGrowthState, calcNextStreakStartedAt } from "./feedAnimal.rules";
+import { calcNextGrowthState, calcNextStreak } from "./feedAnimal.rules";
 import { checkIsCompleted } from "@/entities/animal/model/growth";
 
 function toCurrentAnimal(
@@ -46,6 +46,13 @@ export async function feedAnimal(
       const current = await getCurrentAnimalRow();
       const animal = await getCurrentAnimalInfo(current.animalId);
       const recordDate = input.recordedAt ?? now;
+      const readingDate = getReadingDate(recordDate);
+
+      const alreadyFedToday =
+        (await db.records
+          .where("[animalId+readingDate]")
+          .equals([current.animalId, readingDate])
+          .count()) > 0;
 
       let bookId: string;
       if (input.newBook) {
@@ -65,6 +72,7 @@ export async function feedAnimal(
           bookId,
           genreSnapshot,
           recordDate,
+          readingDate,
           emotionId: input.emotionId,
           memo: input.memo,
         })
@@ -78,8 +86,6 @@ export async function feedAnimal(
         genre: genreSnapshot,
       });
 
-      // 하루에 여러 번 기록해도 먹이 횟수는 하루 1회만 증가 (로컬 날짜 기준)
-      const alreadyFedToday = isSameLocalDay(current.lastFeedAt, recordDate);
       const prevFeedCnt = current.feedCnt ?? 0;
       const nextFeedCnt = alreadyFedToday ? prevFeedCnt : prevFeedCnt + 1;
 
@@ -97,8 +103,7 @@ export async function feedAnimal(
         feedCnt: nextFeedCnt,
         stage: nextStage,
         startedAt: current.startedAt,
-        streakStartedAt: calcNextStreakStartedAt(current, recordDate),
-        lastFeedAt: recordDate,
+        ...calcNextStreak(current, readingDate),
         favoriteGenre: nextFavoriteGenre ?? null,
       };
 
@@ -108,6 +113,8 @@ export async function feedAnimal(
         currentAnimal: toCurrentAnimal(nextCurrentRow, animal),
         prevAnimal: toCurrentAnimal(current, animal),
         bookId,
+        readingDate,
+        countedAsFeed: !alreadyFedToday,
       };
     }
   );

@@ -18,6 +18,8 @@ export interface RecordListItemModel{
   genreSnapshot: Genre;
 
   recordedAt: string;
+  /** 화면에 보여주는 날짜는 recordedAt이 아니라 이 값 */
+  readingDate: string;
   emotionId: EmotionId;
   memo?: string;
 };

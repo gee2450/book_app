@@ -19,4 +19,6 @@ export type FeedAnimalResult = {
   /** 직전 상태 (단계 변화 판단용) */
   prevAnimal: CurrentAnimal;
   bookId: string;
+  readingDate: string;
+  countedAsFeed: boolean;
 };

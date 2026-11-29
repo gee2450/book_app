@@ -1,9 +1,8 @@
-import { differenceInCalendarDays, format } from "date-fns";
-
 import type { CurrentAnimal } from "@/entities/animal/model/types";
 import { getRemainingFeedCnt, JOB_DECIDED_STAGE } from "@/entities/animal/model/growth";
 import { GENRE } from "@/entities/book/model/types";
-import { getStreakDays, isSameLocalDay } from "@/shared/lib/date";
+import { getStreakDays } from "@/shared/lib/date";
+import { diffReadingDays, type ReadingDate } from "@/shared/lib/readingDate";
 import type { FeedEvent } from "@/features/feedAnimal/model/feedEvent.store";
 import { fillName, getT } from "@/shared/i18n";
 
@@ -20,6 +19,7 @@ export type PromptContext = {
   todayRecordCount: number;
   /** 항상 getAppNow() 값을 넘긴다 (DEV 날짜 이동과 맞추기 위해) */
   now: Date;
+  today: ReadingDate;
   feedEvent?: FeedEvent | null;
 };
 
@@ -47,19 +47,19 @@ export function getTimeOfDay(now: Date): TimeOfDay {
 
 /** 우선순위 순으로 처음 해당되는 상황의 문구를 고른다 */
 export function decidePromptText(ctx: PromptContext): string {
-  const { animal, todayRecordCount, now, feedEvent } = ctx;
+  const { animal, todayRecordCount, now, today, feedEvent } = ctx;
   const m = getT().prompt;
   const name = (animal.name ?? "").trim();
 
   // 1. 이름 없음
   if (!name) return m.noName;
 
-  // 같은 날 · 같은 동물 · 같은 상황이면 같은 문구
-  const dayKey = format(now, "yyyy-MM-dd");
+  // 같은 독서 날짜 · 같은 동물 · 같은 상황이면 같은 문구
+  const dayKey = today;
   const pick = (situation: string, list: readonly string[]) =>
     fillName(pickBySeed(list, `${dayKey}:${animal.id}:${situation}`), name);
 
-  const fedToday = todayRecordCount > 0 || isSameLocalDay(animal.lastFeedAt, now);
+  const fedToday = todayRecordCount > 0 || animal.lastFeedDate === today;
   const { kind, remaining } = getRemainingFeedCnt(animal.feedCnt, animal.stage);
 
   // 2. 방금 먹음 (아직 알이면 여우가 말하지 않으므로 알 문구로)
@@ -85,9 +85,9 @@ export function decidePromptText(ctx: PromptContext): string {
     return pick("fed:once", m.fedToday.once);
   }
 
-  // 5. 오랜만에 옴 (달력 날짜 기준)
-  if (animal.lastFeedAt) {
-    const days = differenceInCalendarDays(now, new Date(animal.lastFeedAt));
+  // 5. 오랜만에 옴 (독서 날짜 기준)
+  if (animal.lastFeedDate) {
+    const days = diffReadingDays(today, animal.lastFeedDate);
     if (days >= ABSENCE_MIN_DAYS) {
       if (days >= 14) return pick("absence:long", m.absence.long);
       if (days >= 7) return pick("absence:week", m.absence.aWeek);
@@ -107,7 +107,7 @@ export function decidePromptText(ctx: PromptContext): string {
   }
 
   // 7. 연속 기록 기념일 (어제까지 연속 N-1일 → 오늘 먹으면 N일째)
-  const streak = getStreakDays(animal.lastFeedAt, animal.streakStartedAt, now);
+  const streak = getStreakDays(animal.lastFeedDate, animal.streakStartDate, today);
   const milestone = streak > 0 ? m.streakMilestone[streak + 1] : undefined;
   if (milestone) return fillName(milestone, name);
 

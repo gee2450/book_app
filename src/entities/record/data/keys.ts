@@ -12,5 +12,7 @@ export const recordKeys = {
       },
     ] as const,
   
-  todayCount: (animalId: string) => [...recordKeys.all, "todayCount", animalId] as const,
+  todayCountAll: (animalId: string) => [...recordKeys.all, "todayCount", animalId] as const,
+  todayCount: (animalId: string, readingDate: string) =>
+    [...recordKeys.todayCountAll(animalId), readingDate] as const,
 };

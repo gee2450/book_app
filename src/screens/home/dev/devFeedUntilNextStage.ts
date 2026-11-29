@@ -1,8 +1,8 @@
 import { GENRE, type Genre } from "@/entities/book/model/types";
 import type { EmotionId } from "@/entities/emotion/model/types";
 import { db } from "@/shared/infra/db/appDb";
-import { getAppNow, moveAppDateToNextDay } from "@/shared/lib/appDate";
-import { isSameLocalDay } from "@/shared/lib/date";
+import { moveAppDateToNextDay } from "@/shared/lib/appDate";
+import { getTodayReadingDate } from "@/shared/lib/readingDate";
 
 import { feedAnimal } from "@/features/feedAnimal/model/feedAnimal";
 import type { FeedAnimalResult } from "@/features/feedAnimal/model/feedAnimal.types";
@@ -34,7 +34,7 @@ export async function devFeedUntilNextStage(): Promise<
     const current = await db.current_animal.get("current");
     if (!current) return null;
 
-    if (isSameLocalDay(current.lastFeedAt, getAppNow())) {
+    if (current.lastFeedDate === getTodayReadingDate()) {
       moveAppDateToNextDay();
     }
 

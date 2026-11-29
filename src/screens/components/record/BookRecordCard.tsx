@@ -29,7 +29,7 @@ export default function BookRecordCard({ item }: Props) {
           </div>
 
           <div className="min-w-0 flex flex-col flex-1 self-center gap-2">
-            <div className="font-bold text-[20px] leading-none">{formatDisplayDate(item.recordedAt)}</div>
+            <div className="font-bold text-[20px] leading-none">{formatDisplayDate(item.readingDate)}</div>
             {item.memo && (
               <div className="text-[16px] text-black/70 line-clamp-1">{item.memo}</div>
             )}

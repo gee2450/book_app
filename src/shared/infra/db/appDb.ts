@@ -3,8 +3,11 @@ import Dexie, { type Table } from "dexie";
 import type { AnimalType } from "@/entities/animal/model/types";
 import type { Genre } from "@/entities/book/model/types";
 import type { EmotionId } from "@/entities/emotion/model/types";
+import { DEFAULT_DAY_START_HOUR, getReadingDate } from "@/shared/lib/readingDate";
 
 export type ISODateTimeString = string;
+
+export type ReadingDateString = string;
 
 /** ----------------------------
  *  tables (v1)
@@ -30,9 +33,9 @@ export type CurrentAnimalRow = {
   stage: 1 | 2 | 3 | 4 | 5;
 
   startedAt: ISODateTimeString;
-  
-  streakStartedAt?: ISODateTimeString | null;
-  lastFeedAt?: ISODateTimeString | null;
+
+  streakStartDate?: ReadingDateString | null;
+  lastFeedDate?: ReadingDateString | null;
 
   /** stage=4 되는 순간 결정 (nullable) */
   favoriteGenre?: Genre | null;
@@ -40,6 +43,11 @@ export type CurrentAnimalRow = {
 
 type V1RecordRow = RecordRow & {
   date?: ISODateTimeString;
+};
+
+type V2CurrentAnimalRow = CurrentAnimalRow & {
+  lastFeedAt?: ISODateTimeString | null;
+  streakStartedAt?: ISODateTimeString | null;
 };
 
 export type BookRow = {
@@ -65,8 +73,10 @@ export type RecordRow = {
   animalId: string;
   bookId: string;
 
-  /** 기록 날짜 */
   recordedAt: ISODateTimeString;
+
+  /** 기록할 때의 하루 시작 시간으로 계산해 저장한다. 나중에 설정을 바꿔도 지난 기록은 그대로다. */
+  readingDate: ReadingDateString;
 
   /** 먹일 당시 스냅샷 */
   stage: 1 | 2 | 3 | 4 | 5;
@@ -113,7 +123,7 @@ export class AppDb extends Dexie {
     super("book-habit-db");
 
     // NOTE: version(1)에는 upgrade()가 호출되지 않는다.
-    //       스키마를 바꿀 땐 version(2).stores(...).upgrade(...)를 추가할 것.
+    //       스키마를 바꿀 땐 다음 버전에 .stores(...).upgrade(...)를 추가할 것.
     this.version(1)
       .stores({
         // animals: (id) pk
@@ -154,6 +164,43 @@ export class AppDb extends Dexie {
               r.recordedAt = r.date;
               delete r.date;
             }
+          });
+      });
+
+    // v3: 독서 날짜(readingDate) 추가.
+    // 기존 기록·현재 동물에는 독서 날짜가 없으므로 기본값(새벽 4시) 기준으로 한 번 채워 넣는다.
+    this.version(3)
+      .stores({
+        records:
+          "id, animalId, bookId, recordedAt, readingDate, [animalId+bookId+recordedAt], [animalId+recordedAt], [bookId+recordedAt], [animalId+readingDate]",
+      })
+      .upgrade(async (tx) => {
+        await tx
+          .table<RecordRow, string>("records")
+          .toCollection()
+          .modify((r) => {
+            if (!r.readingDate) {
+              r.readingDate = getReadingDate(r.recordedAt, DEFAULT_DAY_START_HOUR);
+            }
+          });
+
+        // v2까지는 시각(lastFeedAt·streakStartedAt)으로 저장했다. 독서 날짜로 바꾸고 시각은 지운다.
+        await tx
+          .table<V2CurrentAnimalRow, "current">("current_animal")
+          .toCollection()
+          .modify((c) => {
+            if (c.lastFeedDate === undefined) {
+              c.lastFeedDate = c.lastFeedAt
+                ? getReadingDate(c.lastFeedAt, DEFAULT_DAY_START_HOUR)
+                : null;
+            }
+            if (c.streakStartDate === undefined) {
+              c.streakStartDate = c.streakStartedAt
+                ? getReadingDate(c.streakStartedAt, DEFAULT_DAY_START_HOUR)
+                : null;
+            }
+            delete c.lastFeedAt;
+            delete c.streakStartedAt;
           });
       });
   }

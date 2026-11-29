@@ -17,7 +17,7 @@ export function useDevMode(animal: CurrentAnimal, onClose: () => void) {
   const goNextDay = async () => {
     moveAppDateToNextDay();
     await qc.invalidateQueries({
-      queryKey: recordKeys.todayCount(animal.id),
+      queryKey: recordKeys.todayCountAll(animal.id),
     });
   };
 

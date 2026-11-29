@@ -7,13 +7,14 @@ import {
   type JourneyRow,
   type RecordRow,
 } from "./appDb";
+import { DEFAULT_DAY_START_HOUR, getReadingDate } from "@/shared/lib/readingDate";
 
 type DummyData = {
   animals?: AnimalRow[];
   current_animal?: CurrentAnimalRow | null;
   books?: BookRow[];
-  /** 더미 JSON은 v1 모양(date)이라 시딩할 때 recordedAt으로 바꾼다 */
-  records?: (Omit<RecordRow, "recordedAt"> & { date: string })[];
+  /** 더미 JSON은 v1 모양(date)이라 시딩할 때 recordedAt·readingDate로 바꾼다 */
+  records?: (Omit<RecordRow, "recordedAt" | "readingDate"> & { date: string; readingDate?: string })[];
   book_genre_record_cnt?: BookGenreRecordCntRow[];
   journeys?: JourneyRow[];
 };
@@ -49,6 +50,7 @@ function normalizeDummy(dummyData: DummyData) {
     animalId: r.animalId,
     bookId: r.bookId,
     recordedAt: r.date,
+    readingDate: r.readingDate ?? getReadingDate(r.date, DEFAULT_DAY_START_HOUR),
     stage: r.stage,
     favoriteGenre: r.favoriteGenre ?? null,
     genreSnapshot: r.genreSnapshot,
