@@ -12,9 +12,10 @@ import { getStreakDays } from "@/shared/lib/date";
 import { useConsumeFeedEvent } from "@/features/feedAnimal/model/feedEvent.store";
 import { getAppNow, useAppDateKey } from "@/shared/lib/appDate";
 import { decidePromptText } from "./model/decidePromptText";
+import { IS_DEV_TOOLS } from "@/shared/config/env";
 
-/** 배포 빌드에서는 import.meta.env.DEV가 false로 치환되어 dev 코드가 번들에서 빠진다 */
-const HomeDevMode = import.meta.env.DEV
+/** 배포 빌드에서는 IS_DEV_TOOLS가 false가 되어 dev 코드가 번들에서 빠진다 */
+const HomeDevMode = IS_DEV_TOOLS
   ? lazy(() => import("./dev/HomeDevMode"))
   : null;
 

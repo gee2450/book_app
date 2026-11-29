@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { addDays, format } from "date-fns";
+import { IS_DEV_TOOLS } from "@/shared/config/env";
 
 const DEV_DATE_KEY = "book-app-dev-date";
 
@@ -24,7 +25,7 @@ function isValidDate(value: string | null): value is string {
 
 /** 앱이 참조하는 현재 시각 */
 export function getAppNow(): Date {
-  if (import.meta.env.DEV) {
+  if (IS_DEV_TOOLS) {
     const stored = localStorage.getItem(DEV_DATE_KEY);
     if (isValidDate(stored)) {
       return new Date(stored);
@@ -53,7 +54,7 @@ export function getAppDateLabel(): string {
 export function moveAppDateToNextDay(): string {
   const next = addDays(getAppNow(), 1);
 
-  if (import.meta.env.DEV) {
+  if (IS_DEV_TOOLS) {
     localStorage.setItem(DEV_DATE_KEY, next.toISOString());
     notify();
   }

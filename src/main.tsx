@@ -6,6 +6,7 @@ import App from './app/App.tsx'
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { IS_DEV_TOOLS } from "@/shared/config/env";
 
 /**
  * 화면 높이 기준값(--app-vh = 화면 높이의 1%, px)
@@ -58,7 +59,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <App />
-      {import.meta.env.DEV && (<ReactQueryDevtools initialIsOpen={true} />)}
+      {IS_DEV_TOOLS && (<ReactQueryDevtools initialIsOpen={true} />)}
     </QueryClientProvider>
   </StrictMode>
   ,

@@ -12,7 +12,7 @@ type Props = {
 
 /**
  * 홈 DEV MODE 진입점.
- * Home에서 import.meta.env.DEV일 때만 lazy import 하므로 배포 번들에는 포함되지 않는다.
+ * Home에서 IS_DEV_TOOLS일 때만 lazy import 하므로 배포 번들에는 포함되지 않는다.
  */
 export default function HomeDevMode({ open, animal, onClose }: Props) {
   const dateLabel = useAppDateKey();
