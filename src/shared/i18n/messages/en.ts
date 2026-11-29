@@ -68,6 +68,7 @@ export const en: Messages = {
     ok: "Okay",
     starting: "Starting...",
     start: "Start the journey",
+    restoreFromBackup: "Continue from a backup file",
   },
 
   home: {

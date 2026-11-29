@@ -14,6 +14,7 @@ export {
   deleteUndoSnapshot,
   discardExpiredUndoSnapshot,
   getUndoSnapshot,
+  isAppDataEmpty,
   UNDO_WINDOW_MS,
   useDaysSinceLastBackup,
   type BackupErrorReason,

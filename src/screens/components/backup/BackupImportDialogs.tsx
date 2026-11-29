@@ -6,6 +6,7 @@ import { Dialog, INSET_PANEL_CLASS, PillButton } from "@/shared";
 
 type Props = {
   state: BackupImportState;
+  hideOverwriteNotice?: boolean;
 };
 
 function formatBackupDate(iso: string) {
@@ -14,7 +15,7 @@ function formatBackupDate(iso: string) {
   );
 }
 
-export default function BackupImportDialogs({ state }: Props) {
+export default function BackupImportDialogs({ state, hideOverwriteNotice = false }: Props) {
   const t = useT();
   const { inputRef, dialog, busy, selectFile, confirmImport, close } = state;
 
@@ -57,8 +58,12 @@ export default function BackupImportDialogs({ state }: Props) {
                 {t.settings.data.recordCount(dialog.backup.data.tables.records.length)}
               </dd>
             </dl>
-            <p className="mt-3 font-bold text-[#B43C32]">{t.settings.data.importOverwrite}</p>
-            <p className="mt-1 text-sm text-[#7A5A50]">{t.settings.data.importOverwriteNote}</p>
+            {!hideOverwriteNotice && (
+              <>
+                <p className="mt-3 font-bold text-[#B43C32]">{t.settings.data.importOverwrite}</p>
+                <p className="mt-1 text-sm text-[#7A5A50]">{t.settings.data.importOverwriteNote}</p>
+              </>
+            )}
           </Dialog>
         )}
 

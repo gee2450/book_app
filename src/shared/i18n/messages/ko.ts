@@ -73,6 +73,7 @@ export const ko = {
     ok: "좋아",
     starting: "시작하는 중...",
     start: "여행 시작하기",
+    restoreFromBackup: "백업 파일로 이어하기",
   },
 
   home: {
