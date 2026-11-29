@@ -314,6 +314,8 @@ export const en: Messages = {
 
     data: {
       title: "Data",
+      ok: "OK",
+
       export: "Export backup",
       exportButton: "Export",
       exporting: "Saving…",
@@ -329,7 +331,23 @@ export const en: Messages = {
 
       import: "Import",
       importButton: "Choose file",
+      importing: "Importing…",
       importDescription: "Restore your data from a backup file",
+      importConfirmTitle: "Import this backup?",
+      importBackupDate: "Backup date",
+      importRecordCount: "Reading records",
+      recordCount: (count: number) => String(count),
+      importOverwrite: "This will overwrite your current data.",
+      importConfirm: "Import",
+      importErrorTitle: "Can't import",
+      importError: {
+        notJson: "This isn't a backup file, or the file is damaged",
+        notYeoubi: "This backup wasn't made by Yeoubi",
+        newerVersion: "This backup was made by a newer version of the app. Refresh the app and try again",
+        corrupted: "The backup file's contents are damaged",
+      },
+      importFailed: "Something went wrong while importing. Your current data is unchanged",
+      importDone: "Backup imported",
       reset: "Reset all data",
     },
 

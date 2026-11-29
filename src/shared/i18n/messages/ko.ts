@@ -333,6 +333,8 @@ export const ko = {
 
     data: {
       title: "데이터",
+      ok: "확인",
+
       export: "백업 내보내기",
       exportButton: "내보내기",
       exporting: "저장 중…",
@@ -348,7 +350,23 @@ export const ko = {
 
       import: "불러오기",
       importButton: "파일 선택",
+      importing: "불러오는 중…",
       importDescription: "백업 파일로 데이터를 되살려요",
+      importConfirmTitle: "백업을 불러올까요?",
+      importBackupDate: "백업 날짜",
+      importRecordCount: "독서 기록",
+      recordCount: (count: number) => `${count}개`,
+      importOverwrite: "현재 데이터를 덮어씁니다.",
+      importConfirm: "불러오기",
+      importErrorTitle: "불러올 수 없어요",
+      importError: {
+        notJson: "백업 파일이 아니거나 내용이 깨진 파일이에요",
+        notYeoubi: "여우비에서 만든 백업 파일이 아니에요",
+        newerVersion: "더 새로운 버전의 앱에서 만든 백업이에요. 앱을 새로고침한 뒤 다시 시도해주세요",
+        corrupted: "백업 파일의 내용이 깨져 있어요",
+      },
+      importFailed: "불러오는 중에 문제가 생겼어요. 현재 데이터는 그대로예요",
+      importDone: "백업을 불러왔어요",
       reset: "전체 초기화",
     },
 

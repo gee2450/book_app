@@ -93,12 +93,24 @@ async function isFreshDb() {
   return recordCount === 0 && journeyCount === 0 && animalCount === 0 && bookCount === 0;
 }
 
+/** 백업을 불러온 뒤에는 DB가 비어 있어도 더미 데이터를 넣지 않는다 */
+const SEED_DISABLED_KEY = "book-app-seed-disabled";
+
+export function disableDummySeed() {
+  localStorage.setItem(SEED_DISABLED_KEY, "1");
+}
+
+function isDummySeedDisabled() {
+  return localStorage.getItem(SEED_DISABLED_KEY) === "1";
+}
+
 /** ---------------------------------------
  *  ✅ 외부에서 호출하는 메인 init
  *  -------------------------------------- */
 export async function initDb() {
-  await db.open();
+  if (isDummySeedDisabled()) return;
 
+  await db.open();
   if (!(await isFreshDb())) return;
 
   // IndexedDB 트랜잭션 안에서는 네트워크(동적 import)를 기다리면 트랜잭션이 끝나버리므로
@@ -138,6 +150,7 @@ export async function resetDb() {
  *  개발용: reset 후 더미 재시딩
  *  -------------------------------------- */
 export async function reseedDb() {
+  localStorage.removeItem(SEED_DISABLED_KEY);
   await resetDb();
   await initDb();
 }
